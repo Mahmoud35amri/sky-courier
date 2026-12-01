@@ -1,5 +1,6 @@
-# Build Maven
+# Build Maven et archive de rendu
 target/
+/dist/
 
 # Journaux générés à l'exécution (l'exemple de session est versionné dans docs/logs/)
 /logs/

@@ -21,6 +21,21 @@ balise **EXIT** de chaque niveau.
 - **Écrans** : menu principal, options (difficulté = nombre de vies), pause, game over, victoire.
 - **Traçabilité** : tous les événements importants sont écrits dans `logs/game.log`.
 
+## Choix du Jeu
+
+Sky Courier reprend la **proposition n° 1 du sujet (§ 3.1, « Platformer »)** : déplacement
+horizontal, sauts, collecte d'objets (les puces jouent le rôle des pièces), ennemis, power-ups et
+niveaux — avec un univers graphique original (ville de nuit, robot coursier) plutôt qu'un jeu
+existant. Les patrons cités pour cette proposition (State, Decorator, Composite, Factory) sont
+tous présents, complétés par Strategy et Singleton.
+
+| Critère du § 3.2 | Réponse |
+|------------------|---------|
+| Faisabilité | 3 niveaux décrits par des cartes texte, rendu Java2D sans dépendance |
+| Applicabilité des patterns | 6 patrons, chacun lié à un besoin réel du jeu (voir tableau ci-dessous) |
+| Intérêt technique | Décorateurs temporaires et immuables, changement de stratégie à l'exécution, deux machines à états, arbre Composite parcouru par les collisions |
+| Originalité | Thème et personnages originaux ; si l'enseignant considère ce thème comme une idée nouvelle, la validation du sujet (§ 10.1) reste à obtenir avant la soutenance |
+
 ## Membres du Groupe
 
 - Mahmoud Amri
@@ -71,7 +86,8 @@ Le jeu **n'a aucune dépendance à l'exécution** : le JAR produit tourne avec u
 | 5 | **Factory** | `factory/` | `EntityFactory` est le point unique de création des ennemis, power-ups, puces, sorties et projectiles (les clients demandent un *type*, jamais une classe concrète). `LevelFactory` transforme une carte texte en arbre Composite. |
 | 6 | **Singleton** | `logging/GameLogger` | Journal unique (idiome *initialization-on-demand holder*, thread-safe sans synchronisation). |
 
-Le diagramme de classes global met chaque patron en évidence (un paquet coloré par patron) :
+Le diagramme de classes global met chaque patron en évidence (un paquet par patron) :
+[`docs/uml/class-diagram.pdf`](docs/uml/class-diagram.pdf),
 [`docs/uml/class-diagram.png`](docs/uml/class-diagram.png) (haute résolution, 4237×6230) ou
 [`docs/uml/class-diagram.svg`](docs/uml/class-diagram.svg) (zoomable).
 
@@ -202,6 +218,28 @@ sky-courier/
 Ajouter un niveau = une entrée dans `LevelMaps` ; un power-up = une constante `PowerUpType` + une
 classe décorateur ; un ennemi = une classe `Enemy` + un cas dans `EntityFactory` ; un
 comportement = une `MovementStrategy`.
+
+## Livrables et Rendu
+
+| Livrable (§ 4.1) | Emplacement |
+|------------------|-------------|
+| 1. Code source complet | `src/` (Javadoc sur chaque classe, un paquet par patron) |
+| 2. Diagramme de classes UML global | `docs/uml/class-diagram.pdf` (+ `.png`, `.svg`, source `.puml`) |
+| 3. Dépôt Git | https://github.com/Mahmoud35amri/sky-courier (privé : inviter l'enseignant) |
+| 4. Fichier de log | `docs/logs/sample-session.log` (session complète) ; `logs/game.log` à chaque exécution |
+| 5. Exécutable | `target/sky-courier.jar` après `mvn clean package`, ou la release GitHub `v1.1.0` |
+
+Archive prête à déposer sur la plateforme pédagogique (code, historique Git complet, JAR,
+diagramme, log, README) :
+
+```bash
+mvn clean package
+mkdir -p dist/rendu
+git archive --format=zip -o dist/rendu/sky-courier-source.zip HEAD
+git bundle create dist/rendu/sky-courier-historique.bundle --all   # git clone sky-courier-historique.bundle
+cp target/sky-courier.jar docs/uml/class-diagram.pdf docs/logs/sample-session.log README.md dist/rendu/
+cd dist && python -m zipfile -c Sky-Courier_rendu.zip rendu/
+```
 
 ## Gestion de Versions
 
