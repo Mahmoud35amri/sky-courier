@@ -25,7 +25,26 @@ balise **EXIT** de chaque niveau.
 
 - Mahmoud Amri
 
-<!-- Ajoutez ici les autres membres du groupe. -->
+<!-- Ajoutez ici les autres membres du groupe le cas échéant. -->
+
+## Organisation du Travail
+
+**Composition** : projet réalisé en **travail individuel**, explicitement autorisé par le sujet
+(§ 5.1 « Travail individuel : possible mais plus exigeant »). Le membre unique couvre donc les
+quatre rôles de la répartition suggérée (§ 5.2) ; si le projet est repris en groupe, chaque rôle
+correspond à des paquets distincts, ce qui limite les conflits Git (une branche par rôle) :
+
+| Rôle suggéré par le sujet | Paquets / fichiers | Branches Git correspondantes |
+|---------------------------|--------------------|------------------------------|
+| Membre 1 — architecture, State, Composite | `core/`, `state/`, `player/`, `world/` | `feature/composite-world`, `feature/player-states`, `feature/game-states` |
+| Membre 2 — interface graphique | `ui/` | `feature/swing-ui` |
+| Membre 3 — Decorator, Factory, logging | `powerup/`, `factory/`, `logging/` | `feature/logging`, `feature/power-up-decorators`, `feature/enemies-and-factories` |
+| Membre 4 — gameplay, logique métier, tests | `enemy/`, `core/CollisionHandler`, `factory/LevelMaps`, `src/test/` | `feature/tutorial-blaster`, `fix/*`, `test/playthrough` |
+
+**Planning suivi** (§ 5.3, condensé) : conception et choix des patrons → logging dès le début
+(premier commit fonctionnel) → patrons de base (Composite, Decorator, Strategy/Factory, State)
+→ interface graphique → tests de jouabilité et corrections de niveaux → diagramme UML,
+README, exemple de log et préparation de la soutenance (`docs/SOUTENANCE.md`).
 
 ## Technologies Utilisées
 
@@ -65,7 +84,8 @@ Le diagramme de classes global met chaque patron en évidence (un paquet coloré
 
 ### Étapes
 
-1. Cloner le dépôt : `git clone <URL-du-dépôt> && cd sky-courier`
+1. Cloner le dépôt : `git clone https://github.com/Mahmoud35amri/sky-courier.git && cd sky-courier`
+   (dépôt privé : l'enseignant doit y être invité comme collaborateur)
 2. Compiler, tester et empaqueter : `mvn clean package`
 3. Exécuter : `java -jar target/sky-courier.jar`
 
@@ -98,16 +118,19 @@ joueur** (State), les **power-ups actifs avec leur temps restant** et la **chaî
 recopie chaque ligne sur la console :
 
 ```
-[2026-12-01 23:41:13] [INFO] Game started (difficulty: EASY, lives: 5)
-[2026-12-01 23:41:13] [STATE] Game: MENU -> PLAYING
-[2026-12-01 23:41:14] [DECORATOR] Blaster applied to Player (duration: 10.0s) -> Courier + Blaster
-[2026-12-01 23:41:15] [STATE] Player: RUNNING -> ATTACKING
-[2026-12-01 23:41:15] [ENTITY] Created Projectile#33 at (507, 401) [right]
-[2026-12-01 23:41:46] [DECORATOR] Shield removed from Player (expired after 10.0s)
-[2026-12-01 23:41:48] [AI] Hunter#52 strategy: HoverStrategy -> ChaseStrategy (player within 229px)
-[2026-12-01 23:41:49] [COLLISION] Player hit by Hunter#52 - absorbed by Shield
-[2026-12-01 23:42:09] [STATE] Game: PLAYING -> GAME_OVER
-[2026-12-01 23:42:09] [INFO] Final score: 3200
+[2026-12-01 23:59:51] [INFO] Game started (difficulty: EASY, lives: 5)
+[2026-12-01 23:59:51] [STATE] Game: MENU -> PLAYING
+[2026-12-01 23:59:52] [DECORATOR] Blaster applied to Player (duration: 10.0s) -> Courier + Blaster
+[2026-12-01 23:59:53] [STATE] Player: RUNNING -> ATTACKING
+[2026-12-01 23:59:53] [ENTITY] Created Projectile#33 at (509, 401) [right]
+[2026-12-01 23:59:54] [DECORATOR] SpeedBoost applied to Player (duration: 6.0s) -> Courier + Blaster + SpeedBoost
+[2026-12-02 00:00:11] [COLLISION] Player stomped Crawler#32 (+200)
+[2026-12-02 00:00:17] [LEVEL] Level changed: 1 -> 2
+[2026-12-02 00:00:24] [DECORATOR] Shield removed from Player (expired after 10.0s)
+[2026-12-02 00:00:26] [AI] Hunter#50 strategy: HoverStrategy -> ChaseStrategy (player within 229px)
+[2026-12-02 00:00:27] [COLLISION] Player hit by Hunter#50 - absorbed by Shield
+[2026-12-02 00:00:42] [STATE] Game: PLAYING -> VICTORY
+[2026-12-02 00:00:42] [INFO] Final score: 4200
 ```
 
 | Catégorie | Contenu |
@@ -121,8 +144,11 @@ recopie chaque ligne sur la console :
 | `INFO` | Démarrage/fin de l'application et de la partie, vies perdues, difficulté, score final |
 | `ERROR` | Erreur inattendue (avec trace de pile) |
 
-Un **exemple de session complète** (menu → options → 3 niveaux → game over → quitter) est fourni :
-[`docs/logs/sample-session.log`](docs/logs/sample-session.log).
+Un **exemple de session complète** (lancement → menu → options → niveaux 1, 2 et 3 → victoire →
+menu → quitter, 255 lignes) est fourni : [`docs/logs/sample-session.log`](docs/logs/sample-session.log).
+Il a été enregistré dans la vraie fenêtre du jeu (boucle Swing, rendu, écouteur clavier) ; les
+touches y étaient envoyées par le pilote automatique des tests de jouabilité plutôt que par un
+humain, afin d'obtenir une session reproductible qui passe par tous les cas tracés.
 
 ## Tests
 
@@ -130,11 +156,14 @@ Un **exemple de session complète** (menu → options → 3 niveaux → game ove
 mvn test
 ```
 
-26 tests JUnit couvrent chaque patron : empilement/expiration/immuabilité des décorateurs,
+30 tests JUnit couvrent chaque patron : empilement/expiration/immuabilité des décorateurs,
 transitions d'états du joueur et du jeu, opérations récursives du Composite, changement de
-stratégie du Hunter, validité et jouabilité des cartes (largeur des trous, ennemis posés au sol),
-format du fichier de log. Les tests tournent sans écran (`java.awt.headless=true`) et écrivent
-leur journal dans `target/test-logs/`.
+stratégie du Hunter, validité des cartes (largeur des trous, ennemis posés au sol), format du
+fichier de log. **Tests de jouabilité de bout en bout** (`PlaythroughTest`) : un pilote
+automatique qui n'agit que par des appuis de touches termine chacun des 3 niveaux, puis une
+partie complète en difficulté Normale (3 vies) jusqu'à l'écran de victoire — avec la vraie
+physique, les vrais ennemis et les vraies collisions. Les tests tournent sans écran
+(`java.awt.headless=true`) et écrivent leur journal dans `target/test-logs/`.
 
 ## Diagramme UML
 
@@ -187,6 +216,10 @@ comportement = une `MovementStrategy`.
 |------|----------|--------------------------|
 | ![Menu](docs/screenshots/01-menu.png) | ![SpeedBoost](docs/screenshots/04-powerup.png) | ![Blaster](docs/screenshots/05-attacking.png) |
 
-| Pause | Changement de niveau | Game Over |
-|-------|----------------------|-----------|
-| ![Pause](docs/screenshots/06-pause.png) | ![Niveau 2](docs/screenshots/07-level2.png) | ![Game over](docs/screenshots/08-game_over.png) |
+| Pause | Changement de niveau | Niveau 3 |
+|-------|----------------------|----------|
+| ![Pause](docs/screenshots/06-pause.png) | ![Niveau 2](docs/screenshots/07-level2.png) | ![Niveau 3](docs/screenshots/07b-level3.png) |
+
+| Options | Game Over | Victoire |
+|---------|-----------|----------|
+| ![Options](docs/screenshots/02-options.png) | ![Game over](docs/screenshots/08-game_over.png) | ![Victoire](docs/screenshots/08-victory.png) |
