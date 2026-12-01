@@ -1,0 +1,20 @@
+# Build Maven
+target/
+
+# Journaux générés à l'exécution (l'exemple de session est versionné dans docs/logs/)
+logs/
+*.log.lck
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+out/
+bin/
+
+# Système
+.DS_Store
+Thumbs.db
