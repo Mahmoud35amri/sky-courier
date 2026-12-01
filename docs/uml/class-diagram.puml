@@ -1,0 +1,344 @@
+@startuml class-diagram
+!pragma layout elk
+title Sky Courier — diagramme de classes global\nState (jeu + joueur) · Decorator · Composite · Strategy · Factory · Singleton
+
+skinparam dpi 170
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 12
+skinparam titleFontSize 18
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #555555
+  ArrowColor #444444
+}
+skinparam note {
+  BackgroundColor #FFFDE7
+  BorderColor #B0A060
+}
+hide empty members
+
+package "app" #F2F2F2 {
+  class Main {
+    + {static} main(args : String[])
+  }
+}
+
+package "ui  (Swing)" #ECEFF1 {
+  class GameWindow {
+    + open()
+    - close()
+  }
+  class GamePanel {
+    - timer : javax.swing.Timer
+    - tick()
+    # paintComponent(g)
+  }
+  class Renderer
+}
+
+package "core" #F5F5F5 {
+  class Game <<State : contexte>> {
+    - state : GameState
+    - player : Player
+    - level : Level
+    - score : int
+    - lives : int
+    - playTime : double
+    + update(dt)
+    + setState(next : GameState)
+    + startNewRun()
+    + completeLevel()
+    + hurtPlayer(source) / killPlayer(cause)
+    + endRun(outcome)
+  }
+  class Input {
+    + keyDown(code) / keyUp(code)
+    + isHeld(a : Action) : boolean
+    + wasPressed(a : Action) : boolean
+    + endFrame()
+  }
+  enum Action {
+    LEFT, RIGHT, UP, DOWN, JUMP
+    FIRE, PAUSE, CONFIRM, MENU
+  }
+  enum Difficulty {
+    EASY, NORMAL, HARD
+    + getLives() : int
+  }
+  class CollisionHandler {
+    + resolve(game : Game)
+  }
+}
+
+package "state  — patron STATE (écrans)" #DCEBFA {
+  interface GameState <<State>> {
+    + name() : String
+    + enter(game : Game)
+    + update(game : Game, dt)
+    + render(screen : Screen, game : Game)
+  }
+  interface Screen {
+    + drawWorld(game) / drawHud(game)
+    + drawMenu(items, selected)
+    + drawOptions(difficulty)
+    + drawOverlay(title, accent, lines)
+  }
+  class MenuState
+  class OptionsState
+  class PlayingState
+  class PausedState
+  class GameOverState
+  class VictoryState
+}
+
+package "player  — patron STATE (personnage)" #D6E8FF {
+  class Player <<State : contexte>> {
+    - state : PlayerState
+    - abilities : PlayerAbilities
+    + update(dt, input : Input)
+    + setState(next : PlayerState)
+    + run(dir) / jump() / fire()
+    + takeHit(source) : boolean
+    + applyPowerUp(type, now)
+    + expirePowerUps(now)
+  }
+  interface PlayerState <<State>> {
+    + name() : String
+    + enter(p : Player)
+    + handleInput(p : Player, in : Input)
+    + update(p : Player, dt)
+  }
+  class IdleState
+  class RunningState
+  class JumpingState
+  class AttackingState
+  class DeadState
+}
+
+package "powerup  — patron DECORATOR" #DFF5E3 {
+  interface PlayerAbilities <<Component>> {
+    + describe() : String
+    + speedMultiplier() : double
+    + canShoot() : boolean
+    + hasShield() : boolean
+    + drawEffects(g, body, facing, now)
+    + expire(now) : PlayerAbilities
+    + consumeShield() : PlayerAbilities
+  }
+  class BaseAbilities <<ConcreteComponent>>
+  abstract class PowerUpDecorator <<Decorator>> {
+    # wrapped : PlayerAbilities
+    - appliedAt : double
+    + remaining(now) : double
+    # {abstract} rewrap(inner) : PowerUpDecorator
+  }
+  class SpeedBoost <<ConcreteDecorator>> {
+    + speedMultiplier() : double
+  }
+  class Shield <<ConcreteDecorator>> {
+    + hasShield() : boolean
+    + consumeShield() : PlayerAbilities
+  }
+  class Blaster <<ConcreteDecorator>> {
+    + canShoot() : boolean
+  }
+  enum PowerUpType {
+    SPEED_BOOST, SHIELD, BLASTER
+    + wrap(inner, now) : PowerUpDecorator
+  }
+  class PowerUpItem
+}
+
+package "world  — patron COMPOSITE" #FFEFD9 {
+  interface GameComponent <<Component>> {
+    + getName() : String
+    + update(dt, world : World)
+    + render(g, time)
+    + entities() : Stream<Entity>
+    + add(c) / remove(c)
+    + prune()
+  }
+  class GameGroup <<Composite>> {
+    - children : List<GameComponent>
+    + entitiesOf(type) : Stream<T>
+    + countAlive() : long
+  }
+  abstract class Entity <<Leaf>> {
+    # x, y, width, height
+    + destroy(reason)
+    + getBounds() : Rectangle2D
+  }
+  class Level <<Composite racine>> {
+    - solid : boolean[][]
+    + update(dt)
+    + overlapsSolid(x, y, w, h) : boolean
+    + isExitReachedBy(bounds) : boolean
+  }
+  interface World {
+    + overlapsSolid(x, y, w, h) : boolean
+    + getPlayerBounds() : Optional<Rectangle2D>
+    + spawn(p : Projectile)
+  }
+  class Platform
+  class DataChip
+  class ExitGate
+  class Projectile
+}
+
+package "enemy  — patron STRATEGY" #EDE3FA {
+  abstract class Enemy <<Strategy : contexte>> {
+    - strategy : MovementStrategy
+    + setStrategy(next, reason)
+    # think(world)
+    + {abstract} isStompable() : boolean
+  }
+  interface MovementStrategy <<Strategy>> {
+    + move(e : Enemy, world : World, dt)
+  }
+  class PatrolStrategy
+  class HoverStrategy
+  class ChaseStrategy
+  class Crawler
+  class Drone
+  class Hunter {
+    # think(world)
+  }
+  enum EnemyType {
+    CRAWLER, DRONE, HUNTER
+  }
+}
+
+package "factory  — patron FACTORY" #FFF6C7 {
+  class EntityFactory <<Factory>> {
+    + {static} createEnemy(type, x, y) : Enemy
+    + {static} createPowerUp(type, x, y) : PowerUpItem
+    + {static} createChip(x, y) : DataChip
+    + {static} createExit(x, y) : ExitGate
+    + {static} createProjectile(x, y, dir) : Projectile
+  }
+  class LevelFactory <<Factory>> {
+    + {static} create(index) : Level
+    + {static} levelCount() : int
+  }
+  class LevelMaps
+}
+
+package "logging  — patron SINGLETON" #FBE0E0 {
+  class GameLogger <<Singleton>> {
+    - GameLogger()
+    + {static} getInstance() : GameLogger
+    + info(msg) / state(subject, from, to)
+    + decorator(msg) / entity(msg)
+    + collision(msg) / level(msg) / ai(msg)
+  }
+  class LogCategory {
+    STATE, DECORATOR, ENTITY
+    COLLISION, LEVEL, AI, ERROR
+  }
+}
+
+' --- application et interface
+Main ..> GameWindow : crée
+GameWindow *-- GamePanel
+GamePanel --> Game : update(dt)
+GamePanel ..> Renderer : crée à chaque image
+Renderer ..|> Screen
+
+' --- State : écrans
+Game o--> "1" GameState : état courant
+GameState <|.. MenuState
+GameState <|.. OptionsState
+GameState <|.. PlayingState
+GameState <|.. PausedState
+GameState <|.. GameOverState
+GameState <|.. VictoryState
+GameState ..> Screen : dessine via
+Game *-- Input
+Game *-- CollisionHandler
+Game --> Difficulty
+Input ..> Action
+
+' --- State : personnage
+Game --> Player
+Player o--> "1" PlayerState : état courant
+PlayerState <|.. IdleState
+PlayerState <|.. RunningState
+PlayerState <|.. JumpingState
+PlayerState <|.. AttackingState
+PlayerState <|.. DeadState
+
+' --- Decorator
+Player o--> "1" PlayerAbilities : abilities
+PlayerAbilities <|.. BaseAbilities
+PlayerAbilities <|.. PowerUpDecorator
+PowerUpDecorator o--> "1" PlayerAbilities : wrapped
+PowerUpDecorator <|-- SpeedBoost
+PowerUpDecorator <|-- Shield
+PowerUpDecorator <|-- Blaster
+PowerUpType ..> PowerUpDecorator : wrap()
+PowerUpItem --> PowerUpType
+
+' --- Composite
+GameComponent <|.. GameGroup
+GameComponent <|.. Entity
+GameGroup o--> "*" GameComponent : children
+GameGroup <|-- Level
+Level ..|> World
+Game --> Level
+Entity <|-- Platform
+Entity <|-- DataChip
+Entity <|-- ExitGate
+Entity <|-- Projectile
+Entity <|-- PowerUpItem
+Entity <|-- Enemy
+
+' --- Strategy
+Enemy o--> "1" MovementStrategy : strategy
+MovementStrategy <|.. PatrolStrategy
+MovementStrategy <|.. HoverStrategy
+MovementStrategy <|.. ChaseStrategy
+Enemy <|-- Crawler
+Enemy <|-- Drone
+Enemy <|-- Hunter
+
+' --- Factory
+LevelFactory ..> Level : construit
+LevelFactory ..> EntityFactory
+LevelFactory ..> LevelMaps
+EntityFactory ..> Enemy : crée
+EntityFactory ..> EnemyType
+EntityFactory ..> PowerUpItem : crée
+EntityFactory ..> DataChip : crée
+EntityFactory ..> ExitGate : crée
+EntityFactory ..> Projectile : crée
+Game ..> LevelFactory
+CollisionHandler ..> Level
+
+' --- Singleton
+GameLogger ..> LogCategory
+Game ..> GameLogger : trace
+
+note right of PowerUpDecorator
+  Délègue tout à <b>wrapped</b> ;
+  chaque décorateur concret ne redéfinit
+  que ce qu'il modifie. Immuable :
+  expire() / consumeShield() reconstruisent
+  la chaîne et tracent chaque retrait.
+end note
+
+note bottom of GameLogger
+  Instance unique créée à la demande
+  (idiome « holder »). Utilisé par Game, Player,
+  les décorateurs, Entity, Enemy, les fabriques
+  et CollisionHandler → logs/game.log
+end note
+
+note right of Hunter
+  Change de stratégie à l'exécution :
+  Hover → Chase quand le joueur approche,
+  Chase → Hover quand il s'éloigne.
+end note
+@enduml
