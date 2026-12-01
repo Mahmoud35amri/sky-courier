@@ -2,7 +2,7 @@
 target/
 
 # Journaux générés à l'exécution (l'exemple de session est versionné dans docs/logs/)
-logs/
+/logs/
 *.log.lck
 
 # IDE
