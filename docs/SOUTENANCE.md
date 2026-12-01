@@ -5,7 +5,7 @@ code source, jeu en exécution.
 
 ## 0. Préparation (avant d'entrer)
 
-- [ ] `mvn clean package` passe (26 tests verts) et `java -jar target/sky-courier.jar` démarre.
+- [ ] `mvn clean package` passe (30 tests verts) et `java -jar target/sky-courier.jar` démarre.
 - [ ] Le diagramme `docs/uml/class-diagram.svg` est ouvert dans le navigateur (zoomable).
 - [ ] L'IDE est ouvert sur les fichiers cités ci-dessous.
 - [ ] Un second terminal suit le log en direct :
@@ -25,7 +25,7 @@ code source, jeu en exécution.
 | 8 | Prendre le **Shield**, se faire toucher : la bulle disparaît | `Player hit by ... - absorbed by Shield`, `Shield removed (absorbed a hit)` |
 | 9 | Atteindre EXIT : niveau 2 | `[LEVEL] Level 1 completed`, `Level changed: 1 -> 2` |
 | 10 | Approcher un **Hunter** (niveau 2) : il fonce sur le joueur | `[AI] Hunter#.. strategy: HoverStrategy -> ChaseStrategy` |
-| 11 | Mourir jusqu'au Game Over (ou montrer `docs/logs/sample-session.log`) | `Player: X -> DEAD`, `Game: PLAYING -> GAME_OVER`, `Final score: ...` |
+| 11 | Finir le niveau 3 (ou mourir jusqu'au Game Over) ; sinon montrer `docs/logs/sample-session.log` (partie complète jusqu'à la victoire) | `Game: PLAYING -> VICTORY` ou `-> GAME_OVER`, `Final score: ...` |
 
 Si le jeu pose problème le jour J : montrer `docs/screenshots/` et `docs/logs/sample-session.log`,
 puis passer directement à l'architecture (FAQ du sujet).
@@ -99,7 +99,7 @@ fichier est inaccessible, le jeu continue avec la console.
 | Retirer un power-up *au milieu* d'une chaîne de décorateurs | Décorateurs immuables + `rewrap()` : `expire()` reconstruit la chaîne sans muter l'objet décoré |
 | Tester la logique sans écran | Interface `Screen` entre états et Swing ; tests en mode headless |
 | Collisions fiables (pas de traversée de mur) | Grille de tuiles, résolution axe X puis axe Y, pas de temps plafonné (`MAX_DT`) |
-| Niveaux jouables | Test qui vérifie la largeur des trous, les ennemis posés au sol, le départ et la sortie |
+| Niveaux jouables | Test de carte (largeur des trous, ennemis posés au sol, départ, sortie) + `PlaythroughTest` : un pilote automatique, uniquement par touches, termine chaque niveau et une partie complète. Il a révélé un saut impossible au niveau 3 (corrigé : `fix/level3-main-path`) |
 | Log lisible | Identifiant par entité (`Crawler#3`), raison de chaque destruction/retrait |
 
 ## 3. Questions probables (5 min)
@@ -126,7 +126,7 @@ fichier est inaccessible, le jeu continue avec la console.
 
 | Point | Où le vérifier |
 |-------|----------------|
-| Jeu fonctionnel, démarre sans erreur | `java -jar target/sky-courier.jar` |
+| Jeu fonctionnel, démarre sans erreur | `java -jar target/sky-courier.jar` ; `PlaythroughTest` (3 niveaux + victoire) |
 | ≥ 4 patterns correctement implémentés | 6 patrons : tableau du README + diagramme |
 | Logging des événements requis | `docs/logs/sample-session.log` (STATE, DECORATOR, ENTITY, COLLISION, LEVEL, INFO, AI) |
 | Diagramme UML complet et à jour | `docs/uml/class-diagram.png` / `.svg` / `.puml` |
