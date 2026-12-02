@@ -6,9 +6,10 @@ import java.awt.geom.AffineTransform;
 import java.awt.geom.Rectangle2D;
 import java.util.Objects;
 import java.util.Optional;
-import tn.enicar.skycourier.audio.Sound;
 import tn.enicar.skycourier.core.Action;
 import tn.enicar.skycourier.core.Input;
+import tn.enicar.skycourier.event.EventBus;
+import tn.enicar.skycourier.event.GameEvent;
 import tn.enicar.skycourier.factory.EntityFactory;
 import tn.enicar.skycourier.logging.GameLogger;
 import tn.enicar.skycourier.powerup.BaseAbilities;
@@ -49,6 +50,8 @@ public class Player {
     /** Rendu : vitesse verticale (px/s) qui donne un étirement de 100 %, et étirement maximal. */
     private static final double STRETCH_SPEED = 6000;
     private static final double MAX_STRETCH = 0.12;
+    /** Vitesse de chute (px/s) à partir de laquelle un atterrissage est signalé (poussière). */
+    private static final double LANDING_EVENT_SPEED = 400;
 
     private static final int TILE = Level.TILE;
     private static final double EPSILON = 0.01;
@@ -61,6 +64,7 @@ public class Player {
     private static final Color ANTENNA = new Color(255, 236, 160);
 
     private final GameLogger log = GameLogger.getInstance();
+    private final EventBus events;
     private PlayerState state = new IdleState();
     private PlayerAbilities abilities = new BaseAbilities();
     private World world;
@@ -78,6 +82,16 @@ public class Player {
     private double animationTime;
     private boolean dead;
     private boolean respawnReady;
+
+    /** Coursier autonome (tests) : ses événements ne sont écoutés par personne. */
+    public Player() {
+        this(new EventBus());
+    }
+
+    /** @param events sujet sur lequel le coursier publie sauts, tirs, coups et mort */
+    public Player(EventBus events) {
+        this.events = Objects.requireNonNull(events, "events");
+    }
 
     /** Place le coursier dans un monde, les pieds au point donné. */
     public void enterWorld(World newWorld, double footX, double footY) {
@@ -122,7 +136,7 @@ public class Player {
         onGround = false;
         coyoteTime = 0;
         jumpBufferTime = 0;
-        Sound.JUMP.play();
+        events.publish(GameEvent.at(GameEvent.Type.PLAYER_JUMPED, getCenterX(), getBottom()));
     }
 
     /** Saut demandé récemment (tampon de saut). */
@@ -159,16 +173,21 @@ public class Player {
             return;
         }
         fireCooldown = FIRE_COOLDOWN;
-        Sound.SHOOT.play();
+        events.publish(GameEvent.at(GameEvent.Type.SHOT_FIRED, getCenterX(), y + HEIGHT / 2));
         double startX = facing > 0 ? x + WIDTH : x - 14;
         world.spawn(EntityFactory.createProjectile(startX, y + HEIGHT / 2, facing));
     }
 
     /** Gravité + déplacement avec collisions sur la grille de tuiles (axe X puis axe Y). */
     public void applyPhysics(double dt) {
+        boolean wasOnGround = onGround;
         vy = Math.min(vy + GRAVITY * dt, MAX_FALL_SPEED);
+        double impact = vy;
         moveHorizontally(vx * dt);
         moveVertically(vy * dt);
+        if (onGround && !wasOnGround && impact > LANDING_EVENT_SPEED) {
+            events.publish(GameEvent.at(GameEvent.Type.PLAYER_LANDED, getCenterX(), getBottom()));
+        }
         coyoteTime = onGround ? COYOTE_TIME : Math.max(0, coyoteTime - dt);
         if (onGround) {
             airJumpsUsed = 0;
@@ -232,7 +251,7 @@ public class Player {
         if (abilities.hasShield()) {
             log.collision("Player hit by " + source + " - absorbed by Shield");
             abilities = abilities.consumeShield();
-            Sound.SHIELD_HIT.play();
+            events.publish(GameEvent.at(GameEvent.Type.SHIELD_ABSORBED, getCenterX(), y + HEIGHT / 2));
             invulnerableTime = HIT_GRACE;
             vy = -250;
             return false;
@@ -255,7 +274,7 @@ public class Player {
         abilities.activePowerUps().forEach(p -> log.decorator(p.label() + " removed from Player (player died)"));
         abilities = new BaseAbilities();
         log.info("Player died (" + cause + ")");
-        Sound.DEATH.play();
+        events.publish(GameEvent.at(GameEvent.Type.PLAYER_DIED, getCenterX(), y + HEIGHT / 2));
         setState(new DeadState());
         return true;
     }

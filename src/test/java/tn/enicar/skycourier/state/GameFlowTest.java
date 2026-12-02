@@ -6,10 +6,13 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import java.awt.event.KeyEvent;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.util.ArrayList;
+import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import tn.enicar.skycourier.core.Difficulty;
 import tn.enicar.skycourier.core.Game;
+import tn.enicar.skycourier.event.GameEvent;
 import tn.enicar.skycourier.logging.GameLogger;
 import tn.enicar.skycourier.player.DeadState;
 import tn.enicar.skycourier.world.Checkpoint;
@@ -102,6 +105,20 @@ class GameFlowTest {
         assertEquals("IDLE", game.getPlayer().getState().name(), "réapparu");
         assertEquals(flag.getFootX(), game.getPlayer().getCenterX(), 1e-9);
         assertEquals(flag.getFootY(), game.getPlayer().getBottom(), 1.0);
+    }
+
+    @Test
+    void gameplayIsPublishedToObservers() {
+        List<GameEvent.Type> heard = new ArrayList<>();
+        game.getEvents().subscribe(e -> heard.add(e.type()));
+        press(KeyEvent.VK_ENTER);
+
+        press(KeyEvent.VK_SPACE);
+        game.reachCheckpoint(game.getLevel().getCheckpoints().entitiesOf(Checkpoint.class).findFirst().orElseThrow());
+        game.killPlayer("test");
+
+        assertEquals(List.of(GameEvent.Type.PLAYER_JUMPED, GameEvent.Type.CHECKPOINT_REACHED, GameEvent.Type.PLAYER_DIED),
+                heard);
     }
 
     @Test

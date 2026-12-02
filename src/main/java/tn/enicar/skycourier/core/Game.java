@@ -1,9 +1,10 @@
 package tn.enicar.skycourier.core;
 
-import java.awt.Color;
 import java.util.Locale;
 import java.util.Objects;
-import tn.enicar.skycourier.audio.Sound;
+import tn.enicar.skycourier.audio.SoundListener;
+import tn.enicar.skycourier.event.EventBus;
+import tn.enicar.skycourier.event.GameEvent;
 import tn.enicar.skycourier.factory.LevelFactory;
 import tn.enicar.skycourier.logging.GameLogger;
 import tn.enicar.skycourier.player.Player;
@@ -11,6 +12,7 @@ import tn.enicar.skycourier.state.GameState;
 import tn.enicar.skycourier.state.MenuState;
 import tn.enicar.skycourier.state.VictoryState;
 import tn.enicar.skycourier.world.Checkpoint;
+import tn.enicar.skycourier.world.EffectsListener;
 import tn.enicar.skycourier.world.Level;
 
 /**
@@ -25,13 +27,12 @@ public class Game {
 
     /** Bonus accordé à la fin de chaque niveau. */
     public static final int LEVEL_BONUS = 500;
-    private static final Color DEATH_SPARKS = new Color(255, 159, 28);
-    private static final Color CHECKPOINT_SPARKS = new Color(6, 214, 160);
 
     private final GameLogger log = GameLogger.getInstance();
     private final Input input = new Input();
     private final CollisionHandler collisions = new CollisionHandler();
     private final HighScore highScore = HighScore.fromSystemProperties();
+    private final EventBus events = new EventBus();
     private GameState state = new MenuState();
     private Difficulty difficulty = Difficulty.NORMAL;
     private Player player;
@@ -46,6 +47,12 @@ public class Game {
     private double respawnY;
     private boolean exitRequested;
     private boolean newRecord;
+
+    /** Abonne les observateurs standard : effets sonores et particules du niveau courant. */
+    public Game() {
+        events.subscribe(new SoundListener());
+        events.subscribe(new EffectsListener(() -> level == null ? null : level.getEffects()));
+    }
 
     /** Fait avancer le jeu d'une image. */
     public void update(double dt) {
@@ -68,7 +75,7 @@ public class Game {
         playTime = 0;
         levelIndex = 0;
         newRecord = false;
-        player = new Player();
+        player = new Player(events);
         log.info("Game started (difficulty: " + difficulty + ", lives: " + lives + ")");
         loadLevel();
     }
@@ -87,7 +94,7 @@ public class Game {
     /** Sortie atteinte : niveau suivant, ou victoire après le dernier. */
     public void completeLevel() {
         addScore(LEVEL_BONUS);
-        Sound.LEVEL_UP.play();
+        events.publish(GameEvent.scored(GameEvent.Type.LEVEL_COMPLETED, player.getCenterX(), player.getY(), LEVEL_BONUS));
         log.level("Level " + level.getNumber() + " completed in " + formatClock(playTime - levelStartTime)
                 + " (+" + LEVEL_BONUS + ")");
         if (levelIndex + 1 < LevelFactory.levelCount()) {
@@ -124,8 +131,6 @@ public class Game {
     }
 
     private void loseLife() {
-        level.getEffects().burst(player.getCenterX(), player.getY() + Player.HEIGHT / 2, DEATH_SPARKS, 28, 300);
-        level.getEffects().shake(0.7);
         lives = Math.max(0, lives - 1);
         log.info("Player lost a life (" + lives + " left)");
     }
@@ -140,9 +145,7 @@ public class Game {
             return;
         }
         log.level("Checkpoint reached: " + flag.getName() + " at " + flag.position());
-        Sound.CHECKPOINT.play();
-        level.getEffects().burst(flag.getCenterX(), flag.getY() + 8, CHECKPOINT_SPARKS, 16, 180);
-        level.getEffects().popup("POINT DE PASSAGE", flag.getCenterX(), flag.getY() - 6, CHECKPOINT_SPARKS);
+        events.publish(GameEvent.at(GameEvent.Type.CHECKPOINT_REACHED, flag.getCenterX(), flag.getY() + 8));
         if (flag.getFootX() > respawnX) {
             respawnX = flag.getFootX();
             respawnY = flag.getFootY();
@@ -174,6 +177,11 @@ public class Game {
 
     public Input getInput() {
         return input;
+    }
+
+    /** Sujet du patron Observer : publier ici, ou s'abonner pour réagir aux événements. */
+    public EventBus getEvents() {
+        return events;
     }
 
     public CollisionHandler getCollisions() {
