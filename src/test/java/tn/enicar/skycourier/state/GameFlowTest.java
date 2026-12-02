@@ -12,6 +12,8 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import tn.enicar.skycourier.core.Difficulty;
 import tn.enicar.skycourier.core.Game;
+import tn.enicar.skycourier.core.Settings;
+import tn.enicar.skycourier.core.SettingsStore;
 import tn.enicar.skycourier.event.GameEvent;
 import tn.enicar.skycourier.logging.GameLogger;
 import tn.enicar.skycourier.player.DeadState;
@@ -134,6 +136,30 @@ class GameFlowTest {
 
         press(KeyEvent.VK_ENTER); // nouveau menu : « Démarrer » est sélectionné
         assertEquals(1, game.getLives());
+    }
+
+    @Test
+    void optionsToggleSoundVolumeAndFullscreen() {
+        Settings before = game.getSettings();
+        press(KeyEvent.VK_DOWN);
+        press(KeyEvent.VK_ENTER);
+
+        press(KeyEvent.VK_DOWN); // Son
+        press(KeyEvent.VK_RIGHT);
+        press(KeyEvent.VK_DOWN); // Volume
+        press(KeyEvent.VK_RIGHT);
+        press(KeyEvent.VK_DOWN); // Plein écran
+        press(KeyEvent.VK_RIGHT);
+
+        Settings after = game.getSettings();
+        try {
+            assertEquals(!before.sound(), after.sound());
+            assertEquals(Math.min(100, before.volume() + Settings.VOLUME_STEP), after.volume());
+            assertEquals(!before.fullscreen(), after.fullscreen());
+            assertEquals(after, SettingsStore.fromSystemProperties().load(), "enregistré");
+        } finally {
+            game.updateSettings(before);
+        }
     }
 
     @Test

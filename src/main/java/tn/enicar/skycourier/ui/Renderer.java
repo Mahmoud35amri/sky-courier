@@ -11,7 +11,6 @@ import java.awt.geom.Path2D;
 import java.util.List;
 import java.util.Random;
 import tn.enicar.skycourier.boss.Warden;
-import tn.enicar.skycourier.core.Difficulty;
 import tn.enicar.skycourier.core.Game;
 import tn.enicar.skycourier.player.Player;
 import tn.enicar.skycourier.powerup.PowerUpDecorator;
@@ -335,13 +334,16 @@ final class Renderer implements Screen {
     }
 
     @Override
-    public void drawOptions(Difficulty difficulty) {
+    public void drawOptions(List<String> rows, int selected) {
         drawBackdrop(0, Theme.DUSK, System.nanoTime() / 1e9);
         drawVignette();
-        drawCentered("OPTIONS", HEADING, ACCENT, 150);
-        drawCentered("Difficulté :   ‹  " + difficulty.getLabel() + "  ›", ITEM, TEXT, 260);
-        drawCentered("Vies au départ : " + difficulty.getLives(), ITEM, TEXT_DIM, 310);
-        drawCentered("← → : changer    Entrée / Échap : retour au menu", SMALL, TEXT_DIM, 420);
+        drawCentered("OPTIONS", HEADING, ACCENT, 130);
+        g.setColor(HUD_BAR);
+        g.fillRoundRect(width / 2 - 270, 168, 540, 46 * rows.size() + 22, 22, 22);
+        for (int i = 0; i < rows.size(); i++) {
+            drawCentered(rows.get(i), ITEM, i == selected ? ACCENT : TEXT_DIM, 206 + i * 46);
+        }
+        drawCentered("↑ ↓ : choisir    ← → : changer    Entrée / Échap : retour au menu", SMALL, TEXT_DIM, 430);
     }
 
     @Override

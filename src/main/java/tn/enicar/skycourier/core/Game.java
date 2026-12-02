@@ -2,6 +2,7 @@ package tn.enicar.skycourier.core;
 
 import java.util.Locale;
 import java.util.Objects;
+import tn.enicar.skycourier.audio.Sound;
 import tn.enicar.skycourier.audio.SoundListener;
 import tn.enicar.skycourier.event.EventBus;
 import tn.enicar.skycourier.event.GameEvent;
@@ -33,6 +34,8 @@ public class Game {
     private final CollisionHandler collisions = new CollisionHandler();
     private final HighScore highScore = HighScore.fromSystemProperties();
     private final EventBus events = new EventBus();
+    private final SettingsStore settingsStore = SettingsStore.fromSystemProperties();
+    private Settings settings = settingsStore.load();
     private GameState state = new MenuState();
     private Difficulty difficulty = Difficulty.NORMAL;
     private Player player;
@@ -52,6 +55,7 @@ public class Game {
     public Game() {
         events.subscribe(new SoundListener());
         events.subscribe(new EffectsListener(() -> level == null ? null : level.getEffects()));
+        Sound.configure(settings.sound(), settings.volume());
     }
 
     /** Fait avancer le jeu d'une image. */
@@ -163,6 +167,18 @@ public class Game {
 
     public void requestExit() {
         exitRequested = true;
+    }
+
+    /** Applique et enregistre de nouveaux réglages (son immédiat ; l'affichage suit à l'image suivante). */
+    public void updateSettings(Settings next) {
+        settings = Objects.requireNonNull(next, "settings");
+        settingsStore.save(next);
+        Sound.configure(next.sound(), next.volume());
+        log.info("Settings changed: " + next.describe());
+    }
+
+    public Settings getSettings() {
+        return settings;
     }
 
     public void setDifficulty(Difficulty value) {

@@ -9,6 +9,7 @@ import java.awt.event.FocusAdapter;
 import java.awt.event.FocusEvent;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
+import java.util.function.Consumer;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.Timer;
@@ -29,12 +30,16 @@ final class GamePanel extends JPanel {
 
     private final Game game;
     private final Runnable onExit;
+    private final Consumer<Boolean> onFullscreen;
     private final Timer timer;
     private long lastTick;
+    private boolean fullscreen;
 
-    GamePanel(Game game, Runnable onExit) {
+    /** @param onFullscreen appelé quand le réglage « plein écran » change (vrai = plein écran) */
+    GamePanel(Game game, Runnable onExit, Consumer<Boolean> onFullscreen) {
         this.game = game;
         this.onExit = onExit;
+        this.onFullscreen = onFullscreen;
         this.timer = new Timer(FRAME_MILLIS, e -> tick());
         setPreferredSize(new Dimension(WIDTH, HEIGHT));
         setBackground(Color.BLACK);
@@ -87,6 +92,10 @@ final class GamePanel extends JPanel {
             onExit.run();
             return;
         }
+        if (game.getSettings().fullscreen() != fullscreen) {
+            fullscreen = game.getSettings().fullscreen();
+            onFullscreen.accept(fullscreen);
+        }
         repaint();
     }
 
@@ -97,6 +106,11 @@ final class GamePanel extends JPanel {
         try {
             g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
             g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
+            // Image de 960 x 544 agrandie pour remplir le panneau (plein écran), bandes noires autour.
+            double scale = Math.min(getWidth() / (double) WIDTH, getHeight() / (double) HEIGHT);
+            g.translate((getWidth() - WIDTH * scale) / 2, (getHeight() - HEIGHT * scale) / 2);
+            g.scale(scale, scale);
+            g.clipRect(0, 0, WIDTH, HEIGHT);
             game.getState().render(new Renderer(g, WIDTH, HEIGHT), game);
         } finally {
             g.dispose();

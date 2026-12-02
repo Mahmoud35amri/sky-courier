@@ -2,7 +2,6 @@ package tn.enicar.skycourier.state;
 
 import java.awt.Color;
 import java.util.List;
-import tn.enicar.skycourier.core.Difficulty;
 import tn.enicar.skycourier.core.Game;
 
 /**
@@ -21,7 +20,8 @@ public interface Screen {
     /** Menu principal ; {@code bestScore} vaut 0 tant qu'aucun record n'existe. */
     void drawMenu(List<String> items, int selected, int bestScore);
 
-    void drawOptions(Difficulty difficulty);
+    /** Écran Options : une ligne par réglage, {@code selected} est la ligne active. */
+    void drawOptions(List<String> rows, int selected);
 
     /** Écran de transition (Pause, Game Over, Victoire) affiché par-dessus le jeu. */
     void drawOverlay(String title, Color accent, List<String> lines);

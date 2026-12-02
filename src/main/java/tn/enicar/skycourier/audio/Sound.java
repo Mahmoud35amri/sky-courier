@@ -5,6 +5,7 @@ import java.util.Map;
 import javax.sound.sampled.AudioFormat;
 import javax.sound.sampled.AudioSystem;
 import javax.sound.sampled.Clip;
+import javax.sound.sampled.FloatControl;
 import javax.sound.sampled.LineUnavailableException;
 import tn.enicar.skycourier.logging.GameLogger;
 
@@ -35,6 +36,9 @@ public enum Sound {
     /** Montée/descente du volume en début et fin de note, contre les « clics ». */
     private static final double RAMP = 0.004;
     private static final Map<Sound, Clip> CLIPS = new EnumMap<>(Sound.class);
+    private static volatile boolean muted;
+    /** Volume entre 0 et 1, appliqué au gain de chaque clip. */
+    private static volatile double volume = 0.8;
 
     private final byte[] pcm;
 
@@ -45,7 +49,7 @@ public enum Sound {
     /** Joue l'effet (le relance s'il était déjà en cours). Sans effet si le son est désactivé. */
     public void play() {
         Clip clip = CLIPS.get(this);
-        if (clip == null) {
+        if (clip == null || muted || volume <= 0) {
             return;
         }
         clip.stop();
@@ -60,6 +64,7 @@ public enum Sound {
             for (Sound sound : values()) {
                 Clip clip = AudioSystem.getClip();
                 clip.open(format, sound.pcm, 0, sound.pcm.length);
+                applyVolume(clip);
                 CLIPS.put(sound, clip);
             }
             GameLogger.getInstance().info("Sound enabled (" + CLIPS.size() + " effects)");
@@ -68,6 +73,23 @@ public enum Sound {
             CLIPS.clear();
             GameLogger.getInstance().info("Sound disabled: " + e.getMessage());
         }
+    }
+
+    /** Réglages de l'écran Options : son coupé ou non, volume en %. */
+    public static void configure(boolean soundOn, int volumePercent) {
+        muted = !soundOn;
+        volume = Math.max(0, Math.min(100, volumePercent)) / 100.0;
+        CLIPS.values().forEach(Sound::applyVolume);
+    }
+
+    /** Volume linéaire converti en gain (dB), borné par ce que la carte son accepte. */
+    private static void applyVolume(Clip clip) {
+        if (!clip.isControlSupported(FloatControl.Type.MASTER_GAIN)) {
+            return;
+        }
+        FloatControl gain = (FloatControl) clip.getControl(FloatControl.Type.MASTER_GAIN);
+        double db = volume <= 0 ? gain.getMinimum() : 20 * Math.log10(volume);
+        gain.setValue((float) Math.max(gain.getMinimum(), Math.min(gain.getMaximum(), db)));
     }
 
     int sampleCount() {

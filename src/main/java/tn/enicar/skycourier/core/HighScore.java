@@ -27,11 +27,7 @@ public final class HighScore {
 
     /** Fichier par défaut : {@code ~/.sky-courier/highscore.txt}, sauf si {@link #FILE_PROPERTY} est défini. */
     public static HighScore fromSystemProperties() {
-        String custom = System.getProperty(FILE_PROPERTY);
-        Path file = custom != null
-                ? Path.of(custom)
-                : Path.of(System.getProperty("user.home"), ".sky-courier", "highscore.txt");
-        return new HighScore(file.toAbsolutePath());
+        return new HighScore(UserFiles.resolve(FILE_PROPERTY, "highscore.txt"));
     }
 
     public int best() {
