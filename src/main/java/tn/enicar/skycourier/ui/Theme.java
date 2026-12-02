@@ -21,7 +21,11 @@ record Theme(Color skyTop, Color skyBottom, Color horizonGlow, Color farCity, Co
     static final Theme STORM = new Theme(new Color(8, 10, 20), new Color(40, 46, 66), new Color(150, 170, 220, 35),
             new Color(22, 26, 40), new Color(30, 34, 52), new Color(190, 205, 255, 55), false, false, Weather.STORM);
 
-    private static final Theme[] BY_LEVEL = {DUSK, DOCKS, STORM};
+    /** Niveau 4 « Core Tower » : alerte rouge autour de la tour du boss. */
+    static final Theme CORE = new Theme(new Color(22, 6, 20), new Color(92, 20, 42), new Color(255, 70, 60, 90),
+            new Color(40, 14, 30), new Color(58, 20, 42), new Color(255, 120, 90, 80), true, false, Weather.CLEAR);
+
+    private static final Theme[] BY_LEVEL = {DUSK, DOCKS, STORM, CORE};
 
     /** Ambiance du niveau {@code number} (1, 2, 3... ; au-delà, elles se répètent). */
     static Theme forLevel(int number) {

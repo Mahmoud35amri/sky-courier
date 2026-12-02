@@ -58,6 +58,31 @@ public abstract class Enemy extends Entity implements Mobile {
     /** Peut-on éliminer cet ennemi en lui sautant dessus ? */
     public abstract boolean isStompable();
 
+    /**
+     * Coup reçu (écrasement ou tir). Par défaut l'ennemi est détruit ; un boss peut encaisser.
+     *
+     * @return vrai si ce coup le détruit
+     */
+    public boolean takeHit(String cause) {
+        destroy(cause);
+        return true;
+    }
+
+    /** Un tir peut-il le toucher en ce moment ? (sinon il est dévié) */
+    public boolean isVulnerable() {
+        return true;
+    }
+
+    /** Son contact blesse-t-il le coursier en ce moment ? */
+    public boolean isHarmful() {
+        return true;
+    }
+
+    /** Est-ce un boss (barre de vie, événements dédiés) ? */
+    public boolean isBoss() {
+        return false;
+    }
+
     /** Points gagnés en éliminant cet ennemi. */
     public abstract int getScoreValue();
 }

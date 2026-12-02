@@ -1,5 +1,6 @@
 package tn.enicar.skycourier.factory;
 
+import tn.enicar.skycourier.enemy.Enemy;
 import tn.enicar.skycourier.enemy.EnemyType;
 import tn.enicar.skycourier.logging.GameLogger;
 import tn.enicar.skycourier.powerup.PowerUpType;
@@ -68,6 +69,8 @@ public final class LevelFactory {
         if (level.getExit() == null) {
             throw new IllegalStateException("Niveau " + number + " : sortie '" + EXIT + "' manquante");
         }
+        // Un boss garde la sortie : elle reste verrouillée tant qu'il est en vie.
+        level.getEnemies().entitiesOf(Enemy.class).filter(Enemy::isBoss).findFirst().ifPresent(level.getExit()::guardedBy);
         GameLogger.getInstance().level("Level " + number + " \"" + title + "\" built: " + platforms + " platforms, "
                 + level.getCollectibles().countAlive() + " chips, " + level.getEnemies().countAlive() + " enemies, "
                 + level.getPowerUps().countAlive() + " power-ups, " + level.getCheckpoints().countAlive() + " checkpoints, "

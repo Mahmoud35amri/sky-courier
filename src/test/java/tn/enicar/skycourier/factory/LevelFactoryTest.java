@@ -46,6 +46,8 @@ class LevelFactoryTest {
             level.getDynamicPlatforms().entitiesOf(DynamicPlatform.class).forEach(p ->
                     assertFalse(level.overlapsSolid(p.getX(), p.getY(), p.getWidth(), p.getHeight()),
                             p.getName() + " empiète sur le décor"));
+            boolean hasBoss = level.getEnemies().entitiesOf(Enemy.class).anyMatch(Enemy::isBoss);
+            assertEquals(hasBoss, level.getExit().isLocked(), "seul un boss verrouille la sortie");
             assertGroundGapsAreJumpable(level);
         }
     }

@@ -5,6 +5,9 @@ import java.util.Comparator;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.function.Supplier;
+import tn.enicar.skycourier.event.EventBus;
+import tn.enicar.skycourier.event.GameEvent;
+import tn.enicar.skycourier.logging.GameLogger;
 
 /**
  * Racine du patron <b>Composite</b> : un niveau est un groupe qui contient d'autres groupes.
@@ -48,6 +51,8 @@ public final class Level extends GameGroup implements World {
     private final Effects effects = new Effects();
     private ExitGate exit;
     private Supplier<Optional<Rectangle2D>> playerTracker = Optional::empty;
+    private EventBus events = new EventBus();
+    private boolean exitWasLocked;
 
     public Level(int number, String title, boolean[][] solid, double spawnX, double spawnY) {
         super("Level " + number);
@@ -75,6 +80,22 @@ public final class Level extends GameGroup implements World {
     /** Met à jour tout l'arbre du niveau, le niveau servant lui-même de {@link World}. */
     public void update(double dt) {
         update(dt, this);
+        boolean locked = exit != null && exit.isLocked();
+        if (exitWasLocked && !locked) {
+            GameLogger.getInstance().level(getName() + " exit unlocked (guardian destroyed)");
+            publish(GameEvent.at(GameEvent.Type.EXIT_OPENED, exit.getCenterX(), exit.getY()));
+        }
+        exitWasLocked = locked;
+    }
+
+    /** Relie le niveau au sujet du jeu : les événements de ses composants y sont publiés. */
+    public void connectEvents(EventBus bus) {
+        this.events = Objects.requireNonNull(bus, "bus");
+    }
+
+    @Override
+    public void publish(GameEvent event) {
+        events.publish(event);
     }
 
     public void setExit(ExitGate gate) {
@@ -91,7 +112,7 @@ public final class Level extends GameGroup implements World {
     }
 
     public boolean isExitReachedBy(Rectangle2D playerBounds) {
-        return exit != null && exit.intersects(playerBounds);
+        return exit != null && !exit.isLocked() && exit.intersects(playerBounds);
     }
 
     @Override

@@ -10,17 +10,24 @@ import tn.enicar.skycourier.event.GameEventListener;
  */
 public final class SoundListener implements GameEventListener {
 
-    private static final Map<GameEvent.Type, Sound> SOUNDS = new EnumMap<>(Map.of(
-            GameEvent.Type.PLAYER_JUMPED, Sound.JUMP,
-            GameEvent.Type.SHOT_FIRED, Sound.SHOOT,
-            GameEvent.Type.SHIELD_ABSORBED, Sound.SHIELD_HIT,
-            GameEvent.Type.PLAYER_DIED, Sound.DEATH,
-            GameEvent.Type.CHIP_COLLECTED, Sound.CHIP,
-            GameEvent.Type.POWER_UP_TAKEN, Sound.POWER_UP,
-            GameEvent.Type.ENEMY_STOMPED, Sound.STOMP,
-            GameEvent.Type.ENEMY_SHOT, Sound.STOMP,
-            GameEvent.Type.CHECKPOINT_REACHED, Sound.CHECKPOINT,
-            GameEvent.Type.LEVEL_COMPLETED, Sound.LEVEL_UP));
+    private static final Map<GameEvent.Type, Sound> SOUNDS = new EnumMap<>(GameEvent.Type.class);
+
+    static {
+        SOUNDS.put(GameEvent.Type.PLAYER_JUMPED, Sound.JUMP);
+        SOUNDS.put(GameEvent.Type.SHOT_FIRED, Sound.SHOOT);
+        SOUNDS.put(GameEvent.Type.SHIELD_ABSORBED, Sound.SHIELD_HIT);
+        SOUNDS.put(GameEvent.Type.PLAYER_DIED, Sound.DEATH);
+        SOUNDS.put(GameEvent.Type.CHIP_COLLECTED, Sound.CHIP);
+        SOUNDS.put(GameEvent.Type.POWER_UP_TAKEN, Sound.POWER_UP);
+        SOUNDS.put(GameEvent.Type.ENEMY_STOMPED, Sound.STOMP);
+        SOUNDS.put(GameEvent.Type.ENEMY_SHOT, Sound.STOMP);
+        SOUNDS.put(GameEvent.Type.CHECKPOINT_REACHED, Sound.CHECKPOINT);
+        SOUNDS.put(GameEvent.Type.LEVEL_COMPLETED, Sound.LEVEL_UP);
+        SOUNDS.put(GameEvent.Type.BOSS_SLAM, Sound.SLAM);
+        SOUNDS.put(GameEvent.Type.BOSS_HIT, Sound.BOSS_HIT);
+        SOUNDS.put(GameEvent.Type.BOSS_DEFEATED, Sound.EXPLOSION);
+        SOUNDS.put(GameEvent.Type.EXIT_OPENED, Sound.CHECKPOINT);
+    }
 
     @Override
     public void onEvent(GameEvent event) {

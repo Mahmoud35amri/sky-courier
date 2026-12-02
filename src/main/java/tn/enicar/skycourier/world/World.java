@@ -1,6 +1,7 @@
 package tn.enicar.skycourier.world;
 
 import java.awt.geom.Rectangle2D;
+import tn.enicar.skycourier.event.GameEvent;
 import java.util.Optional;
 
 /**
@@ -24,5 +25,9 @@ public interface World {
      */
     default Optional<DynamicPlatform> landingPlatform(double x, double width, double previousBottom, double bottom) {
         return Optional.empty();
+    }
+
+    /** Publie un événement de jeu émis par un composant du niveau (ex. plongeon du boss). */
+    default void publish(GameEvent event) {
     }
 }

@@ -83,6 +83,7 @@ public class Game {
     private void loadLevel() {
         level = LevelFactory.create(levelIndex);
         level.trackPlayer(player::livingBounds);
+        level.connectEvents(events);
         player.enterWorld(level, level.getSpawnX(), level.getSpawnY());
         chipsInLevel = level.getCollectibles().countAlive();
         levelStartTime = playTime;

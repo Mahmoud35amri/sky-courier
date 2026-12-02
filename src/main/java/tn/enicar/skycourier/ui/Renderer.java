@@ -10,6 +10,7 @@ import java.awt.RadialGradientPaint;
 import java.awt.geom.Path2D;
 import java.util.List;
 import java.util.Random;
+import tn.enicar.skycourier.boss.Warden;
 import tn.enicar.skycourier.core.Difficulty;
 import tn.enicar.skycourier.core.Game;
 import tn.enicar.skycourier.player.Player;
@@ -38,6 +39,8 @@ final class Renderer implements Screen {
     private static final Color ACCENT = new Color(255, 159, 28);
     private static final Color LIFE = new Color(239, 71, 111);
     private static final Color SHADE = new Color(0, 0, 0, 160);
+    private static final Color BOSS_BAR = new Color(239, 71, 111);
+    private static final Color BOSS_BAR_EMPTY = new Color(70, 30, 50);
 
     private static final Font TITLE = new Font(Font.SANS_SERIF, Font.BOLD, 60);
     private static final Font HEADING = new Font(Font.SANS_SERIF, Font.BOLD, 34);
@@ -266,11 +269,29 @@ final class Renderer implements Screen {
         for (PowerUpDecorator powerUp : player.getAbilities().activePowerUps().toList()) {
             px += drawPowerUpPill(powerUp, game.getPlayTime(), px, 42) + 8;
         }
+        game.getLevel().getEnemies().entitiesOf(Warden.class).findFirst().ifPresent(this::drawBossBar);
         g.setColor(HUD_BAR);
         g.fillRect(0, height - 28, width, 28);
         g.setFont(SMALL);
         g.setColor(TEXT_DIM);
         g.drawString("Capacités (chaîne de décorateurs) : " + player.getAbilities().describe(), 14, height - 10);
+    }
+
+    /** Barre de vie du boss, en haut à droite (un segment par point de vie). */
+    private void drawBossBar(Warden boss) {
+        int barWidth = 240;
+        int bx = width - barWidth - 24;
+        int by = 42;
+        g.setColor(HUD_BAR);
+        g.fillRoundRect(bx - 10, by - 2, barWidth + 20, 34, 10, 10);
+        g.setFont(SMALL);
+        g.setColor(TEXT);
+        g.drawString("WARDEN  -  " + boss.getPhaseName(), bx, by + 12);
+        int segment = barWidth / Warden.MAX_HP;
+        for (int i = 0; i < Warden.MAX_HP; i++) {
+            g.setColor(i < boss.getHp() ? BOSS_BAR : BOSS_BAR_EMPTY);
+            g.fillRect(bx + i * segment, by + 18, segment - 4, 8);
+        }
     }
 
     private int drawPowerUpPill(PowerUpDecorator powerUp, double now, int x, int y) {

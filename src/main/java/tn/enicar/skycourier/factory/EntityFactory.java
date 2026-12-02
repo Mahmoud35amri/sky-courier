@@ -1,5 +1,6 @@
 package tn.enicar.skycourier.factory;
 
+import tn.enicar.skycourier.boss.Warden;
 import tn.enicar.skycourier.enemy.Crawler;
 import tn.enicar.skycourier.enemy.Drone;
 import tn.enicar.skycourier.enemy.Enemy;
@@ -47,6 +48,7 @@ public final class EntityFactory {
                     new HoverStrategy(80, 60, 14));
             case HUNTER -> new Hunter(tileX + (TILE - Hunter.SIZE) / 2.0, tileY + (TILE - Hunter.SIZE) / 2.0,
                     Hunter.idleStrategy());
+            case WARDEN -> new Warden(tileX + (TILE - Warden.WIDTH) / 2.0, tileY);
         };
         return traced(enemy, " [" + enemy.getStrategy().name() + "]");
     }

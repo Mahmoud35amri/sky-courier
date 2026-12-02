@@ -19,6 +19,8 @@ public final class EffectsListener implements GameEventListener {
     private static final Color DEATH_SPARKS = new Color(255, 159, 28);
     private static final Color SHIELD_SPARKS = new Color(76, 201, 240);
     private static final Color CHECKPOINT_SPARKS = new Color(6, 214, 160);
+    private static final Color BOSS_SPARKS = new Color(239, 71, 111);
+    private static final Color SLAM_DUST = new Color(200, 205, 225);
     private static final double POPUP_RISE = 10;
 
     private final Supplier<Effects> currentEffects;
@@ -69,6 +71,27 @@ public final class EffectsListener implements GameEventListener {
             case CHECKPOINT_REACHED -> {
                 fx.burst(x, y, CHECKPOINT_SPARKS, 16, 180);
                 fx.popup("POINT DE PASSAGE", x, y - POPUP_RISE, CHECKPOINT_SPARKS);
+            }
+            case BOSS_SLAM -> {
+                fx.dust(x - 30, y, 10);
+                fx.dust(x + 30, y, 10);
+                fx.shake(0.6);
+            }
+            case BOSS_HIT -> {
+                fx.burst(x, y, BOSS_SPARKS, 24, 260);
+                fx.popup("+" + e.points(), x, y - POPUP_RISE, SCORE_TEXT);
+                fx.shake(0.45);
+            }
+            case BOSS_DEFEATED -> {
+                fx.burst(x, y, BOSS_SPARKS, 40, 340);
+                fx.burst(x, y, BLAST, 40, 280);
+                fx.burst(x, y, SLAM_DUST, 20, 200);
+                fx.popup("+" + e.points(), x, y - POPUP_RISE, SCORE_TEXT);
+                fx.shake(1.0);
+            }
+            case EXIT_OPENED -> {
+                fx.burst(x, y, CHECKPOINT_SPARKS, 20, 160);
+                fx.popup("SORTIE OUVERTE", x, y - POPUP_RISE, CHECKPOINT_SPARKS);
             }
             default -> {
                 // SHOT_FIRED, LEVEL_COMPLETED : aucun effet visuel

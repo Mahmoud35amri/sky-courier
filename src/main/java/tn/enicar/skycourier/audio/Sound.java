@@ -25,7 +25,10 @@ public enum Sound {
     SHIELD_HIT(700, 350, 0.15),
     DEATH(520, 70, 0.45),
     CHECKPOINT(659, 659, 0.07, 988, 988, 0.12),
-    LEVEL_UP(523, 523, 0.08, 659, 659, 0.08, 784, 784, 0.08, 1047, 1047, 0.20);
+    LEVEL_UP(523, 523, 0.08, 659, 659, 0.08, 784, 784, 0.08, 1047, 1047, 0.20),
+    SLAM(140, 40, 0.35),
+    BOSS_HIT(330, 160, 0.18, 240, 120, 0.12),
+    EXPLOSION(400, 30, 0.9);
 
     static final float SAMPLE_RATE = 22_050f;
     private static final double VOLUME = 0.18;

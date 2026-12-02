@@ -26,7 +26,11 @@ public record GameEvent(Type type, double x, double y, int points, String label,
         ENEMY_STOMPED,
         ENEMY_SHOT,
         CHECKPOINT_REACHED,
-        LEVEL_COMPLETED
+        LEVEL_COMPLETED,
+        BOSS_SLAM,
+        BOSS_HIT,
+        BOSS_DEFEATED,
+        EXIT_OPENED
     }
 
     public GameEvent {

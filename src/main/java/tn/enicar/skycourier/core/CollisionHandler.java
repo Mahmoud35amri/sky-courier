@@ -47,15 +47,28 @@ public final class CollisionHandler {
                     .filter(Entity::isAlive)
                     .filter(enemy -> enemy.intersects(shot.getBounds()))
                     .findFirst()
-                    .ifPresent(enemy -> {
-                        log.collision(shot.getName() + " hit " + enemy.getName() + " (+" + enemy.getScoreValue() + ")");
-                        shot.destroy("hit " + enemy.getName());
-                        enemy.destroy("shot down");
-                        game.addScore(enemy.getScoreValue());
-                        game.getEvents().publish(GameEvent.scored(GameEvent.Type.ENEMY_SHOT,
-                                enemy.getCenterX(), enemy.getCenterY(), enemy.getScoreValue()));
-                    });
+                    .ifPresent(enemy -> shotHits(game, shot, enemy));
         }
+    }
+
+    private void shotHits(Game game, Projectile shot, Enemy enemy) {
+        if (!enemy.isVulnerable()) {
+            log.collision(shot.getName() + " deflected by " + enemy.getName());
+            shot.destroy("deflected by " + enemy.getName());
+            return;
+        }
+        log.collision(shot.getName() + " hit " + enemy.getName() + " (+" + enemy.getScoreValue() + ")");
+        shot.destroy("hit " + enemy.getName());
+        strike(game, enemy, "shot down", GameEvent.Type.ENEMY_SHOT, enemy.getCenterY());
+    }
+
+    /** Coup porté (tir ou écrasement) : points, puis l'événement qui correspond au résultat. */
+    private static void strike(Game game, Enemy enemy, String cause, GameEvent.Type defeat, double eventY) {
+        boolean destroyed = enemy.takeHit(cause);
+        game.addScore(enemy.getScoreValue());
+        GameEvent.Type type = !destroyed ? GameEvent.Type.BOSS_HIT
+                : enemy.isBoss() ? GameEvent.Type.BOSS_DEFEATED : defeat;
+        game.getEvents().publish(GameEvent.scored(type, enemy.getCenterX(), eventY, enemy.getScoreValue()));
     }
 
     private void collectChips(Game game, Level level, Rectangle2D body) {
@@ -89,12 +102,9 @@ public final class CollisionHandler {
         for (Enemy enemy : level.getEnemies().entitiesOf(Enemy.class).filter(e -> e.intersects(body)).toList()) {
             if (enemy.isStompable() && isStomp(player, enemy)) {
                 log.collision("Player stomped " + enemy.getName() + " (+" + enemy.getScoreValue() + ")");
-                enemy.destroy("stomped");
                 player.bounce();
-                game.addScore(enemy.getScoreValue());
-                game.getEvents().publish(GameEvent.scored(GameEvent.Type.ENEMY_STOMPED,
-                        enemy.getCenterX(), enemy.getY(), enemy.getScoreValue()));
-            } else {
+                strike(game, enemy, "stomped", GameEvent.Type.ENEMY_STOMPED, enemy.getY());
+            } else if (enemy.isHarmful()) {
                 game.hurtPlayer(enemy.getName());
                 if (player.isDead()) {
                     return;
