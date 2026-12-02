@@ -69,6 +69,11 @@ public abstract class PowerUpDecorator implements PlayerAbilities {
     }
 
     @Override
+    public int extraJumps() {
+        return wrapped.extraJumps();
+    }
+
+    @Override
     public void drawEffects(Graphics2D g, Rectangle2D body, int facing, double now) {
         wrapped.drawEffects(g, body, facing, now);
     }

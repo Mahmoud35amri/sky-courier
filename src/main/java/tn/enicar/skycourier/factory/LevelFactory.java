@@ -20,6 +20,7 @@ public final class LevelFactory {
     private static final char SPAWN = 'P';
     private static final char EXIT = 'E';
     private static final char CHIP = 'c';
+    private static final char CHECKPOINT = 'F';
 
     private LevelFactory() {
     }
@@ -66,7 +67,7 @@ public final class LevelFactory {
         }
         GameLogger.getInstance().level("Level " + number + " \"" + title + "\" built: " + platforms + " platforms, "
                 + level.getCollectibles().countAlive() + " chips, " + level.getEnemies().countAlive() + " enemies, "
-                + level.getPowerUps().countAlive() + " power-ups");
+                + level.getPowerUps().countAlive() + " power-ups, " + level.getCheckpoints().countAlive() + " checkpoints");
         return level;
     }
 
@@ -132,6 +133,8 @@ public final class LevelFactory {
         }
         if (c == CHIP) {
             level.getCollectibles().add(EntityFactory.createChip(x, y));
+        } else if (c == CHECKPOINT) {
+            level.getCheckpoints().add(EntityFactory.createCheckpoint(x, y));
         } else if (c == EXIT) {
             level.setExit(EntityFactory.createExit(x, y));
         } else if (EnemyType.fromSymbol(c).isPresent()) {

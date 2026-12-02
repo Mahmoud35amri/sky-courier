@@ -18,7 +18,8 @@ public interface Screen {
     /** Score, vies, temps, niveau, power-ups actifs, état du joueur. */
     void drawHud(Game game);
 
-    void drawMenu(List<String> items, int selected);
+    /** Menu principal ; {@code bestScore} vaut 0 tant qu'aucun record n'existe. */
+    void drawMenu(List<String> items, int selected, int bestScore);
 
     void drawOptions(Difficulty difficulty);
 

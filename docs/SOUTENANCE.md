@@ -115,9 +115,10 @@ fichier est inaccessible, le jeu continue avec la console.
 - **Pourquoi un Singleton pour le log ?** Un seul fichier, un seul format, accès depuis tout le
   code sans le passer en paramètre. Limite assumée : état global → les tests redirigent le
   fichier par la propriété `skycourier.log`.
-- **Ajouter un power-up « double saut » ?** Une constante `PowerUpType` + une classe
-  `DoubleJump extends PowerUpDecorator` (+ une méthode dans `PlayerAbilities`) : `Player` ne change
-  pas pour l'application/expiration (principe ouvert/fermé).
+- **Ajouter un power-up ?** C'est ce qui a été fait pour le « double saut » : une constante
+  `PowerUpType.DOUBLE_JUMP` + une classe `DoubleJump extends PowerUpDecorator` + une méthode
+  `extraJumps()` dans `PlayerAbilities`. `Player` ne change pas pour l'application/expiration
+  (principe ouvert/fermé) ; il compte seulement les sauts faits en l'air.
 - **Ajouter un niveau ?** Une entrée dans `LevelMaps` ; `LevelFactoryTest` vérifie qu'il est valide.
 - **Pourquoi Swing et pas JavaFX ?** Intégré au JDK (aucune dépendance), suffisant pour du 2D
   en Java2D, et la logique est isolée derrière `Screen` : changer de framework ne toucherait que `ui/`.

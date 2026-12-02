@@ -12,6 +12,7 @@ import tn.enicar.skycourier.core.Difficulty;
 import tn.enicar.skycourier.core.Game;
 import tn.enicar.skycourier.logging.GameLogger;
 import tn.enicar.skycourier.player.DeadState;
+import tn.enicar.skycourier.world.Checkpoint;
 
 class GameFlowTest {
 
@@ -86,6 +87,21 @@ class GameFlowTest {
         game.completeLevel();
         assertEquals("VICTORY", state());
         assertEquals(Game.LEVEL_BONUS * game.getLevelCount(), game.getScore());
+    }
+
+    @Test
+    void afterTouchingACheckpointThePlayerRespawnsThere() {
+        press(KeyEvent.VK_ENTER);
+        Checkpoint flag = game.getLevel().getCheckpoints().entitiesOf(Checkpoint.class).findFirst().orElseThrow();
+
+        game.reachCheckpoint(flag);
+        assertTrue(flag.isActive());
+        game.killPlayer("test");
+        frames((int) (DeadState.DURATION / DT) + 5);
+
+        assertEquals("IDLE", game.getPlayer().getState().name(), "réapparu");
+        assertEquals(flag.getFootX(), game.getPlayer().getCenterX(), 1e-9);
+        assertEquals(flag.getFootY(), game.getPlayer().getBottom(), 1.0);
     }
 
     @Test

@@ -13,6 +13,8 @@ public final class PlayingState implements GameState {
 
     /** Distance sous le bas de l'écran à partir de laquelle une chute est mortelle. */
     private static final double FALL_MARGIN = 64;
+    /** Vitesse de chute (px/s) à partir de laquelle l'atterrissage soulève de la poussière. */
+    private static final double LANDING_DUST_SPEED = 400;
 
     @Override
     public String name() {
@@ -29,7 +31,10 @@ public final class PlayingState implements GameState {
         Player player = game.getPlayer();
         Level level = game.getLevel();
 
+        boolean wasOnGround = player.isOnGround();
+        double fallSpeed = player.getVelocityY();
         player.update(dt, game.getInput());
+        kickUpDust(level, player, wasOnGround, fallSpeed);
         level.update(dt);
         game.getCollisions().resolve(game);
         level.prune();
@@ -48,6 +53,15 @@ public final class PlayingState implements GameState {
         }
         if (!player.isDead() && level.isExitReachedBy(player.getBounds())) {
             game.completeLevel();
+        }
+    }
+
+    /** Poussière aux pieds au décollage, et à l'atterrissage après une vraie chute. */
+    private static void kickUpDust(Level level, Player player, boolean wasOnGround, double fallSpeed) {
+        if (!wasOnGround && player.isOnGround() && fallSpeed > LANDING_DUST_SPEED) {
+            level.getEffects().dust(player.getCenterX(), player.getBottom(), 8);
+        } else if (wasOnGround && player.getVelocityY() < 0) {
+            level.getEffects().dust(player.getCenterX(), player.getBottom(), 4);
         }
     }
 

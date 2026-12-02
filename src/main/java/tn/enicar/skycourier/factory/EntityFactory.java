@@ -10,6 +10,7 @@ import tn.enicar.skycourier.enemy.PatrolStrategy;
 import tn.enicar.skycourier.logging.GameLogger;
 import tn.enicar.skycourier.powerup.PowerUpItem;
 import tn.enicar.skycourier.powerup.PowerUpType;
+import tn.enicar.skycourier.world.Checkpoint;
 import tn.enicar.skycourier.world.DataChip;
 import tn.enicar.skycourier.world.Entity;
 import tn.enicar.skycourier.world.ExitGate;
@@ -59,6 +60,11 @@ public final class EntityFactory {
     /** La balise de sortie repose sur le sol de la tuile et dépasse vers le haut. */
     public static ExitGate createExit(double tileX, double tileY) {
         return traced(new ExitGate(tileX, tileY + TILE - ExitGate.HEIGHT), "");
+    }
+
+    /** Le drapeau est centré dans la tuile et planté sur son sol. */
+    public static Checkpoint createCheckpoint(double tileX, double tileY) {
+        return traced(new Checkpoint(tileX + (TILE - Checkpoint.WIDTH) / 2.0, tileY + TILE - Checkpoint.HEIGHT), "");
     }
 
     public static Projectile createProjectile(double x, double y, int direction) {

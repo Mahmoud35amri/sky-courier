@@ -13,12 +13,23 @@ sautant entre les immeubles, en évitant ou en écrasant les robots de sécurit�
 balise **EXIT** de chaque niveau.
 
 - **Power-ups temporaires** cumulables : *SpeedBoost* (vitesse ×1,6), *Shield* (absorbe un coup),
-  *Blaster* (permet de tirer). Chacun ajoute aussi un effet visuel sur le coursier.
+  *Blaster* (permet de tirer), *DoubleJump* (un saut supplémentaire en l'air). Chacun ajoute aussi
+  un effet visuel sur le coursier.
+- **Points de passage** : un drapeau par niveau ; une fois touché, le coursier y réapparaît après
+  une chute ou un coup au lieu de repartir du début du niveau.
+- **Saut tolérant** : un saut reste possible un court instant après le bord d'un toit, et un appui
+  juste avant l'atterrissage est retenu.
 - **Ennemis** : *Crawler* (patrouille au sol), *Drone* (vol ondulant) — tous deux éliminables en
   leur sautant dessus — et *Hunter* (sentinelle qui se met à traquer le joueur quand il approche,
   uniquement destructible au Blaster).
 - **Score** : puce +100, ennemi écrasé +200, ennemi abattu +200/+300, fin de niveau +500.
 - **Écrans** : menu principal, options (difficulté = nombre de vies), pause, game over, victoire.
+- **Rendu** : une ambiance par niveau (crépuscule et lune, projecteurs sur les docks, orage avec
+  pluie et éclairs), immeubles détaillés, particules, scores flottants et léger tremblement d'écran.
+- **Meilleur score** conservé entre les sessions (`~/.sky-courier/highscore.txt`), affiché au menu
+  et en fin de partie.
+- **Effets sonores** rétro synthétisés au démarrage (`javax.sound`, aucun fichier audio) ; sans
+  carte son, le jeu reste simplement muet.
 - **Traçabilité** : tous les événements importants sont écrits dans `logs/game.log`.
 
 ## Choix du Jeu
@@ -80,8 +91,8 @@ Le jeu **n'a aucune dépendance à l'exécution** : le JAR produit tourne avec u
 |---|--------|----|------------------|
 | 1 | **State** (obligatoire) | `state/` — `Game` + `GameState` | Écrans du jeu : `MenuState`, `OptionsState`, `PlayingState`, `PausedState`, `GameOverState`, `VictoryState`. Chaque transition est tracée par `Game.setState()`. |
 | 1 | **State** (obligatoire) | `player/` — `Player` + `PlayerState` | États du coursier : `IdleState`, `RunningState`, `JumpingState`, `AttackingState`, `DeadState`. Chaque état gère les touches et ses transitions ; `Player.setState()` les trace. |
-| 2 | **Decorator** (obligatoire) | `powerup/` | `PlayerAbilities` (composant), `BaseAbilities` (composant concret), `PowerUpDecorator` (décorateur abstrait, attribut `wrapped`), `SpeedBoost`, `Shield`, `Blaster` (décorateurs concrets : capacité + effet visuel). Décorateurs **temporaires et immuables** ; application et retrait tracés. |
-| 3 | **Composite** (obligatoire) | `world/` | `GameComponent` (composant), `GameGroup` (composite), `Entity` (feuille), `Level` (racine). Un niveau contient les groupes *Terrain*, *Collectibles*, *Power-ups*, *Enemies* (> *Ground patrol* / *Air squad*), *Projectiles* : mise à jour, rendu, recherche et nettoyage récursifs. |
+| 2 | **Decorator** (obligatoire) | `powerup/` | `PlayerAbilities` (composant), `BaseAbilities` (composant concret), `PowerUpDecorator` (décorateur abstrait, attribut `wrapped`), `SpeedBoost`, `Shield`, `Blaster`, `DoubleJump` (décorateurs concrets : capacité + effet visuel). Décorateurs **temporaires et immuables** ; application et retrait tracés. |
+| 3 | **Composite** (obligatoire) | `world/` | `GameComponent` (composant), `GameGroup` (composite), `Entity` (feuille), `Level` (racine). Un niveau contient les groupes *Terrain*, *Collectibles*, *Power-ups*, *Enemies* (> *Ground patrol* / *Air squad*), *Projectiles*, *Checkpoints*, *Effects* (particules, feuille purement visuelle) : mise à jour, rendu, recherche et nettoyage récursifs. |
 | 4 | **Strategy** | `enemy/` | `Enemy` délègue son déplacement à une `MovementStrategy` : `PatrolStrategy`, `HoverStrategy`, `ChaseStrategy`. Le `Hunter` **change de stratégie à l'exécution** (tracé `[AI]`). |
 | 5 | **Factory** | `factory/` | `EntityFactory` est le point unique de création des ennemis, power-ups, puces, sorties et projectiles (les clients demandent un *type*, jamais une classe concrète). `LevelFactory` transforme une carte texte en arbre Composite. |
 | 6 | **Singleton** | `logging/GameLogger` | Journal unique (idiome *initialization-on-demand holder*, thread-safe sans synchronisation). |
@@ -117,7 +128,7 @@ java -cp out tn.enicar.skycourier.Main
 | Touche | Action |
 |--------|--------|
 | ← → (ou Q / D, A / D) | Courir |
-| Espace / ↑ (ou Z / W) | Sauter — relâcher tôt pour un petit saut |
+| Espace / ↑ (ou Z / W) | Sauter — relâcher tôt pour un petit saut ; second appui en l'air avec *DoubleJump* |
 | X (ou Ctrl) | Tirer (si le *Blaster* est actif) |
 | Échap / P | Pause / reprendre |
 | M (en pause) | Abandonner et revenir au menu |
@@ -203,14 +214,15 @@ sky-courier/
 └── src/
     ├── main/java/tn/enicar/skycourier/
     │   ├── Main.java              # point d'entrée
-    │   ├── core/                  # Game (contexte State), Input, Action, Difficulty, CollisionHandler
+    │   ├── core/                  # Game (contexte State), Input, Action, Difficulty, CollisionHandler, HighScore
     │   ├── state/                 # State — écrans : GameState, Screen, Menu/Options/Playing/Paused/GameOver/Victory
     │   ├── player/                # State — joueur : Player, PlayerState, Idle/Running/Jumping/Attacking/Dead
-    │   ├── powerup/               # Decorator : PlayerAbilities, BaseAbilities, PowerUpDecorator, SpeedBoost, Shield, Blaster
+    │   ├── powerup/               # Decorator : PlayerAbilities, BaseAbilities, PowerUpDecorator, SpeedBoost, Shield, Blaster, DoubleJump
     │   ├── world/                 # Composite : GameComponent, GameGroup, Entity, Level, World + feuilles
     │   ├── enemy/                 # Strategy : Enemy, MovementStrategy, Patrol/Hover/Chase, Crawler/Drone/Hunter
     │   ├── factory/               # Factory : EntityFactory, LevelFactory, LevelMaps (cartes des niveaux)
     │   ├── logging/               # Singleton : GameLogger, LogCategory
+    │   ├── audio/                 # Sound : effets sonores synthétisés
     │   └── ui/                    # Swing : GameWindow, GamePanel (boucle de jeu), Renderer
     └── test/java/tn/enicar/skycourier/   # un fichier de test par patron
 ```

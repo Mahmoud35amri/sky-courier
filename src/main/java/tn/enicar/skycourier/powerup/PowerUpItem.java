@@ -48,6 +48,10 @@ public class PowerUpItem extends Entity {
                 g.fillRect(ix + 4, iy + 8, 14, 5);
                 g.fillRect(ix + 6, iy + 12, 4, 6);
             }
+            case DOUBLE_JUMP -> {
+                g.drawPolyline(new int[] {ix + 5, ix + 11, ix + 17}, new int[] {iy + 10, iy + 4, iy + 10}, 3);
+                g.drawPolyline(new int[] {ix + 5, ix + 11, ix + 17}, new int[] {iy + 17, iy + 11, iy + 17}, 3);
+            }
         }
         g.setStroke(new BasicStroke(1f));
     }

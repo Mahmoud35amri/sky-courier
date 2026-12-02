@@ -1,13 +1,16 @@
 package tn.enicar.skycourier.core;
 
+import java.awt.Color;
 import java.util.Locale;
 import java.util.Objects;
+import tn.enicar.skycourier.audio.Sound;
 import tn.enicar.skycourier.factory.LevelFactory;
 import tn.enicar.skycourier.logging.GameLogger;
 import tn.enicar.skycourier.player.Player;
 import tn.enicar.skycourier.state.GameState;
 import tn.enicar.skycourier.state.MenuState;
 import tn.enicar.skycourier.state.VictoryState;
+import tn.enicar.skycourier.world.Checkpoint;
 import tn.enicar.skycourier.world.Level;
 
 /**
@@ -22,10 +25,13 @@ public class Game {
 
     /** Bonus accordé à la fin de chaque niveau. */
     public static final int LEVEL_BONUS = 500;
+    private static final Color DEATH_SPARKS = new Color(255, 159, 28);
+    private static final Color CHECKPOINT_SPARKS = new Color(6, 214, 160);
 
     private final GameLogger log = GameLogger.getInstance();
     private final Input input = new Input();
     private final CollisionHandler collisions = new CollisionHandler();
+    private final HighScore highScore = HighScore.fromSystemProperties();
     private GameState state = new MenuState();
     private Difficulty difficulty = Difficulty.NORMAL;
     private Player player;
@@ -36,7 +42,10 @@ public class Game {
     private long chipsInLevel;
     private double playTime;
     private double levelStartTime;
+    private double respawnX;
+    private double respawnY;
     private boolean exitRequested;
+    private boolean newRecord;
 
     /** Fait avancer le jeu d'une image. */
     public void update(double dt) {
@@ -58,6 +67,7 @@ public class Game {
         lives = difficulty.getLives();
         playTime = 0;
         levelIndex = 0;
+        newRecord = false;
         player = new Player();
         log.info("Game started (difficulty: " + difficulty + ", lives: " + lives + ")");
         loadLevel();
@@ -69,12 +79,15 @@ public class Game {
         player.enterWorld(level, level.getSpawnX(), level.getSpawnY());
         chipsInLevel = level.getCollectibles().countAlive();
         levelStartTime = playTime;
+        respawnX = level.getSpawnX();
+        respawnY = level.getSpawnY();
         log.entity("Player placed at " + player.position() + " in " + level.getName() + " \"" + level.getTitle() + "\"");
     }
 
     /** Sortie atteinte : niveau suivant, ou victoire après le dernier. */
     public void completeLevel() {
         addScore(LEVEL_BONUS);
+        Sound.LEVEL_UP.play();
         log.level("Level " + level.getNumber() + " completed in " + formatClock(playTime - levelStartTime)
                 + " (+" + LEVEL_BONUS + ")");
         if (levelIndex + 1 < LevelFactory.levelCount()) {
@@ -90,6 +103,10 @@ public class Game {
     public void endRun(String outcome) {
         log.info("Game ended: " + outcome + " (level " + level.getNumber() + ", time " + formatClock(playTime) + ")");
         log.info("Final score: " + score);
+        newRecord = highScore.submit(score);
+        if (newRecord) {
+            log.info("New high score: " + score);
+        }
     }
 
     // ---------------------------------------------------------------- événements de jeu
@@ -107,12 +124,29 @@ public class Game {
     }
 
     private void loseLife() {
+        level.getEffects().burst(player.getCenterX(), player.getY() + Player.HEIGHT / 2, DEATH_SPARKS, 28, 300);
+        level.getEffects().shake(0.7);
         lives = Math.max(0, lives - 1);
         log.info("Player lost a life (" + lives + " left)");
     }
 
     public void respawnPlayer() {
-        player.respawnAt(level.getSpawnX(), level.getSpawnY());
+        player.respawnAt(respawnX, respawnY);
+    }
+
+    /** Drapeau touché : il devient le point de réapparition (jamais en arrière). */
+    public void reachCheckpoint(Checkpoint flag) {
+        if (!flag.activate()) {
+            return;
+        }
+        log.level("Checkpoint reached: " + flag.getName() + " at " + flag.position());
+        Sound.CHECKPOINT.play();
+        level.getEffects().burst(flag.getCenterX(), flag.getY() + 8, CHECKPOINT_SPARKS, 16, 180);
+        level.getEffects().popup("POINT DE PASSAGE", flag.getCenterX(), flag.getY() - 6, CHECKPOINT_SPARKS);
+        if (flag.getFootX() > respawnX) {
+            respawnX = flag.getFootX();
+            respawnY = flag.getFootY();
+        }
     }
 
     public void addScore(int points) {
@@ -156,6 +190,15 @@ public class Game {
 
     public int getScore() {
         return score;
+    }
+
+    public int getBestScore() {
+        return highScore.best();
+    }
+
+    /** La partie qui vient de se terminer a-t-elle battu le record ? */
+    public boolean isNewRecord() {
+        return newRecord;
     }
 
     public int getLives() {

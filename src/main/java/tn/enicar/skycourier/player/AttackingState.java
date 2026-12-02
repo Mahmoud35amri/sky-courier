@@ -1,6 +1,5 @@
 package tn.enicar.skycourier.player;
 
-import tn.enicar.skycourier.core.Action;
 import tn.enicar.skycourier.core.Input;
 
 /**
@@ -26,7 +25,7 @@ public final class AttackingState implements PlayerState {
     @Override
     public void handleInput(Player player, Input input) {
         player.run(input.horizontal());
-        if (input.wasPressed(Action.JUMP) && player.isOnGround()) {
+        if (player.wantsJump() && player.canJump()) {
             player.jump();
         }
     }

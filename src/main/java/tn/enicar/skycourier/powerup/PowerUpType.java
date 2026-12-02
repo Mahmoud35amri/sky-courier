@@ -28,6 +28,12 @@ public enum PowerUpType {
         public PowerUpDecorator wrap(PlayerAbilities inner, double now) {
             return new Blaster(inner, now);
         }
+    },
+    DOUBLE_JUMP('J', "Double saut", 10.0, new Color(199, 125, 255)) {
+        @Override
+        public PowerUpDecorator wrap(PlayerAbilities inner, double now) {
+            return new DoubleJump(inner, now);
+        }
     };
 
     private final char symbol;
@@ -45,7 +51,7 @@ public enum PowerUpType {
     /** Enveloppe les capacités actuelles dans le décorateur de ce type. */
     public abstract PowerUpDecorator wrap(PlayerAbilities inner, double now);
 
-    /** @return le type associé à un caractère de carte ({@code B}, {@code S}, {@code G}). */
+    /** @return le type associé à un caractère de carte ({@code B}, {@code S}, {@code G}, {@code J}). */
     public static Optional<PowerUpType> fromSymbol(char symbol) {
         return Arrays.stream(values()).filter(t -> t.symbol == symbol).findFirst();
     }

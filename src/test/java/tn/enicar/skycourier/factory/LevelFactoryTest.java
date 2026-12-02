@@ -8,6 +8,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.Test;
 import tn.enicar.skycourier.enemy.Crawler;
 import tn.enicar.skycourier.enemy.Enemy;
+import tn.enicar.skycourier.world.Checkpoint;
 import tn.enicar.skycourier.world.Level;
 
 class LevelFactoryTest {
@@ -36,6 +37,10 @@ class LevelFactoryTest {
             level.getEnemies().entitiesOf(Crawler.class).forEach(c ->
                     assertTrue(level.overlapsSolid(c.getX(), c.getY() + c.getHeight() + 1, c.getWidth(), 1),
                             c.getName() + " doit être posé sur un toit"));
+            assertTrue(level.getCheckpoints().countAlive() > 0, "au moins un point de passage");
+            level.getCheckpoints().entitiesOf(Checkpoint.class).forEach(flag ->
+                    assertTrue(level.overlapsSolid(flag.getX(), flag.getFootY() + 1, flag.getWidth(), 1),
+                            flag.getName() + " doit être planté sur un toit"));
             assertGroundGapsAreJumpable(level);
         }
     }

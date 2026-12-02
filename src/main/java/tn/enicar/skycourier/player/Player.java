@@ -2,9 +2,12 @@ package tn.enicar.skycourier.player;
 
 import java.awt.Color;
 import java.awt.Graphics2D;
+import java.awt.geom.AffineTransform;
 import java.awt.geom.Rectangle2D;
 import java.util.Objects;
 import java.util.Optional;
+import tn.enicar.skycourier.audio.Sound;
+import tn.enicar.skycourier.core.Action;
 import tn.enicar.skycourier.core.Input;
 import tn.enicar.skycourier.factory.EntityFactory;
 import tn.enicar.skycourier.logging.GameLogger;
@@ -39,6 +42,13 @@ public class Player {
     public static final double HIT_GRACE = 1.0;
     /** Invulnérabilité après une réapparition. */
     public static final double RESPAWN_GRACE = 2.0;
+    /** Délai pendant lequel on peut encore sauter après avoir quitté le bord d'un toit. */
+    public static final double COYOTE_TIME = 0.1;
+    /** Un appui sur saut juste avant l'atterrissage est retenu pendant ce délai. */
+    public static final double JUMP_BUFFER = 0.12;
+    /** Rendu : vitesse verticale (px/s) qui donne un étirement de 100 %, et étirement maximal. */
+    private static final double STRETCH_SPEED = 6000;
+    private static final double MAX_STRETCH = 0.12;
 
     private static final int TILE = Level.TILE;
     private static final double EPSILON = 0.01;
@@ -59,6 +69,9 @@ public class Player {
     private double vx;
     private double vy;
     private boolean onGround;
+    private double coyoteTime;
+    private double jumpBufferTime;
+    private int airJumpsUsed;
     private int facing = 1;
     private double invulnerableTime;
     private double fireCooldown;
@@ -76,6 +89,7 @@ public class Player {
         animationTime += dt;
         invulnerableTime = Math.max(0, invulnerableTime - dt);
         fireCooldown = Math.max(0, fireCooldown - dt);
+        jumpBufferTime = input.wasPressed(Action.JUMP) ? JUMP_BUFFER : Math.max(0, jumpBufferTime - dt);
         state.handleInput(this, input);
         state.update(this, dt);
     }
@@ -101,8 +115,24 @@ public class Player {
     }
 
     public void jump() {
+        if (!onGround && coyoteTime <= 0) {
+            airJumpsUsed++; // saut en l'air (décorateur DoubleJump)
+        }
         vy = JUMP_VELOCITY;
         onGround = false;
+        coyoteTime = 0;
+        jumpBufferTime = 0;
+        Sound.JUMP.play();
+    }
+
+    /** Saut demandé récemment (tampon de saut). */
+    public boolean wantsJump() {
+        return jumpBufferTime > 0;
+    }
+
+    /** Au sol, vient de le quitter sans sauter (coyote time), ou dispose d'un saut en l'air. */
+    public boolean canJump() {
+        return onGround || coyoteTime > 0 || airJumpsUsed < abilities.extraJumps();
     }
 
     /** Saut à hauteur variable : relâcher la touche réduit la vitesse de montée. */
@@ -116,6 +146,7 @@ public class Player {
     public void bounce() {
         vy = STOMP_BOUNCE;
         onGround = false;
+        coyoteTime = 0;
     }
 
     public boolean canFire() {
@@ -128,6 +159,7 @@ public class Player {
             return;
         }
         fireCooldown = FIRE_COOLDOWN;
+        Sound.SHOOT.play();
         double startX = facing > 0 ? x + WIDTH : x - 14;
         world.spawn(EntityFactory.createProjectile(startX, y + HEIGHT / 2, facing));
     }
@@ -137,6 +169,10 @@ public class Player {
         vy = Math.min(vy + GRAVITY * dt, MAX_FALL_SPEED);
         moveHorizontally(vx * dt);
         moveVertically(vy * dt);
+        coyoteTime = onGround ? COYOTE_TIME : Math.max(0, coyoteTime - dt);
+        if (onGround) {
+            airJumpsUsed = 0;
+        }
     }
 
     /** Gravité sans collision (animation de mort). */
@@ -196,6 +232,7 @@ public class Player {
         if (abilities.hasShield()) {
             log.collision("Player hit by " + source + " - absorbed by Shield");
             abilities = abilities.consumeShield();
+            Sound.SHIELD_HIT.play();
             invulnerableTime = HIT_GRACE;
             vy = -250;
             return false;
@@ -218,6 +255,7 @@ public class Player {
         abilities.activePowerUps().forEach(p -> log.decorator(p.label() + " removed from Player (player died)"));
         abilities = new BaseAbilities();
         log.info("Player died (" + cause + ")");
+        Sound.DEATH.play();
         setState(new DeadState());
         return true;
     }
@@ -237,6 +275,9 @@ public class Player {
         vx = 0;
         vy = 0;
         onGround = false;
+        coyoteTime = 0;
+        jumpBufferTime = 0;
+        airJumpsUsed = 0;
     }
 
     // ---------------------------------------------------------------- power-ups (Decorator)
@@ -261,6 +302,22 @@ public class Player {
         if (blink) {
             return;
         }
+        // Étirement dans le sens du mouvement vertical (squash & stretch), ancré aux pieds.
+        double stretch = dead ? 0 : Math.min(Math.abs(vy) / STRETCH_SPEED, MAX_STRETCH);
+        double footX = x + WIDTH / 2;
+        double footY = y + HEIGHT;
+        AffineTransform saved = g.getTransform();
+        g.translate(footX, footY);
+        g.scale(1 - stretch, 1 + stretch);
+        g.translate(-footX, -footY);
+        try {
+            drawCourier(g, now);
+        } finally {
+            g.setTransform(saved);
+        }
+    }
+
+    private void drawCourier(Graphics2D g, double now) {
         int ix = (int) Math.round(x);
         int iy = (int) Math.round(y);
         drawLegs(g, ix, iy);

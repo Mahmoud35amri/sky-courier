@@ -16,6 +16,8 @@ import java.util.function.Supplier;
  *  │    ├── Ground patrol   (Crawlers)
  *  │    └── Air squad       (Drones, Hunters)
  *  ├── Projectiles
+ *  ├── Checkpoints      (drapeaux de réapparition)
+ *  ├── Effects          (particules, feuille purement visuelle)
  *  └── ExitGate         (feuille directement sous la racine)
  * </pre>
  * Le niveau est aussi le {@link World} vu par ses composants : grille de tuiles solides pour les
@@ -37,6 +39,8 @@ public final class Level extends GameGroup implements World {
     private final GameGroup powerUps = new GameGroup("Power-ups");
     private final GameGroup enemies = new GameGroup("Enemies");
     private final GameGroup projectiles = new GameGroup("Projectiles");
+    private final GameGroup checkpoints = new GameGroup("Checkpoints");
+    private final Effects effects = new Effects();
     private ExitGate exit;
     private Supplier<Optional<Rectangle2D>> playerTracker = Optional::empty;
 
@@ -58,6 +62,8 @@ public final class Level extends GameGroup implements World {
         super.add(powerUps);
         super.add(enemies);
         super.add(projectiles);
+        super.add(checkpoints);
+        super.add(effects);
     }
 
     /** Met à jour tout l'arbre du niveau, le niveau servant lui-même de {@link World}. */
@@ -169,6 +175,14 @@ public final class Level extends GameGroup implements World {
 
     public GameGroup getProjectiles() {
         return projectiles;
+    }
+
+    public GameGroup getCheckpoints() {
+        return checkpoints;
+    }
+
+    public Effects getEffects() {
+        return effects;
     }
 
     public ExitGate getExit() {

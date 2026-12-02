@@ -60,6 +60,16 @@ class PowerUpDecoratorTest {
     }
 
     @Test
+    void doubleJumpAddsAnAirJumpUntilItExpires() {
+        PlayerAbilities chain = new DoubleJump(new SpeedBoost(new BaseAbilities(), 0), 0);
+
+        assertEquals(0, new BaseAbilities().extraJumps());
+        assertEquals(1, chain.extraJumps());
+        assertEquals(SpeedBoost.MULTIPLIER, chain.speedMultiplier(), 1e-9, "délègue le reste");
+        assertEquals(0, chain.expire(PowerUpType.DOUBLE_JUMP.getDuration() + 1).extraJumps());
+    }
+
+    @Test
     void typesCreateTheirDecorator() {
         for (PowerUpType type : PowerUpType.values()) {
             PowerUpDecorator decorator = type.wrap(new BaseAbilities(), 0);
