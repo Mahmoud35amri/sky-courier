@@ -17,4 +17,12 @@ public interface World {
 
     /** Ajoute un projectile au niveau. */
     void spawn(Projectile projectile);
+
+    /**
+     * Plate-forme dynamique sur laquelle des pieds qui descendent de {@code previousBottom} à
+     * {@code bottom} se posent (la plus haute), s'il y en a une.
+     */
+    default Optional<DynamicPlatform> landingPlatform(double x, double width, double previousBottom, double bottom) {
+        return Optional.empty();
+    }
 }

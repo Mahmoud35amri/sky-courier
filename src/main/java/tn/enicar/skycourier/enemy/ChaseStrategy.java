@@ -1,6 +1,7 @@
 package tn.enicar.skycourier.enemy;
 
 import java.awt.geom.Rectangle2D;
+import tn.enicar.skycourier.world.Mobile;
 import tn.enicar.skycourier.world.World;
 
 /**
@@ -15,18 +16,18 @@ public final class ChaseStrategy implements MovementStrategy {
     }
 
     @Override
-    public void move(Enemy enemy, World world, double dt) {
-        world.getPlayerBounds().ifPresent(target -> moveToward(enemy, target, dt));
+    public void move(Mobile body, World world, double dt) {
+        world.getPlayerBounds().ifPresent(target -> moveToward(body, target, dt));
     }
 
-    private void moveToward(Enemy enemy, Rectangle2D target, double dt) {
-        double dx = target.getCenterX() - enemy.getCenterX();
-        double dy = target.getCenterY() - enemy.getCenterY();
+    private void moveToward(Mobile body, Rectangle2D target, double dt) {
+        double dx = target.getCenterX() - body.getCenterX();
+        double dy = target.getCenterY() - body.getCenterY();
         double distance = Math.hypot(dx, dy);
         if (distance < 1) {
             return;
         }
         double step = Math.min(distance, speed * dt);
-        enemy.moveBy(dx / distance * step, dy / distance * step);
+        body.moveBy(dx / distance * step, dy / distance * step);
     }
 }

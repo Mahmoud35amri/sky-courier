@@ -8,6 +8,8 @@ import tn.enicar.skycourier.enemy.HoverStrategy;
 import tn.enicar.skycourier.enemy.Hunter;
 import tn.enicar.skycourier.enemy.PatrolStrategy;
 import tn.enicar.skycourier.logging.GameLogger;
+import tn.enicar.skycourier.platform.CrumblingPlatform;
+import tn.enicar.skycourier.platform.MovingPlatform;
 import tn.enicar.skycourier.powerup.PowerUpItem;
 import tn.enicar.skycourier.powerup.PowerUpType;
 import tn.enicar.skycourier.world.Checkpoint;
@@ -28,6 +30,8 @@ import tn.enicar.skycourier.world.Projectile;
 public final class EntityFactory {
 
     private static final int TILE = Level.TILE;
+    private static final double MOVING_RANGE = 3.0 * TILE;
+    private static final double MOVING_SPEED = 60;
 
     private EntityFactory() {
     }
@@ -65,6 +69,18 @@ public final class EntityFactory {
     /** Le drapeau est centré dans la tuile et planté sur son sol. */
     public static Checkpoint createCheckpoint(double tileX, double tileY) {
         return traced(new Checkpoint(tileX + (TILE - Checkpoint.WIDTH) / 2.0, tileY + TILE - Checkpoint.HEIGHT), "");
+    }
+
+    /** Plate-forme mobile de {@code tiles} tuiles, en haut de sa tuile ; va-et-vient sur 3 tuiles. */
+    public static MovingPlatform createMovingPlatform(double tileX, double tileY, int tiles) {
+        MovingPlatform platform = new MovingPlatform(tileX, tileY, tiles * TILE,
+                new HoverStrategy(MOVING_RANGE, MOVING_SPEED, 0));
+        return traced(platform, " [" + platform.getStrategy().name() + "]");
+    }
+
+    /** Dalle fragile de {@code tiles} tuiles, en haut de sa tuile. */
+    public static CrumblingPlatform createCrumblingPlatform(double tileX, double tileY, int tiles) {
+        return traced(new CrumblingPlatform(tileX, tileY, tiles * TILE), "");
     }
 
     public static Projectile createProjectile(double x, double y, int direction) {

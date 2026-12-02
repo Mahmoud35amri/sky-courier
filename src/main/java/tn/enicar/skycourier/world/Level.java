@@ -1,6 +1,7 @@
 package tn.enicar.skycourier.world;
 
 import java.awt.geom.Rectangle2D;
+import java.util.Comparator;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.function.Supplier;
@@ -10,6 +11,7 @@ import java.util.function.Supplier;
  * <pre>
  * Level 1
  *  ├── Terrain          (plates-formes)
+ *  ├── Dynamic platforms (mobiles, fragiles)
  *  ├── Collectibles     (puces de données)
  *  ├── Power-ups        (objets bonus)
  *  ├── Enemies
@@ -27,6 +29,8 @@ public final class Level extends GameGroup implements World {
 
     /** Taille d'une tuile en pixels. */
     public static final int TILE = 32;
+    /** Tolérance (px) sur la hauteur des pieds à l'image précédente pour se poser. */
+    private static final double LANDING_TOLERANCE = 1.0;
 
     private final int number;
     private final String title;
@@ -35,6 +39,7 @@ public final class Level extends GameGroup implements World {
     private final double spawnY;
 
     private final GameGroup terrain = new GameGroup("Terrain");
+    private final GameGroup dynamicPlatforms = new GameGroup("Dynamic platforms");
     private final GameGroup collectibles = new GameGroup("Collectibles");
     private final GameGroup powerUps = new GameGroup("Power-ups");
     private final GameGroup enemies = new GameGroup("Enemies");
@@ -58,6 +63,7 @@ public final class Level extends GameGroup implements World {
         this.spawnX = spawnX;
         this.spawnY = spawnY;
         super.add(terrain);
+        super.add(dynamicPlatforms);
         super.add(collectibles);
         super.add(powerUps);
         super.add(enemies);
@@ -125,6 +131,15 @@ public final class Level extends GameGroup implements World {
         projectiles.add(projectile);
     }
 
+    @Override
+    public Optional<DynamicPlatform> landingPlatform(double x, double width, double previousBottom, double bottom) {
+        return dynamicPlatforms.entitiesOf(DynamicPlatform.class)
+                .filter(DynamicPlatform::isSolid)
+                .filter(p -> x < p.getX() + p.getWidth() && x + width > p.getX())
+                .filter(p -> previousBottom <= p.getY() + LANDING_TOLERANCE && bottom >= p.getY())
+                .min(Comparator.comparingDouble(DynamicPlatform::getY));
+    }
+
     public int getNumber() {
         return number;
     }
@@ -159,6 +174,10 @@ public final class Level extends GameGroup implements World {
 
     public GameGroup getTerrain() {
         return terrain;
+    }
+
+    public GameGroup getDynamicPlatforms() {
+        return dynamicPlatforms;
     }
 
     public GameGroup getCollectibles() {

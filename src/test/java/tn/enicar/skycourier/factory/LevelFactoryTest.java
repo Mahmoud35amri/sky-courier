@@ -1,6 +1,7 @@
 package tn.enicar.skycourier.factory;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -9,6 +10,7 @@ import org.junit.jupiter.api.Test;
 import tn.enicar.skycourier.enemy.Crawler;
 import tn.enicar.skycourier.enemy.Enemy;
 import tn.enicar.skycourier.world.Checkpoint;
+import tn.enicar.skycourier.world.DynamicPlatform;
 import tn.enicar.skycourier.world.Level;
 
 class LevelFactoryTest {
@@ -41,6 +43,9 @@ class LevelFactoryTest {
             level.getCheckpoints().entitiesOf(Checkpoint.class).forEach(flag ->
                     assertTrue(level.overlapsSolid(flag.getX(), flag.getFootY() + 1, flag.getWidth(), 1),
                             flag.getName() + " doit être planté sur un toit"));
+            level.getDynamicPlatforms().entitiesOf(DynamicPlatform.class).forEach(p ->
+                    assertFalse(level.overlapsSolid(p.getX(), p.getY(), p.getWidth(), p.getHeight()),
+                            p.getName() + " empiète sur le décor"));
             assertGroundGapsAreJumpable(level);
         }
     }

@@ -3,13 +3,14 @@ package tn.enicar.skycourier.enemy;
 import java.util.Objects;
 import tn.enicar.skycourier.logging.GameLogger;
 import tn.enicar.skycourier.world.Entity;
+import tn.enicar.skycourier.world.Mobile;
 import tn.enicar.skycourier.world.World;
 
 /**
  * Ennemi : feuille du Composite et contexte du patron <b>Strategy</b>.
  * Le déplacement est entièrement délégué à la {@link MovementStrategy} courante.
  */
-public abstract class Enemy extends Entity {
+public abstract class Enemy extends Entity implements Mobile {
 
     private MovementStrategy strategy;
     private int facing = -1;
@@ -41,6 +42,7 @@ public abstract class Enemy extends Entity {
     }
 
     /** Utilisé par les stratégies pour déplacer l'ennemi. */
+    @Override
     public void moveBy(double dx, double dy) {
         x += dx;
         y += dy;

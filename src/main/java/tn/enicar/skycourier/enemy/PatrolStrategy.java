@@ -1,5 +1,6 @@
 package tn.enicar.skycourier.enemy;
 
+import tn.enicar.skycourier.world.Mobile;
 import tn.enicar.skycourier.world.World;
 
 /**
@@ -15,16 +16,16 @@ public final class PatrolStrategy implements MovementStrategy {
     }
 
     @Override
-    public void move(Enemy enemy, World world, double dt) {
+    public void move(Mobile body, World world, double dt) {
         double step = direction * speed * dt;
-        double nextX = enemy.getX() + step;
-        boolean wallAhead = world.overlapsSolid(nextX, enemy.getY(), enemy.getWidth(), enemy.getHeight() - 2);
-        double footX = direction > 0 ? nextX + enemy.getWidth() - 1 : nextX;
-        boolean groundAhead = world.overlapsSolid(footX, enemy.getY() + enemy.getHeight() + 1, 1, 2);
+        double nextX = body.getX() + step;
+        boolean wallAhead = world.overlapsSolid(nextX, body.getY(), body.getWidth(), body.getHeight() - 2);
+        double footX = direction > 0 ? nextX + body.getWidth() - 1 : nextX;
+        boolean groundAhead = world.overlapsSolid(footX, body.getY() + body.getHeight() + 1, 1, 2);
         if (wallAhead || !groundAhead) {
             direction = -direction;
         } else {
-            enemy.moveBy(step, 0);
+            body.moveBy(step, 0);
         }
     }
 }

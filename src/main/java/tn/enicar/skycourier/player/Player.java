@@ -16,6 +16,7 @@ import tn.enicar.skycourier.powerup.BaseAbilities;
 import tn.enicar.skycourier.powerup.PlayerAbilities;
 import tn.enicar.skycourier.powerup.PowerUpDecorator;
 import tn.enicar.skycourier.powerup.PowerUpType;
+import tn.enicar.skycourier.world.DynamicPlatform;
 import tn.enicar.skycourier.world.Level;
 import tn.enicar.skycourier.world.World;
 
@@ -76,6 +77,8 @@ public class Player {
     private double coyoteTime;
     private double jumpBufferTime;
     private int airJumpsUsed;
+    /** Plate-forme dynamique sous les pieds (le coursier suit ses déplacements), ou {@code null}. */
+    private DynamicPlatform riding;
     private int facing = 1;
     private double invulnerableTime;
     private double fireCooldown;
@@ -181,6 +184,7 @@ public class Player {
     /** Gravité + déplacement avec collisions sur la grille de tuiles (axe X puis axe Y). */
     public void applyPhysics(double dt) {
         boolean wasOnGround = onGround;
+        rideCarrier();
         vy = Math.min(vy + GRAVITY * dt, MAX_FALL_SPEED);
         double impact = vy;
         moveHorizontally(vx * dt);
@@ -225,6 +229,8 @@ public class Player {
 
     private void moveVertically(double dy) {
         onGround = false;
+        riding = null;
+        double previousBottom = y + HEIGHT;
         y += dy;
         if (world.overlapsSolid(x, y, WIDTH, HEIGHT)) {
             if (dy > 0) {
@@ -234,7 +240,27 @@ public class Player {
                 y = (Math.floor(y / TILE) + 1) * TILE + EPSILON;
             }
             vy = 0;
+        } else if (dy > 0) {
+            world.landingPlatform(x, WIDTH, previousBottom, y + HEIGHT).ifPresent(this::landOn);
         }
+    }
+
+    /** Posé sur une plate-forme dynamique (traversable par-dessous). */
+    private void landOn(DynamicPlatform platform) {
+        y = platform.getY() - HEIGHT - EPSILON;
+        vy = 0;
+        onGround = true;
+        riding = platform;
+    }
+
+    /** Suit la plate-forme sur laquelle il se tenait à l'image précédente. */
+    private void rideCarrier() {
+        if (riding == null) {
+            return;
+        }
+        riding.stoodOn();
+        moveHorizontally(riding.getDeltaX());
+        y += riding.getDeltaY();
     }
 
     // ---------------------------------------------------------------- dégâts, mort, réapparition
@@ -297,6 +323,7 @@ public class Player {
         coyoteTime = 0;
         jumpBufferTime = 0;
         airJumpsUsed = 0;
+        riding = null;
     }
 
     // ---------------------------------------------------------------- power-ups (Decorator)

@@ -61,6 +61,6 @@ class CompositeTest {
         assertFalse(level.overlapsSolid(10, 2, 4, 4), "tuile vide");
         assertTrue(level.overlapsSolid(-10, 0, 4, 4), "mur à gauche de la carte");
         assertFalse(level.overlapsSolid(70, 3 * Level.TILE, 4, 4), "vide sous la carte");
-        assertEquals(7, level.getChildren().size(), "7 groupes : terrain, puces, bonus, ennemis, projectiles, points de passage, effets");
+        assertEquals(8, level.getChildren().size(), "8 groupes : terrain, plates-formes dynamiques, puces, bonus, ennemis, projectiles, points de passage, effets");
     }
 }
