@@ -1,6 +1,7 @@
 package tn.enicar.skycourier.ui;
 
 import java.awt.GraphicsDevice;
+import java.awt.image.VolatileImage;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 import javax.swing.JFrame;
@@ -36,6 +37,9 @@ public final class GameWindow {
     /** À appeler dans le thread Swing. */
     public void open() {
         frame.setVisible(true);
+        VolatileImage probe = frame.getGraphicsConfiguration().createCompatibleVolatileImage(1, 1);
+        GameLogger.getInstance().info("Rendering: " + (probe.getCapabilities().isAccelerated() ? "GPU accelerated" : "software (CPU)"));
+        probe.flush();
         panel.start();
     }
 

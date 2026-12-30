@@ -8,8 +8,12 @@ import java.awt.GradientPaint;
 import java.awt.Graphics2D;
 import java.awt.RadialGradientPaint;
 import java.awt.geom.Path2D;
+import java.awt.image.BufferedImage;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Random;
+import java.util.function.Consumer;
 import tn.enicar.skycourier.boss.Warden;
 import tn.enicar.skycourier.core.Game;
 import tn.enicar.skycourier.player.Player;
@@ -38,6 +42,7 @@ final class Renderer implements Screen {
     private static final Color ACCENT = new Color(255, 159, 28);
     private static final Color LIFE = new Color(239, 71, 111);
     private static final Color SHADE = new Color(0, 0, 0, 160);
+    private static final Color TEXT_SHADOW = new Color(0, 0, 0, 150);
     private static final Color BOSS_BAR = new Color(239, 71, 111);
     private static final Color BOSS_BAR_EMPTY = new Color(70, 30, 50);
 
@@ -48,6 +53,8 @@ final class Renderer implements Screen {
     private static final Font SMALL = new Font(Font.SANS_SERIF, Font.PLAIN, 13);
 
     private static final double BANNER_DURATION = 2.5;
+    /** Fondu depuis le noir au début de chaque niveau (s). */
+    private static final double FADE_IN = 0.5;
     /** Durée d'un cycle d'orage (s) et nombre de gouttes de pluie à l'écran. */
     private static final double STORM_CYCLE = 6.5;
     private static final int RAIN_DROPS = 150;
@@ -55,15 +62,27 @@ final class Renderer implements Screen {
     private static final int[][] STARS = scatter(90, LAYER_WIDTH, 300, 11);
     private static final int[][] FAR_BUILDINGS = skyline(26, 140, 300, 21);
     private static final int[][] NEAR_BUILDINGS = skyline(20, 90, 220, 37);
+    /**
+     * Couches fixes dessinées une seule fois : sans accélération graphique (cas courant de Java2D
+     * sous Windows), un dégradé plein écran coûte plusieurs ms à chaque image, surtout en plein écran.
+     * shortcut: cache indépendant de la taille, valable car le Renderer dessine toujours en WIDTH x HEIGHT.
+     */
+    private static final Map<Theme, BufferedImage> SKIES = new HashMap<>();
+    private static BufferedImage vignette;
 
     private final Graphics2D g;
     private final int width;
     private final int height;
+    private final Camera camera;
+    private final int fps;
 
-    Renderer(Graphics2D g, int width, int height) {
+    /** @param fps images/s mesurées, affichées dans le HUD et les options (0 = pas encore mesuré) */
+    Renderer(Graphics2D g, int width, int height, Camera camera, int fps) {
         this.g = g;
         this.width = width;
         this.height = height;
+        this.camera = camera;
+        this.fps = fps;
     }
 
     // ---------------------------------------------------------------- monde
@@ -72,9 +91,9 @@ final class Renderer implements Screen {
     public void drawWorld(Game game) {
         Level level = game.getLevel();
         Player player = game.getPlayer();
-        double maxCamera = Math.max(0, level.getWidthPx() - width);
-        double camera = Math.max(0, Math.min(player.getCenterX() - width / 2.0, maxCamera));
         double time = game.getPlayTime();
+        double camera = this.camera.follow(player.getCenterX(), player.getFacing(), time, width,
+                Math.max(0, level.getWidthPx() - width));
         Theme theme = Theme.forLevel(level.getNumber());
         drawBackdrop(camera, theme, time);
 
@@ -90,6 +109,10 @@ final class Renderer implements Screen {
             drawRain(camera, time);
         }
         drawVignette();
+        if (game.getTimeInLevel() < FADE_IN) {
+            g.setColor(new Color(0, 0, 0, (int) (255 * (1 - game.getTimeInLevel() / FADE_IN))));
+            g.fillRect(0, 0, width, height);
+        }
         if (game.getTimeInLevel() < BANNER_DURATION) {
             int alpha = (int) (255 * Math.min(1, (BANNER_DURATION - game.getTimeInLevel()) * 2));
             g.setColor(new Color(5, 8, 20, alpha * 2 / 3));
@@ -100,11 +123,7 @@ final class Renderer implements Screen {
     }
 
     private void drawBackdrop(double camera, Theme theme, double time) {
-        g.setPaint(new GradientPaint(0, 0, theme.skyTop(), 0, height, theme.skyBottom()));
-        g.fillRect(0, 0, width, height);
-        int glowTop = height * 2 / 5;
-        g.setPaint(new GradientPaint(0, glowTop, transparent(theme.horizonGlow()), 0, height, theme.horizonGlow()));
-        g.fillRect(0, glowTop, width, height - glowTop);
+        g.drawImage(SKIES.computeIfAbsent(theme, this::bakeSky), 0, 0, null);
         if (theme.stars()) {
             drawStars(camera, time);
         }
@@ -119,6 +138,28 @@ final class Renderer implements Screen {
         }
         drawSkyline(FAR_BUILDINGS, camera * 0.2, theme.farCity(), null);
         drawSkyline(NEAR_BUILDINGS, camera * 0.45, theme.nearCity(), theme.cityWindow());
+    }
+
+    /** Ciel en dégradé et lueur d'horizon du thème, figés dans une image opaque. */
+    private BufferedImage bakeSky(Theme theme) {
+        return bake(BufferedImage.TYPE_INT_RGB, sky -> {
+            sky.setPaint(new GradientPaint(0, 0, theme.skyTop(), 0, height, theme.skyBottom()));
+            sky.fillRect(0, 0, width, height);
+            int glowTop = height * 2 / 5;
+            sky.setPaint(new GradientPaint(0, glowTop, transparent(theme.horizonGlow()), 0, height, theme.horizonGlow()));
+            sky.fillRect(0, glowTop, width, height - glowTop);
+        });
+    }
+
+    private BufferedImage bake(int type, Consumer<Graphics2D> painter) {
+        BufferedImage image = new BufferedImage(width, height, type);
+        Graphics2D ig = image.createGraphics();
+        try {
+            painter.accept(ig);
+        } finally {
+            ig.dispose();
+        }
+        return image;
     }
 
     private void drawStars(double camera, double time) {
@@ -207,10 +248,14 @@ final class Renderer implements Screen {
     }
 
     private void drawVignette() {
-        float radius = width * 0.72f;
-        g.setPaint(new RadialGradientPaint(width / 2f, height / 2f, radius, new float[] {0.55f, 1f},
-                new Color[] {CLEAR, VIGNETTE}));
-        g.fillRect(0, 0, width, height);
+        if (vignette == null) {
+            vignette = bake(BufferedImage.TYPE_INT_ARGB_PRE, v -> {
+                v.setPaint(new RadialGradientPaint(width / 2f, height / 2f, width * 0.72f, new float[] {0.55f, 1f},
+                        new Color[] {CLEAR, VIGNETTE}));
+                v.fillRect(0, 0, width, height);
+            });
+        }
+        g.drawImage(vignette, 0, 0, null);
     }
 
     private void drawSkyline(int[][] buildings, double shift, Color color, Color windowColor) {
@@ -274,6 +319,14 @@ final class Renderer implements Screen {
         g.setFont(SMALL);
         g.setColor(TEXT_DIM);
         g.drawString("Capacités (chaîne de décorateurs) : " + player.getAbilities().describe(), 14, height - 10);
+        drawFps();
+    }
+
+    private void drawFps() {
+        if (fps > 0) {
+            g.setColor(TEXT_DIM);
+            drawRight(fps + " FPS", SMALL, width - 14, height - 10);
+        }
     }
 
     /** Barre de vie du boss, en haut à droite (un segment par point de vie). */
@@ -337,13 +390,18 @@ final class Renderer implements Screen {
     public void drawOptions(List<String> rows, int selected) {
         drawBackdrop(0, Theme.DUSK, System.nanoTime() / 1e9);
         drawVignette();
-        drawCentered("OPTIONS", HEADING, ACCENT, 130);
+        drawCentered("OPTIONS", HEADING, ACCENT, 104);
+        int top = 132;
+        int rowHeight = 42;
+        int bottom = top + rowHeight * rows.size() + 18;
         g.setColor(HUD_BAR);
-        g.fillRoundRect(width / 2 - 270, 168, 540, 46 * rows.size() + 22, 22, 22);
+        g.fillRoundRect(width / 2 - 270, top, 540, bottom - top, 22, 22);
         for (int i = 0; i < rows.size(); i++) {
-            drawCentered(rows.get(i), ITEM, i == selected ? ACCENT : TEXT_DIM, 206 + i * 46);
+            drawCentered(rows.get(i), ITEM, i == selected ? ACCENT : TEXT_DIM, top + 38 + i * rowHeight);
         }
-        drawCentered("↑ ↓ : choisir    ← → : changer    Entrée / Échap : retour au menu", SMALL, TEXT_DIM, 430);
+        drawCentered("↑ ↓ : choisir    ← → : changer    Entrée / Échap : retour au menu", SMALL, TEXT_DIM, bottom + 34);
+        drawCentered("L'accélération GPU s'applique au prochain lancement du jeu", SMALL, TEXT_DIM, bottom + 56);
+        drawFps();
     }
 
     @Override
@@ -361,9 +419,15 @@ final class Renderer implements Screen {
 
     private void drawCentered(String text, Font font, Color color, int baseline) {
         g.setFont(font);
-        g.setColor(color);
         FontMetrics metrics = g.getFontMetrics();
-        g.drawString(text, (width - metrics.stringWidth(text)) / 2, baseline);
+        int x = (width - metrics.stringWidth(text)) / 2;
+        if (font.getSize() >= HEADING.getSize()) { // ombre portée sous les titres, qui s'efface avec eux
+            int offset = font.getSize() / 16;
+            g.setColor(new Color(0, 0, 0, TEXT_SHADOW.getAlpha() * color.getAlpha() / 255));
+            g.drawString(text, x + offset, baseline + offset);
+        }
+        g.setColor(color);
+        g.drawString(text, x, baseline);
     }
 
     private void drawRight(String text, Font font, int right, int baseline) {

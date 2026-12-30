@@ -67,6 +67,29 @@ class PlayerStateTest {
     }
 
     @Test
+    void jumpHeightAndGroundContactDoNotDependOnTheFrameRate() {
+        double expected = Player.JUMP_VELOCITY * Player.JUMP_VELOCITY / (2 * Player.GRAVITY);
+        for (int fps : new int[] {30, 60, 144, 1000}) {
+            setUp();
+            double floor = player.getY();
+            double top = floor;
+            input.keyDown(KeyEvent.VK_SPACE);
+            for (int i = 0; i == 0 || !player.isOnGround() && i < 5 * fps; i++) {
+                player.update(1.0 / fps, input);
+                input.endFrame();
+                top = Math.min(top, player.getY());
+            }
+            input.keyUp(KeyEvent.VK_SPACE);
+            assertEquals(expected, floor - top, 0.5, "hauteur du saut à " + fps + " i/s");
+            for (int i = 0; i < fps / 2; i++) {
+                player.update(1.0 / fps, input);
+                input.endFrame();
+                assertTrue(player.isOnGround(), "le sol tient à chaque image à " + fps + " i/s");
+            }
+        }
+    }
+
+    @Test
     void idleRunJumpAndLandCycle() {
         assertEquals("IDLE", state());
         assertTrue(player.isOnGround());

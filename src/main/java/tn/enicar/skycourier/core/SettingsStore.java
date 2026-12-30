@@ -22,6 +22,8 @@ public final class SettingsStore {
     private static final String SOUND = "sound";
     private static final String VOLUME = "volume";
     private static final String FULLSCREEN = "fullscreen";
+    private static final String FPS_LIMIT = "fpsLimit";
+    private static final String GPU = "gpu";
 
     private final GameLogger log = GameLogger.getInstance();
     private final Path file;
@@ -50,7 +52,9 @@ public final class SettingsStore {
         return new Settings(
                 readBoolean(values, SOUND, defaults.sound()),
                 readInt(values, VOLUME, defaults.volume()),
-                readBoolean(values, FULLSCREEN, defaults.fullscreen()));
+                readBoolean(values, FULLSCREEN, defaults.fullscreen()),
+                readInt(values, FPS_LIMIT, defaults.fpsLimit()),
+                readBoolean(values, GPU, defaults.gpu()));
     }
 
     public void save(Settings settings) {
@@ -58,6 +62,8 @@ public final class SettingsStore {
         values.setProperty(SOUND, Boolean.toString(settings.sound()));
         values.setProperty(VOLUME, Integer.toString(settings.volume()));
         values.setProperty(FULLSCREEN, Boolean.toString(settings.fullscreen()));
+        values.setProperty(FPS_LIMIT, Integer.toString(settings.fpsLimit()));
+        values.setProperty(GPU, Boolean.toString(settings.gpu()));
         try {
             Files.createDirectories(file.getParent());
             try (Writer writer = Files.newBufferedWriter(file, StandardCharsets.UTF_8)) {
