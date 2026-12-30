@@ -383,7 +383,7 @@ final class Renderer implements Screen {
         drawCentered("↑ ↓ : choisir    Entrée : valider", SMALL, TEXT_DIM, 440);
         drawCentered("← → / Q D : courir    Espace / ↑ : sauter    X : tirer (Blaster)    Échap : pause",
                 SMALL, TEXT_DIM, 465);
-        drawCentered("Projet Design Patterns - ENICarthage 2025-2026", SMALL, TEXT_DIM, height - 18);
+        drawCentered("Projet Design Patterns - ENICarthage 2026-2027", SMALL, TEXT_DIM, height - 18);
     }
 
     @Override
