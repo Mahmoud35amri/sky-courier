@@ -19,6 +19,9 @@ public final class JumpingState implements PlayerState {
             player.setState(new AttackingState());
             return;
         }
+        if (player.wantsJump() && player.canJump()) {
+            player.jump(); // coyote time (bord du toit) ou saut en l'air (DoubleJump)
+        }
         player.run(input.horizontal()); // contrôle en l'air
         if (!input.isHeld(Action.JUMP)) {
             player.cutJump();

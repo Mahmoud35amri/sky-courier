@@ -9,7 +9,8 @@ import java.util.Optional;
 public enum EnemyType {
     CRAWLER('w'),
     DRONE('d'),
-    HUNTER('h');
+    HUNTER('h'),
+    WARDEN('W');
 
     private final char symbol;
 

@@ -1,5 +1,6 @@
 package tn.enicar.skycourier.enemy;
 
+import tn.enicar.skycourier.world.Mobile;
 import tn.enicar.skycourier.world.World;
 
 /**
@@ -30,20 +31,20 @@ public final class HoverStrategy implements MovementStrategy {
     }
 
     @Override
-    public void move(Enemy enemy, World world, double dt) {
+    public void move(Mobile body, World world, double dt) {
         if (Double.isNaN(originX)) {
-            originX = enemy.getX();
-            originY = enemy.getY();
+            originX = body.getX();
+            originY = body.getY();
         }
         elapsed += dt;
         double step = direction * speed * dt;
-        double nextX = enemy.getX() + step;
+        double nextX = body.getX() + step;
         if (Math.abs(nextX - originX) > range
-                || world.overlapsSolid(nextX, enemy.getY(), enemy.getWidth(), enemy.getHeight())) {
+                || world.overlapsSolid(nextX, body.getY(), body.getWidth(), body.getHeight())) {
             direction = -direction;
             step = 0;
         }
         double targetY = originY + Math.sin(elapsed * WAVE_SPEED) * amplitude;
-        enemy.moveBy(step, targetY - enemy.getY());
+        body.moveBy(step, targetY - body.getY());
     }
 }

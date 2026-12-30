@@ -30,6 +30,11 @@ public final class BaseAbilities implements PlayerAbilities {
     }
 
     @Override
+    public int extraJumps() {
+        return 0;
+    }
+
+    @Override
     public void drawEffects(Graphics2D g, Rectangle2D body, int facing, double now) {
         // aucun effet visuel de base
     }

@@ -25,6 +25,9 @@ public interface PlayerAbilities {
     /** Un bouclier peut-il absorber le prochain coup ? */
     boolean hasShield();
 
+    /** Nombre de sauts supplémentaires autorisés en l'air (0 sans bonus). */
+    int extraJumps();
+
     /** Effets visuels additionnels dessinés par-dessus le coursier. */
     void drawEffects(Graphics2D g, Rectangle2D body, int facing, double now);
 
