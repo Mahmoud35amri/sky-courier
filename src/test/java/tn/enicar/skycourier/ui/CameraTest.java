@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
+import tn.enicar.skycourier.player.Player;
 
 class CameraTest {
 
@@ -27,6 +28,23 @@ class CameraTest {
             settled = camera.follow(1000, -1, i / 60.0, VIEW, MAX);
         }
         assertEquals(target, settled, 0.5, "après 2 s elle a rejoint sa cible");
+    }
+
+    @Test
+    void turningBackWhileRunningDoesNotWhipTheView() {
+        Camera camera = new Camera();
+        double dt = 1 / 60.0;
+        double player = 1000;
+        double previous = camera.follow(player, 1, 0, VIEW, MAX);
+        double fastest = 0;
+        for (int i = 1; i <= 240; i++) {
+            int facing = i <= 120 ? 1 : -1; // 2 s vers la droite, puis demi-tour
+            player += facing * Player.RUN_SPEED * dt;
+            double x = camera.follow(player, facing, i * dt, VIEW, MAX);
+            fastest = Math.max(fastest, Math.abs(x - previous) / dt);
+            previous = x;
+        }
+        assertTrue(fastest < 2 * Player.RUN_SPEED, "vitesse maximale de la caméra : " + Math.round(fastest) + " px/s");
     }
 
     @Test

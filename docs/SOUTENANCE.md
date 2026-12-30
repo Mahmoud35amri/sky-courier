@@ -20,7 +20,7 @@ en exécution.
 
 ## 0. Préparation
 
-- [ ] `mvn clean package` passe (62 tests verts) et `java -jar target/sky-courier.jar` démarre.
+- [ ] `mvn clean package` passe (63 tests verts) et `java -jar target/sky-courier.jar` démarre.
 - [ ] Le diagramme `docs/uml/class-diagram.svg` est ouvert dans le navigateur (zoomable).
 - [ ] L'IDE est ouvert sur les fichiers cités ci-dessous.
 - [ ] Un second terminal suit le log en direct :
