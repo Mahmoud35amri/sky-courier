@@ -186,7 +186,7 @@ Elle a été enregistrée dans la vraie fenêtre du jeu ; l'extrait ci-dessus en
 mvn test
 ```
 
-62 tests JUnit couvrent chaque patron : empilement/expiration/immuabilité des décorateurs,
+63 tests JUnit couvrent chaque patron : empilement/expiration/immuabilité des décorateurs,
 transitions d'états du joueur et du jeu, opérations récursives du Composite, changement de
 stratégie du Hunter, phases du boss, diffusion des événements aux observateurs, plateformes
 dynamiques, réglages et meilleur score, caméra, validité des cartes (largeur des trous, ennemis posés au sol), format du
@@ -250,7 +250,7 @@ abonné à l'`EventBus`.
 | 2. Diagramme de classes UML global | `docs/uml/class-diagram.pdf` (+ `.png`, `.svg`, source `.puml`) |
 | 3. Dépôt Git | https://github.com/Mahmoud35amri/sky-courier (public) |
 | 4. Fichier de log | `docs/logs/sample-session.log` (session complète) ; `logs/game.log` à chaque exécution |
-| 5. Exécutable | `target/sky-courier.jar` après `mvn clean package`, ou la release GitHub `v1.2.0` |
+| 5. Exécutable | `target/sky-courier.jar` après `mvn clean package`, ou la release GitHub `v1.2.1` |
 
 Archive prête à déposer sur la plateforme pédagogique (code, historique Git complet, JAR,
 diagramme, log, README) :
