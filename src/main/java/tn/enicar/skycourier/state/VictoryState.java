@@ -36,6 +36,12 @@ public final class VictoryState implements GameState {
         screen.drawOverlay("VICTOIRE !", ACCENT, List.of(
                 "Toutes les livraisons sont faites.",
                 "Score final : " + game.getScore() + "   -   Temps : " + Game.formatClock(game.getPlayTime()),
+                recordLine(game),
                 "Entrée : menu principal"));
+    }
+
+    /** Ligne « record » commune aux écrans de fin de partie. */
+    static String recordLine(Game game) {
+        return game.isNewRecord() ? "Nouveau record !" : "Meilleur score : " + game.getBestScore();
     }
 }

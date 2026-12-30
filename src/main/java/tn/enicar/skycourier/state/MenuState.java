@@ -42,6 +42,6 @@ public final class MenuState implements GameState {
 
     @Override
     public void render(Screen screen, Game game) {
-        screen.drawMenu(ITEMS, selected);
+        screen.drawMenu(ITEMS, selected, game.getBestScore());
     }
 }

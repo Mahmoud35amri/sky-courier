@@ -1,21 +1,28 @@
 package tn.enicar.skycourier.world;
 
 import java.awt.geom.Rectangle2D;
+import java.util.Comparator;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.function.Supplier;
+import tn.enicar.skycourier.event.EventBus;
+import tn.enicar.skycourier.event.GameEvent;
+import tn.enicar.skycourier.logging.GameLogger;
 
 /**
  * Racine du patron <b>Composite</b> : un niveau est un groupe qui contient d'autres groupes.
  * <pre>
  * Level 1
  *  ├── Terrain          (plates-formes)
+ *  ├── Dynamic platforms (mobiles, fragiles)
  *  ├── Collectibles     (puces de données)
  *  ├── Power-ups        (objets bonus)
  *  ├── Enemies
  *  │    ├── Ground patrol   (Crawlers)
  *  │    └── Air squad       (Drones, Hunters)
  *  ├── Projectiles
+ *  ├── Checkpoints      (drapeaux de réapparition)
+ *  ├── Effects          (particules, feuille purement visuelle)
  *  └── ExitGate         (feuille directement sous la racine)
  * </pre>
  * Le niveau est aussi le {@link World} vu par ses composants : grille de tuiles solides pour les
@@ -25,6 +32,8 @@ public final class Level extends GameGroup implements World {
 
     /** Taille d'une tuile en pixels. */
     public static final int TILE = 32;
+    /** Tolérance (px) sur la hauteur des pieds à l'image précédente pour se poser. */
+    private static final double LANDING_TOLERANCE = 1.0;
 
     private final int number;
     private final String title;
@@ -33,12 +42,17 @@ public final class Level extends GameGroup implements World {
     private final double spawnY;
 
     private final GameGroup terrain = new GameGroup("Terrain");
+    private final GameGroup dynamicPlatforms = new GameGroup("Dynamic platforms");
     private final GameGroup collectibles = new GameGroup("Collectibles");
     private final GameGroup powerUps = new GameGroup("Power-ups");
     private final GameGroup enemies = new GameGroup("Enemies");
     private final GameGroup projectiles = new GameGroup("Projectiles");
+    private final GameGroup checkpoints = new GameGroup("Checkpoints");
+    private final Effects effects = new Effects();
     private ExitGate exit;
     private Supplier<Optional<Rectangle2D>> playerTracker = Optional::empty;
+    private EventBus events = new EventBus();
+    private boolean exitWasLocked;
 
     public Level(int number, String title, boolean[][] solid, double spawnX, double spawnY) {
         super("Level " + number);
@@ -54,15 +68,34 @@ public final class Level extends GameGroup implements World {
         this.spawnX = spawnX;
         this.spawnY = spawnY;
         super.add(terrain);
+        super.add(dynamicPlatforms);
         super.add(collectibles);
         super.add(powerUps);
         super.add(enemies);
         super.add(projectiles);
+        super.add(checkpoints);
+        super.add(effects);
     }
 
     /** Met à jour tout l'arbre du niveau, le niveau servant lui-même de {@link World}. */
     public void update(double dt) {
         update(dt, this);
+        boolean locked = exit != null && exit.isLocked();
+        if (exitWasLocked && !locked) {
+            GameLogger.getInstance().level(getName() + " exit unlocked (guardian destroyed)");
+            publish(GameEvent.at(GameEvent.Type.EXIT_OPENED, exit.getCenterX(), exit.getY()));
+        }
+        exitWasLocked = locked;
+    }
+
+    /** Relie le niveau au sujet du jeu : les événements de ses composants y sont publiés. */
+    public void connectEvents(EventBus bus) {
+        this.events = Objects.requireNonNull(bus, "bus");
+    }
+
+    @Override
+    public void publish(GameEvent event) {
+        events.publish(event);
     }
 
     public void setExit(ExitGate gate) {
@@ -79,7 +112,7 @@ public final class Level extends GameGroup implements World {
     }
 
     public boolean isExitReachedBy(Rectangle2D playerBounds) {
-        return exit != null && exit.intersects(playerBounds);
+        return exit != null && !exit.isLocked() && exit.intersects(playerBounds);
     }
 
     @Override
@@ -119,6 +152,15 @@ public final class Level extends GameGroup implements World {
         projectiles.add(projectile);
     }
 
+    @Override
+    public Optional<DynamicPlatform> landingPlatform(double x, double width, double previousBottom, double bottom) {
+        return dynamicPlatforms.entitiesOf(DynamicPlatform.class)
+                .filter(DynamicPlatform::isSolid)
+                .filter(p -> x < p.getX() + p.getWidth() && x + width > p.getX())
+                .filter(p -> previousBottom <= p.getY() + LANDING_TOLERANCE && bottom >= p.getY())
+                .min(Comparator.comparingDouble(DynamicPlatform::getY));
+    }
+
     public int getNumber() {
         return number;
     }
@@ -155,6 +197,10 @@ public final class Level extends GameGroup implements World {
         return terrain;
     }
 
+    public GameGroup getDynamicPlatforms() {
+        return dynamicPlatforms;
+    }
+
     public GameGroup getCollectibles() {
         return collectibles;
     }
@@ -169,6 +215,14 @@ public final class Level extends GameGroup implements World {
 
     public GameGroup getProjectiles() {
         return projectiles;
+    }
+
+    public GameGroup getCheckpoints() {
+        return checkpoints;
+    }
+
+    public Effects getEffects() {
+        return effects;
     }
 
     public ExitGate getExit() {

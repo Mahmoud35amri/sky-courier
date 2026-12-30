@@ -3,13 +3,14 @@ package tn.enicar.skycourier.enemy;
 import java.util.Objects;
 import tn.enicar.skycourier.logging.GameLogger;
 import tn.enicar.skycourier.world.Entity;
+import tn.enicar.skycourier.world.Mobile;
 import tn.enicar.skycourier.world.World;
 
 /**
  * Ennemi : feuille du Composite et contexte du patron <b>Strategy</b>.
  * Le déplacement est entièrement délégué à la {@link MovementStrategy} courante.
  */
-public abstract class Enemy extends Entity {
+public abstract class Enemy extends Entity implements Mobile {
 
     private MovementStrategy strategy;
     private int facing = -1;
@@ -41,6 +42,7 @@ public abstract class Enemy extends Entity {
     }
 
     /** Utilisé par les stratégies pour déplacer l'ennemi. */
+    @Override
     public void moveBy(double dx, double dy) {
         x += dx;
         y += dy;
@@ -55,6 +57,31 @@ public abstract class Enemy extends Entity {
 
     /** Peut-on éliminer cet ennemi en lui sautant dessus ? */
     public abstract boolean isStompable();
+
+    /**
+     * Coup reçu (écrasement ou tir). Par défaut l'ennemi est détruit ; un boss peut encaisser.
+     *
+     * @return vrai si ce coup le détruit
+     */
+    public boolean takeHit(String cause) {
+        destroy(cause);
+        return true;
+    }
+
+    /** Un tir peut-il le toucher en ce moment ? (sinon il est dévié) */
+    public boolean isVulnerable() {
+        return true;
+    }
+
+    /** Son contact blesse-t-il le coursier en ce moment ? */
+    public boolean isHarmful() {
+        return true;
+    }
+
+    /** Est-ce un boss (barre de vie, événements dédiés) ? */
+    public boolean isBoss() {
+        return false;
+    }
 
     /** Points gagnés en éliminant cet ennemi. */
     public abstract int getScoreValue();

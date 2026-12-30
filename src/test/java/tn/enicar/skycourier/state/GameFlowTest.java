@@ -6,12 +6,18 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import java.awt.event.KeyEvent;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.util.ArrayList;
+import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import tn.enicar.skycourier.core.Difficulty;
 import tn.enicar.skycourier.core.Game;
+import tn.enicar.skycourier.core.Settings;
+import tn.enicar.skycourier.core.SettingsStore;
+import tn.enicar.skycourier.event.GameEvent;
 import tn.enicar.skycourier.logging.GameLogger;
 import tn.enicar.skycourier.player.DeadState;
+import tn.enicar.skycourier.world.Checkpoint;
 
 class GameFlowTest {
 
@@ -89,6 +95,35 @@ class GameFlowTest {
     }
 
     @Test
+    void afterTouchingACheckpointThePlayerRespawnsThere() {
+        press(KeyEvent.VK_ENTER);
+        Checkpoint flag = game.getLevel().getCheckpoints().entitiesOf(Checkpoint.class).findFirst().orElseThrow();
+
+        game.reachCheckpoint(flag);
+        assertTrue(flag.isActive());
+        game.killPlayer("test");
+        frames((int) (DeadState.DURATION / DT) + 5);
+
+        assertEquals("IDLE", game.getPlayer().getState().name(), "réapparu");
+        assertEquals(flag.getFootX(), game.getPlayer().getCenterX(), 1e-9);
+        assertEquals(flag.getFootY(), game.getPlayer().getBottom(), 1.0);
+    }
+
+    @Test
+    void gameplayIsPublishedToObservers() {
+        List<GameEvent.Type> heard = new ArrayList<>();
+        game.getEvents().subscribe(e -> heard.add(e.type()));
+        press(KeyEvent.VK_ENTER);
+
+        press(KeyEvent.VK_SPACE);
+        game.reachCheckpoint(game.getLevel().getCheckpoints().entitiesOf(Checkpoint.class).findFirst().orElseThrow());
+        game.killPlayer("test");
+
+        assertEquals(List.of(GameEvent.Type.PLAYER_JUMPED, GameEvent.Type.CHECKPOINT_REACHED, GameEvent.Type.PLAYER_DIED),
+                heard);
+    }
+
+    @Test
     void optionsChangeTheNumberOfLives() {
         press(KeyEvent.VK_DOWN);
         press(KeyEvent.VK_ENTER);
@@ -101,6 +136,30 @@ class GameFlowTest {
 
         press(KeyEvent.VK_ENTER); // nouveau menu : « Démarrer » est sélectionné
         assertEquals(1, game.getLives());
+    }
+
+    @Test
+    void optionsToggleSoundVolumeAndFullscreen() {
+        Settings before = game.getSettings();
+        press(KeyEvent.VK_DOWN);
+        press(KeyEvent.VK_ENTER);
+
+        press(KeyEvent.VK_DOWN); // Son
+        press(KeyEvent.VK_RIGHT);
+        press(KeyEvent.VK_DOWN); // Volume
+        press(KeyEvent.VK_RIGHT);
+        press(KeyEvent.VK_DOWN); // Plein écran
+        press(KeyEvent.VK_RIGHT);
+
+        Settings after = game.getSettings();
+        try {
+            assertEquals(!before.sound(), after.sound());
+            assertEquals(Math.min(100, before.volume() + Settings.VOLUME_STEP), after.volume());
+            assertEquals(!before.fullscreen(), after.fullscreen());
+            assertEquals(after, SettingsStore.fromSystemProperties().load(), "enregistré");
+        } finally {
+            game.updateSettings(before);
+        }
     }
 
     @Test

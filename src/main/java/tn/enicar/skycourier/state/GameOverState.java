@@ -36,6 +36,7 @@ public final class GameOverState implements GameState {
         screen.drawOverlay("GAME OVER", ACCENT, List.of(
                 "Livraison échouée au niveau " + game.getLevel().getNumber(),
                 "Score final : " + game.getScore(),
+                VictoryState.recordLine(game),
                 "Entrée : menu principal"));
     }
 }

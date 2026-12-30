@@ -21,13 +21,14 @@ class PlayerStateTest {
     private static final double DT = 1 / 60.0;
     private static final double FLOOR_Y = 320;
 
-    /** Sol plat infini à y = 320. */
+    /** Sol plat à y = 320, qui s'arrête au bord {@code ledgeX} (infini par défaut). */
     private static final class Flatland implements World {
         final List<Projectile> projectiles = new ArrayList<>();
+        double ledgeX = Double.MAX_VALUE;
 
         @Override
         public boolean overlapsSolid(double x, double y, double width, double height) {
-            return y + height > FLOOR_Y;
+            return y + height > FLOOR_Y && x < ledgeX;
         }
 
         @Override
@@ -66,6 +67,29 @@ class PlayerStateTest {
     }
 
     @Test
+    void jumpHeightAndGroundContactDoNotDependOnTheFrameRate() {
+        double expected = Player.JUMP_VELOCITY * Player.JUMP_VELOCITY / (2 * Player.GRAVITY);
+        for (int fps : new int[] {30, 60, 144, 1000}) {
+            setUp();
+            double floor = player.getY();
+            double top = floor;
+            input.keyDown(KeyEvent.VK_SPACE);
+            for (int i = 0; i == 0 || !player.isOnGround() && i < 5 * fps; i++) {
+                player.update(1.0 / fps, input);
+                input.endFrame();
+                top = Math.min(top, player.getY());
+            }
+            input.keyUp(KeyEvent.VK_SPACE);
+            assertEquals(expected, floor - top, 0.5, "hauteur du saut à " + fps + " i/s");
+            for (int i = 0; i < fps / 2; i++) {
+                player.update(1.0 / fps, input);
+                input.endFrame();
+                assertTrue(player.isOnGround(), "le sol tient à chaque image à " + fps + " i/s");
+            }
+        }
+    }
+
+    @Test
     void idleRunJumpAndLandCycle() {
         assertEquals("IDLE", state());
         assertTrue(player.isOnGround());
@@ -87,6 +111,80 @@ class PlayerStateTest {
         input.keyUp(KeyEvent.VK_RIGHT);
         frames(1);
         assertEquals("IDLE", state());
+    }
+
+    /** Court jusqu'au bord du toit et renvoie dès que le coursier ne touche plus le sol. */
+    private void runOffTheLedge() {
+        world.ledgeX = 200;
+        input.keyDown(KeyEvent.VK_RIGHT);
+        for (int i = 0; i < 120 && player.isOnGround(); i++) {
+            frames(1);
+        }
+        assertEquals("JUMPING", state(), "a quitté le bord du toit");
+        assertTrue(player.getVelocityY() >= 0, "chute, pas de saut");
+    }
+
+    @Test
+    void coyoteTimeAllowsAJumpJustAfterLeavingTheLedge() {
+        runOffTheLedge();
+        frames(2);
+        input.keyDown(KeyEvent.VK_SPACE);
+        frames(1);
+        assertTrue(player.getVelocityY() < 0, "saut accepté juste après le bord");
+    }
+
+    @Test
+    void noJumpOnceCoyoteTimeHasExpired() {
+        runOffTheLedge();
+        frames((int) (Player.COYOTE_TIME / DT) + 2);
+        input.keyDown(KeyEvent.VK_SPACE);
+        frames(1);
+        assertTrue(player.getVelocityY() > 0, "trop tard : pas de saut en l'air");
+    }
+
+    @Test
+    void jumpPressedJustBeforeLandingIsBuffered() {
+        input.keyDown(KeyEvent.VK_SPACE);
+        frames(1);
+        while (player.getVelocityY() <= 0 || player.getBottom() < FLOOR_Y - 12) {
+            frames(1);
+        }
+        assertFalse(player.isOnGround(), "encore en l'air");
+        input.keyUp(KeyEvent.VK_SPACE);
+        input.keyDown(KeyEvent.VK_SPACE);
+        frames(6);
+        assertEquals("JUMPING", state());
+        assertTrue(player.getVelocityY() < 0, "le saut retenu part à l'atterrissage");
+    }
+
+    /** Saute, attend l'apex, puis appuie à nouveau sur saut en l'air. */
+    private void jumpThenPressAgainInTheAir() {
+        input.keyDown(KeyEvent.VK_SPACE);
+        frames(20);
+        assertTrue(player.getVelocityY() > -100 && !player.isOnGround(), "près de l'apex");
+        input.keyUp(KeyEvent.VK_SPACE);
+        frames(1);
+        input.keyDown(KeyEvent.VK_SPACE);
+        frames(1);
+    }
+
+    @Test
+    void doubleJumpGivesExactlyOneAirJump() {
+        player.applyPowerUp(PowerUpType.DOUBLE_JUMP, 0);
+        jumpThenPressAgainInTheAir();
+        assertTrue(player.getVelocityY() < -600, "second saut en l'air");
+
+        input.keyUp(KeyEvent.VK_SPACE);
+        frames(10);
+        input.keyDown(KeyEvent.VK_SPACE);
+        frames(1);
+        assertTrue(player.getVelocityY() > -600, "pas de troisième saut");
+    }
+
+    @Test
+    void noAirJumpWithoutTheDecorator() {
+        jumpThenPressAgainInTheAir();
+        assertTrue(player.getVelocityY() > -100, "sans DoubleJump : pas de saut en l'air");
     }
 
     @Test

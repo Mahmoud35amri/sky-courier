@@ -2,6 +2,10 @@ package tn.enicar.skycourier.enemy;
 
 import java.awt.Color;
 import java.awt.Graphics2D;
+import java.awt.geom.Arc2D;
+import java.awt.geom.Ellipse2D;
+import java.awt.geom.Path2D;
+import tn.enicar.skycourier.world.Sprites;
 import tn.enicar.skycourier.world.World;
 
 /**
@@ -16,8 +20,14 @@ public class Hunter extends Enemy {
     public static final double CHASE_SPEED = 95;
 
     private static final Color SHELL = new Color(241, 91, 181);
+    private static final Color SPIKE = new Color(170, 45, 120);
     private static final Color CORE = new Color(40, 10, 40);
     private static final Color EYE = new Color(255, 60, 60);
+    private static final Color AURA_IDLE = new Color(241, 91, 181, 70);
+    private static final Color AURA_CHASE = new Color(255, 60, 90, 120);
+    private static final Color GLOSS = new Color(255, 255, 255, 110);
+    private static final int SPIKES = 8;
+    private static final double CENTER = SIZE / 2.0;
 
     private boolean chasing;
 
@@ -54,19 +64,47 @@ public class Hunter extends Enemy {
         return 300;
     }
 
+    /** Orbe hérissé : ses pointes tournent plus vite et son œil se plisse quand il chasse. */
     @Override
     public void render(Graphics2D g, double time) {
-        int ix = (int) x;
-        int iy = (int) y;
-        int pulse = chasing ? (int) (Math.abs(Math.sin(time * 10)) * 4) : 0;
-        g.setColor(new Color(241, 91, 181, 60));
-        g.fillOval(ix - 4 - pulse, iy - 4 - pulse, SIZE + 8 + pulse * 2, SIZE + 8 + pulse * 2);
-        g.setColor(SHELL);
-        g.fillOval(ix, iy, SIZE, SIZE);
+        Graphics2D s = (Graphics2D) g.create();
+        try {
+            s.translate(Math.round(x), Math.round(y));
+            double pulse = chasing ? Math.abs(Math.sin(time * 10)) * 4 : Math.sin(time * 2) * 1.5;
+            Sprites.glow(s, CENTER, CENTER, 19 + pulse, chasing ? AURA_CHASE : AURA_IDLE);
+            drawSpikes(s, time * (chasing ? 6 : 1.5));
+            Sprites.shaded(s, new Ellipse2D.Double(1, 1, SIZE - 2, SIZE - 2), SHELL);
+            s.setColor(GLOSS);
+            s.fill(new Arc2D.Double(5, 3.5, 12, 7, 20, 140, Arc2D.CHORD));
+            drawEye(s);
+        } finally {
+            s.dispose();
+        }
+    }
+
+    private static void drawSpikes(Graphics2D g, double spin) {
+        Path2D spikes = new Path2D.Double();
+        for (int i = 0; i < SPIKES; i++) {
+            double a = spin + i * 2 * Math.PI / SPIKES;
+            spikes.append(Sprites.polygon(
+                    CENTER + Math.cos(a - 0.3) * 10, CENTER + Math.sin(a - 0.3) * 10,
+                    CENTER + Math.cos(a) * 16.5, CENTER + Math.sin(a) * 16.5,
+                    CENTER + Math.cos(a + 0.3) * 10, CENTER + Math.sin(a + 0.3) * 10), false);
+        }
+        g.setColor(SPIKE);
+        g.fill(spikes);
+        Sprites.outline(g, spikes);
+    }
+
+    private void drawEye(Graphics2D g) {
         g.setColor(CORE);
-        g.fillOval(ix + 5, iy + 5, SIZE - 10, SIZE - 10);
+        g.fill(new Ellipse2D.Double(CENTER - 7.5, CENTER - 7.5, 15, 15));
+        double eyeX = CENTER + getFacing() * 2.5;
+        double eyeHeight = chasing ? 3.5 : 7;
+        Sprites.glow(g, eyeX, CENTER, 7, Sprites.alpha(EYE, chasing ? 200 : 120));
         g.setColor(EYE);
-        int eyeX = ix + SIZE / 2 - 3 + getFacing() * 4;
-        g.fillOval(eyeX, iy + SIZE / 2 - 3, 6, 6);
+        g.fill(new Ellipse2D.Double(eyeX - 3.5, CENTER - eyeHeight / 2, 7, eyeHeight));
+        g.setColor(Color.WHITE);
+        g.fill(new Ellipse2D.Double(eyeX - 2, CENTER - eyeHeight / 2 + 0.5, 1.6, 1.6));
     }
 }

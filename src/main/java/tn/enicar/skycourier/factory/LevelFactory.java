@@ -1,5 +1,6 @@
 package tn.enicar.skycourier.factory;
 
+import tn.enicar.skycourier.enemy.Enemy;
 import tn.enicar.skycourier.enemy.EnemyType;
 import tn.enicar.skycourier.logging.GameLogger;
 import tn.enicar.skycourier.powerup.PowerUpType;
@@ -20,6 +21,9 @@ public final class LevelFactory {
     private static final char SPAWN = 'P';
     private static final char EXIT = 'E';
     private static final char CHIP = 'c';
+    private static final char CHECKPOINT = 'F';
+    private static final char MOVING = '~';
+    private static final char CRUMBLING = 'x';
 
     private LevelFactory() {
     }
@@ -51,6 +55,7 @@ public final class LevelFactory {
 
         Level level = createLevelShell(number, title, grid);
         int platforms = addPlatforms(level, grid);
+        addDynamicPlatforms(level, grid);
         GameGroup groundPatrol = new GameGroup("Ground patrol");
         GameGroup airSquad = new GameGroup("Air squad");
         level.getEnemies().add(groundPatrol);
@@ -64,9 +69,12 @@ public final class LevelFactory {
         if (level.getExit() == null) {
             throw new IllegalStateException("Niveau " + number + " : sortie '" + EXIT + "' manquante");
         }
+        // Un boss garde la sortie : elle reste verrouillée tant qu'il est en vie.
+        level.getEnemies().entitiesOf(Enemy.class).filter(Enemy::isBoss).findFirst().ifPresent(level.getExit()::guardedBy);
         GameLogger.getInstance().level("Level " + number + " \"" + title + "\" built: " + platforms + " platforms, "
                 + level.getCollectibles().countAlive() + " chips, " + level.getEnemies().countAlive() + " enemies, "
-                + level.getPowerUps().countAlive() + " power-ups");
+                + level.getPowerUps().countAlive() + " power-ups, " + level.getCheckpoints().countAlive() + " checkpoints, "
+                + level.getDynamicPlatforms().countAlive() + " dynamic platforms");
         return level;
     }
 
@@ -124,14 +132,39 @@ public final class LevelFactory {
         return count;
     }
 
+    /** Une plate-forme dynamique par suite horizontale de '~' (mobile) ou de 'x' (fragile). */
+    private static void addDynamicPlatforms(Level level, Grid grid) {
+        for (int row = 0; row < grid.rows(); row++) {
+            int col = 0;
+            while (col < grid.columns()) {
+                char c = grid.at(row, col);
+                if (c != MOVING && c != CRUMBLING) {
+                    col++;
+                    continue;
+                }
+                int end = col;
+                while (grid.at(row, end + 1) == c) {
+                    end++;
+                }
+                int tiles = end - col + 1;
+                level.getDynamicPlatforms().add(c == MOVING
+                        ? EntityFactory.createMovingPlatform(col * TILE, row * TILE, tiles)
+                        : EntityFactory.createCrumblingPlatform(col * TILE, row * TILE, tiles));
+                col = end + 1;
+            }
+        }
+    }
+
     private static void addEntity(Level level, char c, int row, int col, GameGroup groundPatrol, GameGroup airSquad) {
         double x = col * TILE;
         double y = row * TILE;
-        if (c == EMPTY || c == ROOF || c == GIRDER || c == SPAWN) {
+        if (c == EMPTY || c == ROOF || c == GIRDER || c == SPAWN || c == MOVING || c == CRUMBLING) {
             return;
         }
         if (c == CHIP) {
             level.getCollectibles().add(EntityFactory.createChip(x, y));
+        } else if (c == CHECKPOINT) {
+            level.getCheckpoints().add(EntityFactory.createCheckpoint(x, y));
         } else if (c == EXIT) {
             level.setExit(EntityFactory.createExit(x, y));
         } else if (EnemyType.fromSymbol(c).isPresent()) {

@@ -43,7 +43,7 @@ class PlaythroughTest {
     }
 
     @ParameterizedTest(name = "le niveau {0} (indice) est terminable")
-    @ValueSource(ints = {0, 1, 2})
+    @ValueSource(ints = {0, 1, 2, 3})
     void everyLevelCanBeFinished(int index) {
         Game game = newRunOnLevel(index);
         playCurrentLevel(game, new AutoPilot(game));

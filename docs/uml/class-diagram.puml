@@ -1,6 +1,6 @@
 @startuml class-diagram
 !pragma layout elk
-title Sky Courier — diagramme de classes global\nState (jeu + joueur) · Decorator · Composite · Strategy · Factory · Singleton
+title Sky Courier — diagramme de classes global\nState (jeu + joueur + boss) · Decorator · Composite · Strategy · Factory · Singleton · Observer
 
 skinparam dpi 170
 skinparam shadowing false
@@ -29,14 +29,23 @@ package "app" #F2F2F2 {
 package "ui  (Swing)" #ECEFF1 {
   class GameWindow {
     + open()
+    - setFullscreen(on : boolean)
     - close()
   }
   class GamePanel {
-    - timer : javax.swing.Timer
+    - camera : Camera
+    - runLoop()
     - tick()
     # paintComponent(g)
   }
   class Renderer
+  class Camera {
+    + follow(playerX, facing, time, viewWidth, maxX) : double
+  }
+  class Theme <<record>> {
+    sky, city, weather
+    + {static} forLevel(n) : Theme
+  }
 }
 
 package "core" #F5F5F5 {
@@ -44,14 +53,17 @@ package "core" #F5F5F5 {
     - state : GameState
     - player : Player
     - level : Level
+    - events : EventBus
+    - settings : Settings
     - score : int
     - lives : int
-    - playTime : double
     + update(dt)
     + setState(next : GameState)
     + startNewRun()
     + completeLevel()
+    + reachCheckpoint(flag)
     + hurtPlayer(source) / killPlayer(cause)
+    + updateSettings(next : Settings)
     + endRun(outcome)
   }
   class Input {
@@ -71,6 +83,52 @@ package "core" #F5F5F5 {
   class CollisionHandler {
     + resolve(game : Game)
   }
+  class HighScore {
+    + best() : int
+    + submit(score) : boolean
+  }
+  class Settings <<record>> {
+    sound : boolean
+    volume : int
+    fullscreen : boolean
+    fpsLimit : int
+    gpu : boolean
+    + withSound(b) / withVolume(v) / withFullscreen(b)
+    + stepFpsLimit(step) / withGpu(b)
+  }
+  class SettingsStore {
+    + load() : Settings
+    + save(s : Settings)
+  }
+  class UserFiles {
+    ~ {static} resolve(property, fileName) : Path
+  }
+}
+
+package "event  — patron OBSERVER" #E0F4F4 {
+  class EventBus <<Subject>> {
+    - listeners : List<GameEventListener>
+    + subscribe(l) / unsubscribe(l)
+    + publish(e : GameEvent)
+  }
+  interface GameEventListener <<Observer>> {
+    + onEvent(e : GameEvent)
+  }
+  class GameEvent <<record>> {
+    type : Type
+    x, y : double
+    points : int
+  }
+}
+
+package "audio" #E8F0E8 {
+  enum Sound {
+    JUMP, CHIP, STOMP, DEATH, SLAM...
+    + play()
+    + {static} enable()
+    + {static} configure(on, volume)
+  }
+  class SoundListener <<ConcreteObserver>>
 }
 
 package "state  — patron STATE (écrans)" #DCEBFA {
@@ -82,8 +140,8 @@ package "state  — patron STATE (écrans)" #DCEBFA {
   }
   interface Screen {
     + drawWorld(game) / drawHud(game)
-    + drawMenu(items, selected)
-    + drawOptions(difficulty)
+    + drawMenu(items, selected, best)
+    + drawOptions(rows, selected)
     + drawOverlay(title, accent, lines)
   }
   class MenuState
@@ -98,12 +156,13 @@ package "player  — patron STATE (personnage)" #D6E8FF {
   class Player <<State : contexte>> {
     - state : PlayerState
     - abilities : PlayerAbilities
+    - riding : DynamicPlatform
     + update(dt, input : Input)
     + setState(next : PlayerState)
     + run(dir) / jump() / fire()
+    + canJump() : boolean
     + takeHit(source) : boolean
     + applyPowerUp(type, now)
-    + expirePowerUps(now)
   }
   interface PlayerState <<State>> {
     + name() : String
@@ -124,6 +183,7 @@ package "powerup  — patron DECORATOR" #DFF5E3 {
     + speedMultiplier() : double
     + canShoot() : boolean
     + hasShield() : boolean
+    + extraJumps() : int
     + drawEffects(g, body, facing, now)
     + expire(now) : PlayerAbilities
     + consumeShield() : PlayerAbilities
@@ -145,8 +205,11 @@ package "powerup  — patron DECORATOR" #DFF5E3 {
   class Blaster <<ConcreteDecorator>> {
     + canShoot() : boolean
   }
+  class DoubleJump <<ConcreteDecorator>> {
+    + extraJumps() : int
+  }
   enum PowerUpType {
-    SPEED_BOOST, SHIELD, BLASTER
+    SPEED_BOOST, SHIELD, BLASTER, DOUBLE_JUMP
     + wrap(inner, now) : PowerUpDecorator
   }
   class PowerUpItem
@@ -174,18 +237,52 @@ package "world  — patron COMPOSITE" #FFEFD9 {
   class Level <<Composite racine>> {
     - solid : boolean[][]
     + update(dt)
-    + overlapsSolid(x, y, w, h) : boolean
+    + connectEvents(bus : EventBus)
     + isExitReachedBy(bounds) : boolean
   }
   interface World {
     + overlapsSolid(x, y, w, h) : boolean
     + getPlayerBounds() : Optional<Rectangle2D>
     + spawn(p : Projectile)
+    + landingPlatform(...) : Optional<DynamicPlatform>
+    + publish(e : GameEvent)
+  }
+  interface Mobile {
+    + getX() / getY() / getWidth() / getHeight()
+    + moveBy(dx, dy)
+  }
+  abstract class DynamicPlatform <<Leaf>> {
+    + {abstract} isSolid() : boolean
+    + getDeltaX() / getDeltaY()
+    + stoodOn()
+  }
+  class Effects <<Leaf>> {
+    + burst(...) / dust(...) / popup(...)
+    + shake(amount)
+  }
+  class EffectsListener <<ConcreteObserver>>
+  class Sprites <<utilitaire>> {
+    + {static} shaded(g, shape, base)
+    + {static} outline(g, shape) / glow(...)
+    dessin partagé : coursier, ennemis, power-ups
   }
   class Platform
   class DataChip
-  class ExitGate
+  class Checkpoint
+  class ExitGate {
+    + guardedBy(e : Entity)
+    + isLocked() : boolean
+  }
   class Projectile
+}
+
+package "platform" #FFF0E6 {
+  class MovingPlatform {
+    - strategy : MovementStrategy
+  }
+  class CrumblingPlatform {
+    INTACT → SHAKING → FALLEN
+  }
 }
 
 package "enemy  — patron STRATEGY" #EDE3FA {
@@ -193,22 +290,45 @@ package "enemy  — patron STRATEGY" #EDE3FA {
     - strategy : MovementStrategy
     + setStrategy(next, reason)
     # think(world)
+    + takeHit(cause) : boolean
+    + isVulnerable() / isHarmful() / isBoss()
     + {abstract} isStompable() : boolean
   }
   interface MovementStrategy <<Strategy>> {
-    + move(e : Enemy, world : World, dt)
+    + move(body : Mobile, world : World, dt)
   }
   class PatrolStrategy
   class HoverStrategy
   class ChaseStrategy
+  class TrackStrategy
+  class DiveStrategy
+  class StillStrategy
   class Crawler
   class Drone
   class Hunter {
     # think(world)
   }
   enum EnemyType {
-    CRAWLER, DRONE, HUNTER
+    CRAWLER, DRONE, HUNTER, WARDEN
   }
+}
+
+package "boss  — patron STATE (boss)" #F6DDE8 {
+  class Warden <<State : contexte>> {
+    - phase : WardenPhase
+    - hitsTaken : int
+    ~ setPhase(next : WardenPhase)
+    + takeHit(cause) : boolean
+  }
+  interface WardenPhase <<State>> {
+    + name() : String
+    + enter(w : Warden)
+    + update(w : Warden, world, dt)
+    + vulnerable() / harmful() / warning()
+  }
+  class AimingPhase
+  class SlamPhase
+  class StunnedPhase
 }
 
 package "factory  — patron FACTORY" #FFF6C7 {
@@ -216,6 +336,9 @@ package "factory  — patron FACTORY" #FFF6C7 {
     + {static} createEnemy(type, x, y) : Enemy
     + {static} createPowerUp(type, x, y) : PowerUpItem
     + {static} createChip(x, y) : DataChip
+    + {static} createCheckpoint(x, y) : Checkpoint
+    + {static} createMovingPlatform(x, y, n) : MovingPlatform
+    + {static} createCrumblingPlatform(x, y, n) : CrumblingPlatform
     + {static} createExit(x, y) : ExitGate
     + {static} createProjectile(x, y, dir) : Projectile
   }
@@ -242,10 +365,14 @@ package "logging  — patron SINGLETON" #FBE0E0 {
 
 ' --- application et interface
 Main ..> GameWindow : crée
+Main ..> Sound : enable()
 GameWindow *-- GamePanel
 GamePanel --> Game : update(dt)
 GamePanel ..> Renderer : crée à chaque image
+GamePanel *-- Camera
+Renderer --> Camera
 Renderer ..|> Screen
+Renderer ..> Theme
 
 ' --- State : écrans
 Game o--> "1" GameState : état courant
@@ -258,6 +385,12 @@ GameState <|.. VictoryState
 GameState ..> Screen : dessine via
 Game *-- Input
 Game *-- CollisionHandler
+Game *-- HighScore
+Game --> Settings
+Game *-- SettingsStore
+SettingsStore ..> Settings
+SettingsStore ..> UserFiles
+HighScore ..> UserFiles
 Game --> Difficulty
 Input ..> Action
 
@@ -278,31 +411,68 @@ PowerUpDecorator o--> "1" PlayerAbilities : wrapped
 PowerUpDecorator <|-- SpeedBoost
 PowerUpDecorator <|-- Shield
 PowerUpDecorator <|-- Blaster
+PowerUpDecorator <|-- DoubleJump
 PowerUpType ..> PowerUpDecorator : wrap()
 PowerUpItem --> PowerUpType
 
 ' --- Composite
 GameComponent <|.. GameGroup
 GameComponent <|.. Entity
+GameComponent <|.. Effects
 GameGroup o--> "*" GameComponent : children
 GameGroup <|-- Level
 Level ..|> World
 Game --> Level
 Entity <|-- Platform
 Entity <|-- DataChip
+Entity <|-- Checkpoint
 Entity <|-- ExitGate
 Entity <|-- Projectile
 Entity <|-- PowerUpItem
 Entity <|-- Enemy
+Entity <|-- DynamicPlatform
+DynamicPlatform <|-- MovingPlatform
+DynamicPlatform <|-- CrumblingPlatform
+Player --> DynamicPlatform : riding
 
-' --- Strategy
+' --- Strategy (partagé ennemis / plates-formes)
 Enemy o--> "1" MovementStrategy : strategy
+MovingPlatform o--> "1" MovementStrategy : strategy
+Mobile <|.. Enemy
+Mobile <|.. MovingPlatform
+MovementStrategy ..> Mobile : déplace
 MovementStrategy <|.. PatrolStrategy
 MovementStrategy <|.. HoverStrategy
 MovementStrategy <|.. ChaseStrategy
+MovementStrategy <|.. TrackStrategy
+MovementStrategy <|.. DiveStrategy
+MovementStrategy <|.. StillStrategy
 Enemy <|-- Crawler
 Enemy <|-- Drone
 Enemy <|-- Hunter
+Enemy <|-- Warden
+
+' --- State : boss
+Warden o--> "1" WardenPhase : phase courante
+WardenPhase <|.. AimingPhase
+WardenPhase <|.. SlamPhase
+WardenPhase <|.. StunnedPhase
+AimingPhase ..> TrackStrategy : choisit
+SlamPhase ..> DiveStrategy : choisit
+StunnedPhase ..> StillStrategy : choisit
+ExitGate --> Entity : guard
+
+' --- Observer
+Game *-- EventBus
+EventBus o--> "*" GameEventListener : listeners
+EventBus ..> GameEvent : diffuse
+GameEventListener <|.. SoundListener
+GameEventListener <|.. EffectsListener
+SoundListener ..> Sound
+EffectsListener ..> Effects
+Player ..> EventBus : publie
+CollisionHandler ..> EventBus : publie
+Level ..> EventBus : publie
 
 ' --- Factory
 LevelFactory ..> Level : construit
@@ -312,6 +482,8 @@ EntityFactory ..> Enemy : crée
 EntityFactory ..> EnemyType
 EntityFactory ..> PowerUpItem : crée
 EntityFactory ..> DataChip : crée
+EntityFactory ..> Checkpoint : crée
+EntityFactory ..> DynamicPlatform : crée
 EntityFactory ..> ExitGate : crée
 EntityFactory ..> Projectile : crée
 Game ..> LevelFactory
@@ -332,13 +504,27 @@ end note
 note bottom of GameLogger
   Instance unique créée à la demande
   (idiome « holder »). Utilisé par Game, Player,
-  les décorateurs, Entity, Enemy, les fabriques
-  et CollisionHandler → logs/game.log
+  les décorateurs, Entity, Enemy, le boss,
+  les fabriques et CollisionHandler → logs/game.log
 end note
 
 note right of Hunter
   Change de stratégie à l'exécution :
   Hover → Chase quand le joueur approche,
   Chase → Hover quand il s'éloigne.
+end note
+
+note bottom of EventBus
+  Les émetteurs publient sans connaître
+  les réactions : ajouter un son ou un effet,
+  c'est abonner un observateur. Un observateur
+  en échec est tracé, les autres continuent.
+end note
+
+note right of Warden
+  AIMING → SLAM → STUNNED → AIMING.
+  Chaque phase fixe la vulnérabilité, le danger
+  et la stratégie de déplacement (State + Strategy).
+  3 coups (assommé seulement) → la sortie s'ouvre.
 end note
 @enduml

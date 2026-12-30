@@ -1,6 +1,7 @@
 package tn.enicar.skycourier.world;
 
 import java.awt.geom.Rectangle2D;
+import tn.enicar.skycourier.event.GameEvent;
 import java.util.Optional;
 
 /**
@@ -17,4 +18,16 @@ public interface World {
 
     /** Ajoute un projectile au niveau. */
     void spawn(Projectile projectile);
+
+    /**
+     * Plate-forme dynamique sur laquelle des pieds qui descendent de {@code previousBottom} à
+     * {@code bottom} se posent (la plus haute), s'il y en a une.
+     */
+    default Optional<DynamicPlatform> landingPlatform(double x, double width, double previousBottom, double bottom) {
+        return Optional.empty();
+    }
+
+    /** Publie un événement de jeu émis par un composant du niveau (ex. plongeon du boss). */
+    default void publish(GameEvent event) {
+    }
 }

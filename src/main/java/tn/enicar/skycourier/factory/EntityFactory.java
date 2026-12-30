@@ -1,5 +1,6 @@
 package tn.enicar.skycourier.factory;
 
+import tn.enicar.skycourier.boss.Warden;
 import tn.enicar.skycourier.enemy.Crawler;
 import tn.enicar.skycourier.enemy.Drone;
 import tn.enicar.skycourier.enemy.Enemy;
@@ -8,8 +9,11 @@ import tn.enicar.skycourier.enemy.HoverStrategy;
 import tn.enicar.skycourier.enemy.Hunter;
 import tn.enicar.skycourier.enemy.PatrolStrategy;
 import tn.enicar.skycourier.logging.GameLogger;
+import tn.enicar.skycourier.platform.CrumblingPlatform;
+import tn.enicar.skycourier.platform.MovingPlatform;
 import tn.enicar.skycourier.powerup.PowerUpItem;
 import tn.enicar.skycourier.powerup.PowerUpType;
+import tn.enicar.skycourier.world.Checkpoint;
 import tn.enicar.skycourier.world.DataChip;
 import tn.enicar.skycourier.world.Entity;
 import tn.enicar.skycourier.world.ExitGate;
@@ -27,6 +31,8 @@ import tn.enicar.skycourier.world.Projectile;
 public final class EntityFactory {
 
     private static final int TILE = Level.TILE;
+    private static final double MOVING_RANGE = 3.0 * TILE;
+    private static final double MOVING_SPEED = 60;
 
     private EntityFactory() {
     }
@@ -42,6 +48,7 @@ public final class EntityFactory {
                     new HoverStrategy(80, 60, 14));
             case HUNTER -> new Hunter(tileX + (TILE - Hunter.SIZE) / 2.0, tileY + (TILE - Hunter.SIZE) / 2.0,
                     Hunter.idleStrategy());
+            case WARDEN -> new Warden(tileX + (TILE - Warden.WIDTH) / 2.0, tileY);
         };
         return traced(enemy, " [" + enemy.getStrategy().name() + "]");
     }
@@ -59,6 +66,23 @@ public final class EntityFactory {
     /** La balise de sortie repose sur le sol de la tuile et dépasse vers le haut. */
     public static ExitGate createExit(double tileX, double tileY) {
         return traced(new ExitGate(tileX, tileY + TILE - ExitGate.HEIGHT), "");
+    }
+
+    /** Le drapeau est centré dans la tuile et planté sur son sol. */
+    public static Checkpoint createCheckpoint(double tileX, double tileY) {
+        return traced(new Checkpoint(tileX + (TILE - Checkpoint.WIDTH) / 2.0, tileY + TILE - Checkpoint.HEIGHT), "");
+    }
+
+    /** Plate-forme mobile de {@code tiles} tuiles, en haut de sa tuile ; va-et-vient sur 3 tuiles. */
+    public static MovingPlatform createMovingPlatform(double tileX, double tileY, int tiles) {
+        MovingPlatform platform = new MovingPlatform(tileX, tileY, tiles * TILE,
+                new HoverStrategy(MOVING_RANGE, MOVING_SPEED, 0));
+        return traced(platform, " [" + platform.getStrategy().name() + "]");
+    }
+
+    /** Dalle fragile de {@code tiles} tuiles, en haut de sa tuile. */
+    public static CrumblingPlatform createCrumblingPlatform(double tileX, double tileY, int tiles) {
+        return traced(new CrumblingPlatform(tileX, tileY, tiles * TILE), "");
     }
 
     public static Projectile createProjectile(double x, double y, int direction) {

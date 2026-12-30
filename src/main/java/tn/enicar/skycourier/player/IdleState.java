@@ -17,7 +17,7 @@ public final class IdleState implements PlayerState {
     public void handleInput(Player player, Input input) {
         if (input.wasPressed(Action.FIRE) && player.canFire()) {
             player.setState(new AttackingState());
-        } else if (input.wasPressed(Action.JUMP)) {
+        } else if (player.wantsJump()) {
             player.jump();
             player.setState(new JumpingState());
         } else if (input.horizontal() != 0) {

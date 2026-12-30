@@ -6,7 +6,7 @@
 
     <groupId>tn.enicar</groupId>
     <artifactId>sky-courier</artifactId>
-    <version>1.0.0</version>
+    <version>1.2.0</version>
     <packaging>jar</packaging>
 
     <name>Sky Courier</name>
@@ -50,6 +50,8 @@
                     <systemPropertyVariables>
                         <!-- Les tests écrivent leur propre journal, sans toucher à logs/game.log -->
                         <skycourier.log>${project.build.directory}/test-logs/game.log</skycourier.log>
+                        <skycourier.highscore>${project.build.directory}/test-logs/highscore.txt</skycourier.highscore>
+                        <skycourier.settings>${project.build.directory}/test-logs/settings.properties</skycourier.settings>
                         <java.awt.headless>true</java.awt.headless>
                     </systemPropertyVariables>
                 </configuration>
