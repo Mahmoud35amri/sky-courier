@@ -33,11 +33,15 @@ package "ui  (Swing)" #ECEFF1 {
     - close()
   }
   class GamePanel {
-    - timer : javax.swing.Timer
+    - camera : Camera
+    - runLoop()
     - tick()
     # paintComponent(g)
   }
   class Renderer
+  class Camera {
+    + follow(playerX, facing, time, viewWidth, maxX) : double
+  }
   class Theme <<record>> {
     sky, city, weather
     + {static} forLevel(n) : Theme
@@ -87,11 +91,17 @@ package "core" #F5F5F5 {
     sound : boolean
     volume : int
     fullscreen : boolean
+    fpsLimit : int
+    gpu : boolean
     + withSound(b) / withVolume(v) / withFullscreen(b)
+    + stepFpsLimit(step) / withGpu(b)
   }
   class SettingsStore {
     + load() : Settings
     + save(s : Settings)
+  }
+  class UserFiles {
+    ~ {static} resolve(property, fileName) : Path
   }
 }
 
@@ -251,6 +261,11 @@ package "world  — patron COMPOSITE" #FFEFD9 {
     + shake(amount)
   }
   class EffectsListener <<ConcreteObserver>>
+  class Sprites <<utilitaire>> {
+    + {static} shaded(g, shape, base)
+    + {static} outline(g, shape) / glow(...)
+    dessin partagé : coursier, ennemis, power-ups
+  }
   class Platform
   class DataChip
   class Checkpoint
@@ -354,6 +369,8 @@ Main ..> Sound : enable()
 GameWindow *-- GamePanel
 GamePanel --> Game : update(dt)
 GamePanel ..> Renderer : crée à chaque image
+GamePanel *-- Camera
+Renderer --> Camera
 Renderer ..|> Screen
 Renderer ..> Theme
 
@@ -372,6 +389,8 @@ Game *-- HighScore
 Game --> Settings
 Game *-- SettingsStore
 SettingsStore ..> Settings
+SettingsStore ..> UserFiles
+HighScore ..> UserFiles
 Game --> Difficulty
 Input ..> Action
 

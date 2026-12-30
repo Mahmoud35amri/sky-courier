@@ -105,7 +105,7 @@ Le jeu **n'a aucune dépendance à l'exécution** : le JAR produit tourne avec u
 
 Le diagramme de classes global met chaque patron en évidence (un paquet par patron) :
 [`docs/uml/class-diagram.pdf`](docs/uml/class-diagram.pdf),
-[`docs/uml/class-diagram.png`](docs/uml/class-diagram.png) (haute résolution, 7066×8146) ou
+[`docs/uml/class-diagram.png`](docs/uml/class-diagram.png) (haute résolution, 7515×8250) ou
 [`docs/uml/class-diagram.svg`](docs/uml/class-diagram.svg) (zoomable).
 
 ## Installation
@@ -176,10 +176,9 @@ recopie chaque ligne sur la console :
 | `INFO` | Démarrage/fin de l'application et de la partie, vies perdues, difficulté, score final |
 | `ERROR` | Erreur inattendue (avec trace de pile) |
 
-Un **exemple de partie complète** (menu → options → niveaux 1 à 4 → boss → victoire → menu,
-385 lignes) est fourni : [`docs/logs/sample-session.log`](docs/logs/sample-session.log). Elle a été
-jouée automatiquement et en accéléré : toutes les lignes portent donc la même seconde, et la durée
-de la partie (57 s) est celle de l'horloge du jeu.
+Un **exemple de session complète** (lancement → niveaux 1 à 4 → boss → victoire → menu → options →
+quitter, 600 lignes) est fourni : [`docs/logs/sample-session.log`](docs/logs/sample-session.log).
+Elle a été enregistrée dans la vraie fenêtre du jeu ; l'extrait ci-dessus en est tiré.
 
 ## Tests
 
@@ -202,8 +201,11 @@ physique, les vrais ennemis et les vraies collisions. Les tests tournent sans é
 Source : [`docs/uml/class-diagram.puml`](docs/uml/class-diagram.puml). Pour le régénérer :
 
 ```bash
-java -DPLANTUML_LIMIT_SIZE=16384 -jar plantuml.jar -charset UTF-8 -tpng docs/uml/class-diagram.puml
+java -DPLANTUML_LIMIT_SIZE=16384 -cp "plantuml.jar;elk/*" net.sourceforge.plantuml.Run -charset UTF-8 -tpng docs/uml/class-diagram.puml
 ```
+
+(`;` devient `:` sous Linux/macOS.) La mise en page utilise le moteur ELK : le dossier `elk/` doit
+contenir `org.eclipse.elk.alg.layered` et ses dépendances (Maven Central).
 
 ## Structure du Projet
 
@@ -212,9 +214,9 @@ sky-courier/
 ├── pom.xml
 ├── README.md
 ├── docs/
-│   ├── SOUTENANCE.md              # plan de la soutenance (démo, explications, questions)
+│   ├── SOUTENANCE.md              # plan de la vidéo et de la présentation (démo, explications, questions)
 │   ├── uml/                       # diagramme de classes (.puml, .png, .svg)
-│   ├── logs/sample-session.log    # exemple de partie complète
+│   ├── logs/sample-session.log    # exemple de session complète
 │   └── screenshots/
 └── src/
     ├── main/java/tn/enicar/skycourier/
@@ -247,8 +249,8 @@ abonné à l'`EventBus`.
 | 1. Code source complet | `src/` (Javadoc sur chaque classe, un paquet par patron) |
 | 2. Diagramme de classes UML global | `docs/uml/class-diagram.pdf` (+ `.png`, `.svg`, source `.puml`) |
 | 3. Dépôt Git | https://github.com/Mahmoud35amri/sky-courier (public) |
-| 4. Fichier de log | `docs/logs/sample-session.log` (partie complète) ; `logs/game.log` à chaque exécution |
-| 5. Exécutable | `target/sky-courier.jar` après `mvn clean package`, (la release GitHub `v1.1.0` est une version antérieure, sans le niveau 4) |
+| 4. Fichier de log | `docs/logs/sample-session.log` (session complète) ; `logs/game.log` à chaque exécution |
+| 5. Exécutable | `target/sky-courier.jar` après `mvn clean package`, ou la release GitHub `v1.2.0` |
 
 Archive prête à déposer sur la plateforme pédagogique (code, historique Git complet, JAR,
 diagramme, log, README) :

@@ -1,385 +1,600 @@
-[2026-12-02 13:19:04] [STATE] Game: MENU -> OPTIONS
-[2026-12-02 13:19:04] [STATE] Game: OPTIONS -> MENU
-[2026-12-02 13:19:04] [INFO] Game started (difficulty: NORMAL, lives: 3)
-[2026-12-02 13:19:04] [ENTITY] Created CrumblingPlatform#11 at (1120, 384)
-[2026-12-02 13:19:04] [ENTITY] Created PowerUpItem#12 at (1957, 232) [SHIELD]
-[2026-12-02 13:19:04] [ENTITY] Created PowerUpItem#13 at (869, 264) [SPEED_BOOST]
-[2026-12-02 13:19:04] [ENTITY] Created DataChip#14 at (2536, 264)
-[2026-12-02 13:19:04] [ENTITY] Created DataChip#15 at (2568, 264)
-[2026-12-02 13:19:04] [ENTITY] Created Drone#16 at (2690, 263) [HoverStrategy]
-[2026-12-02 13:19:04] [ENTITY] Created DataChip#17 at (264, 296)
-[2026-12-02 13:19:04] [ENTITY] Created DataChip#18 at (328, 296)
-[2026-12-02 13:19:04] [ENTITY] Created DataChip#19 at (1416, 296)
-[2026-12-02 13:19:04] [ENTITY] Created DataChip#20 at (1480, 296)
-[2026-12-02 13:19:04] [ENTITY] Created Drone#21 at (1698, 295) [HoverStrategy]
-[2026-12-02 13:19:04] [ENTITY] Created DataChip#22 at (1832, 328)
-[2026-12-02 13:19:04] [ENTITY] Created Crawler#23 at (2082, 332) [PatrolStrategy]
-[2026-12-02 13:19:04] [ENTITY] Created DataChip#24 at (2184, 328)
-[2026-12-02 13:19:04] [ENTITY] Created DataChip#25 at (744, 360)
-[2026-12-02 13:19:04] [ENTITY] Created Crawler#26 at (962, 364) [PatrolStrategy]
-[2026-12-02 13:19:04] [ENTITY] Created DataChip#27 at (1064, 360)
-[2026-12-02 13:19:04] [ENTITY] Created ExitGate#28 at (2784, 320)
-[2026-12-02 13:19:04] [ENTITY] Created DataChip#29 at (168, 392)
-[2026-12-02 13:19:04] [ENTITY] Created PowerUpItem#30 at (293, 392) [BLASTER]
-[2026-12-02 13:19:04] [ENTITY] Created DataChip#31 at (456, 392)
-[2026-12-02 13:19:04] [ENTITY] Created PowerUpItem#32 at (517, 392) [DOUBLE_JUMP]
-[2026-12-02 13:19:04] [ENTITY] Created Checkpoint#33 at (1254, 368)
-[2026-12-02 13:19:04] [ENTITY] Created DataChip#34 at (1320, 392)
-[2026-12-02 13:19:04] [ENTITY] Created Crawler#35 at (1570, 396) [PatrolStrategy]
-[2026-12-02 13:19:04] [LEVEL] Level 1 "Rooftop Run" built: 10 platforms, 13 chips, 5 enemies, 4 power-ups, 1 checkpoints, 1 dynamic platforms
-[2026-12-02 13:19:04] [ENTITY] Player placed at (69, 386) in Level 1 "Rooftop Run"
-[2026-12-02 13:19:04] [STATE] Game: MENU -> PLAYING
-[2026-12-02 13:19:04] [STATE] Player: IDLE -> RUNNING
-[2026-12-02 13:19:04] [COLLISION] Player collected DataChip#29 (+100)
-[2026-12-02 13:19:04] [ENTITY] Destroyed DataChip#29 (collected)
-[2026-12-02 13:19:04] [COLLISION] Player picked up PowerUpItem#30 [BLASTER]
-[2026-12-02 13:19:04] [ENTITY] Destroyed PowerUpItem#30 (picked up)
-[2026-12-02 13:19:04] [DECORATOR] Blaster applied to Player (duration: 10.0s) -> Courier + Blaster
-[2026-12-02 13:19:04] [COLLISION] Player collected DataChip#31 (+100)
-[2026-12-02 13:19:04] [ENTITY] Destroyed DataChip#31 (collected)
-[2026-12-02 13:19:04] [STATE] Player: RUNNING -> ATTACKING
-[2026-12-02 13:19:04] [ENTITY] Created Projectile#36 at (505, 401) [right]
-[2026-12-02 13:19:04] [COLLISION] Player picked up PowerUpItem#32 [DOUBLE_JUMP]
-[2026-12-02 13:19:04] [ENTITY] Destroyed PowerUpItem#32 (picked up)
-[2026-12-02 13:19:04] [DECORATOR] DoubleJump applied to Player (duration: 10.0s) -> Courier + Blaster + DoubleJump
-[2026-12-02 13:19:04] [ENTITY] Destroyed Projectile#36 (hit a wall)
-[2026-12-02 13:19:04] [STATE] Player: ATTACKING -> JUMPING
-[2026-12-02 13:19:04] [STATE] Player: JUMPING -> ATTACKING
-[2026-12-02 13:19:04] [ENTITY] Created Projectile#37 at (697, 347) [right]
-[2026-12-02 13:19:04] [STATE] Player: ATTACKING -> JUMPING
-[2026-12-02 13:19:04] [STATE] Player: JUMPING -> RUNNING
-[2026-12-02 13:19:04] [COLLISION] Player picked up PowerUpItem#13 [SPEED_BOOST]
-[2026-12-02 13:19:04] [ENTITY] Destroyed PowerUpItem#13 (picked up)
-[2026-12-02 13:19:04] [DECORATOR] SpeedBoost applied to Player (duration: 6.0s) -> Courier + Blaster + DoubleJump + SpeedBoost
-[2026-12-02 13:19:04] [ENTITY] Destroyed Projectile#37 (out of range)
-[2026-12-02 13:19:04] [STATE] Player: RUNNING -> JUMPING
-[2026-12-02 13:19:04] [COLLISION] Player collected DataChip#27 (+100)
-[2026-12-02 13:19:04] [ENTITY] Destroyed DataChip#27 (collected)
-[2026-12-02 13:19:04] [STATE] Player: JUMPING -> RUNNING
-[2026-12-02 13:19:04] [STATE] Player: RUNNING -> JUMPING
-[2026-12-02 13:19:04] [STATE] Player: JUMPING -> RUNNING
-[2026-12-02 13:19:04] [STATE] Player: RUNNING -> JUMPING
-[2026-12-02 13:19:04] [STATE] Player: JUMPING -> ATTACKING
-[2026-12-02 13:19:04] [ENTITY] Created Projectile#38 at (1679, 370) [right]
-[2026-12-02 13:19:04] [ENTITY] Destroyed Projectile#38 (hit a wall)
-[2026-12-02 13:19:04] [COLLISION] Player hit by Drone#21
-[2026-12-02 13:19:04] [DECORATOR] Blaster removed from Player (player died)
-[2026-12-02 13:19:04] [DECORATOR] DoubleJump removed from Player (player died)
-[2026-12-02 13:19:04] [DECORATOR] SpeedBoost removed from Player (player died)
-[2026-12-02 13:19:04] [INFO] Player died (Drone#21)
-[2026-12-02 13:19:04] [STATE] Player: ATTACKING -> DEAD
-[2026-12-02 13:19:04] [INFO] Player lost a life (2 left)
-[2026-12-02 13:19:04] [ENTITY] Player respawned at (69, 386)
-[2026-12-02 13:19:04] [STATE] Player: DEAD -> IDLE
-[2026-12-02 13:19:04] [STATE] Player: IDLE -> RUNNING
-[2026-12-02 13:19:04] [STATE] Player: RUNNING -> JUMPING
-[2026-12-02 13:19:04] [STATE] Player: JUMPING -> RUNNING
-[2026-12-02 13:19:04] [COLLISION] Player collected DataChip#25 (+100)
-[2026-12-02 13:19:04] [ENTITY] Destroyed DataChip#25 (collected)
-[2026-12-02 13:19:04] [STATE] Player: RUNNING -> JUMPING
-[2026-12-02 13:19:04] [STATE] Player: JUMPING -> RUNNING
-[2026-12-02 13:19:04] [STATE] Player: RUNNING -> JUMPING
-[2026-12-02 13:19:04] [ENTITY] CrumblingPlatform#11 crumbled
-[2026-12-02 13:19:04] [COLLISION] Player collected DataChip#34 (+100)
-[2026-12-02 13:19:04] [ENTITY] Destroyed DataChip#34 (collected)
-[2026-12-02 13:19:04] [STATE] Player: JUMPING -> RUNNING
-[2026-12-02 13:19:04] [STATE] Player: RUNNING -> JUMPING
-[2026-12-02 13:19:04] [STATE] Player: JUMPING -> RUNNING
-[2026-12-02 13:19:04] [STATE] Player: RUNNING -> JUMPING
-[2026-12-02 13:19:04] [COLLISION] Player stomped Crawler#35 (+200)
-[2026-12-02 13:19:04] [ENTITY] Destroyed Crawler#35 (stomped)
-[2026-12-02 13:19:04] [STATE] Player: JUMPING -> RUNNING
-[2026-12-02 13:19:04] [STATE] Player: RUNNING -> JUMPING
-[2026-12-02 13:19:04] [STATE] Player: JUMPING -> RUNNING
-[2026-12-02 13:19:04] [COLLISION] Player collected DataChip#22 (+100)
-[2026-12-02 13:19:04] [ENTITY] Destroyed DataChip#22 (collected)
-[2026-12-02 13:19:04] [STATE] Player: RUNNING -> JUMPING
-[2026-12-02 13:19:04] [STATE] Player: JUMPING -> RUNNING
-[2026-12-02 13:19:04] [STATE] Player: RUNNING -> JUMPING
-[2026-12-02 13:19:04] [ENTITY] CrumblingPlatform#11 rebuilt
-[2026-12-02 13:19:04] [COLLISION] Player stomped Crawler#23 (+200)
-[2026-12-02 13:19:04] [ENTITY] Destroyed Crawler#23 (stomped)
-[2026-12-02 13:19:04] [STATE] Player: JUMPING -> RUNNING
-[2026-12-02 13:19:04] [COLLISION] Player collected DataChip#24 (+100)
-[2026-12-02 13:19:04] [ENTITY] Destroyed DataChip#24 (collected)
-[2026-12-02 13:19:04] [STATE] Player: RUNNING -> JUMPING
-[2026-12-02 13:19:04] [STATE] Player: JUMPING -> RUNNING
-[2026-12-02 13:19:04] [LEVEL] Level 1 completed in 00:18 (+500)
-[2026-12-02 13:19:04] [LEVEL] Level changed: 1 -> 2
-[2026-12-02 13:19:04] [ENTITY] Created MovingPlatform#49 at (608, 320) [HoverStrategy]
-[2026-12-02 13:19:04] [ENTITY] Created Hunter#50 at (2947, 163) [HoverStrategy]
-[2026-12-02 13:19:04] [ENTITY] Created DataChip#51 at (2056, 200)
-[2026-12-02 13:19:04] [ENTITY] Created PowerUpItem#52 at (2085, 200) [BLASTER]
-[2026-12-02 13:19:04] [ENTITY] Created DataChip#53 at (2120, 200)
-[2026-12-02 13:19:04] [ENTITY] Created Hunter#54 at (2243, 195) [HoverStrategy]
-[2026-12-02 13:19:04] [ENTITY] Created DataChip#55 at (616, 264)
-[2026-12-02 13:19:04] [ENTITY] Created DataChip#56 at (648, 264)
-[2026-12-02 13:19:04] [ENTITY] Created DataChip#57 at (680, 264)
-[2026-12-02 13:19:04] [ENTITY] Created Drone#58 at (1122, 263) [HoverStrategy]
-[2026-12-02 13:19:04] [ENTITY] Created PowerUpItem#59 at (1477, 264) [SPEED_BOOST]
-[2026-12-02 13:19:04] [ENTITY] Created DataChip#60 at (1512, 264)
-[2026-12-02 13:19:04] [ENTITY] Created Drone#61 at (1858, 263) [HoverStrategy]
-[2026-12-02 13:19:04] [ENTITY] Created DataChip#62 at (2664, 264)
-[2026-12-02 13:19:04] [ENTITY] Created DataChip#63 at (2696, 264)
-[2026-12-02 13:19:04] [ENTITY] Created DataChip#64 at (1992, 296)
-[2026-12-02 13:19:04] [ENTITY] Created Checkpoint#65 at (2086, 272)
-[2026-12-02 13:19:04] [ENTITY] Created DataChip#66 at (1032, 328)
-[2026-12-02 13:19:04] [ENTITY] Created DataChip#67 at (1064, 328)
-[2026-12-02 13:19:04] [ENTITY] Created DataChip#68 at (1224, 328)
-[2026-12-02 13:19:04] [ENTITY] Created DataChip#69 at (1384, 360)
-[2026-12-02 13:19:04] [ENTITY] Created Crawler#70 at (1666, 364) [PatrolStrategy]
-[2026-12-02 13:19:04] [ENTITY] Created DataChip#71 at (2568, 360)
-[2026-12-02 13:19:04] [ENTITY] Created Crawler#72 at (2818, 364) [PatrolStrategy]
-[2026-12-02 13:19:04] [ENTITY] Created ExitGate#73 at (3072, 320)
-[2026-12-02 13:19:04] [ENTITY] Created DataChip#74 at (200, 392)
-[2026-12-02 13:19:04] [ENTITY] Created PowerUpItem#75 at (261, 392) [DOUBLE_JUMP]
-[2026-12-02 13:19:04] [ENTITY] Created PowerUpItem#76 at (325, 392) [SHIELD]
-[2026-12-02 13:19:04] [ENTITY] Created DataChip#77 at (648, 392)
-[2026-12-02 13:19:04] [ENTITY] Created Crawler#78 at (802, 396) [PatrolStrategy]
-[2026-12-02 13:19:04] [LEVEL] Level 2 "Neon Docks" built: 10 platforms, 16 chips, 7 enemies, 4 power-ups, 1 checkpoints, 1 dynamic platforms
-[2026-12-02 13:19:04] [ENTITY] Player placed at (69, 386) in Level 2 "Neon Docks"
-[2026-12-02 13:19:04] [COLLISION] Player collected DataChip#74 (+100)
-[2026-12-02 13:19:04] [ENTITY] Destroyed DataChip#74 (collected)
-[2026-12-02 13:19:04] [COLLISION] Player picked up PowerUpItem#75 [DOUBLE_JUMP]
-[2026-12-02 13:19:04] [ENTITY] Destroyed PowerUpItem#75 (picked up)
-[2026-12-02 13:19:04] [DECORATOR] DoubleJump applied to Player (duration: 10.0s) -> Courier + DoubleJump
-[2026-12-02 13:19:04] [COLLISION] Player picked up PowerUpItem#76 [SHIELD]
-[2026-12-02 13:19:04] [ENTITY] Destroyed PowerUpItem#76 (picked up)
-[2026-12-02 13:19:04] [DECORATOR] Shield applied to Player (duration: 10.0s) -> Courier + DoubleJump + Shield
-[2026-12-02 13:19:04] [STATE] Player: RUNNING -> JUMPING
-[2026-12-02 13:19:04] [STATE] Player: JUMPING -> RUNNING
-[2026-12-02 13:19:04] [STATE] Player: RUNNING -> JUMPING
-[2026-12-02 13:19:04] [COLLISION] Player collected DataChip#56 (+100)
-[2026-12-02 13:19:04] [ENTITY] Destroyed DataChip#56 (collected)
-[2026-12-02 13:19:04] [COLLISION] Player collected DataChip#57 (+100)
-[2026-12-02 13:19:04] [ENTITY] Destroyed DataChip#57 (collected)
-[2026-12-02 13:19:04] [STATE] Player: JUMPING -> RUNNING
-[2026-12-02 13:19:04] [STATE] Player: RUNNING -> JUMPING
-[2026-12-02 13:19:04] [STATE] Player: JUMPING -> RUNNING
-[2026-12-02 13:19:04] [STATE] Player: RUNNING -> JUMPING
-[2026-12-02 13:19:04] [COLLISION] Player collected DataChip#66 (+100)
-[2026-12-02 13:19:04] [ENTITY] Destroyed DataChip#66 (collected)
-[2026-12-02 13:19:04] [STATE] Player: JUMPING -> RUNNING
-[2026-12-02 13:19:04] [COLLISION] Player collected DataChip#67 (+100)
-[2026-12-02 13:19:04] [ENTITY] Destroyed DataChip#67 (collected)
-[2026-12-02 13:19:04] [STATE] Player: RUNNING -> JUMPING
-[2026-12-02 13:19:04] [COLLISION] Player collected DataChip#68 (+100)
-[2026-12-02 13:19:04] [ENTITY] Destroyed DataChip#68 (collected)
-[2026-12-02 13:19:04] [STATE] Player: JUMPING -> RUNNING
-[2026-12-02 13:19:04] [STATE] Player: RUNNING -> JUMPING
-[2026-12-02 13:19:04] [STATE] Player: JUMPING -> RUNNING
-[2026-12-02 13:19:04] [STATE] Player: RUNNING -> JUMPING
-[2026-12-02 13:19:04] [COLLISION] Player stomped Drone#61 (+200)
-[2026-12-02 13:19:04] [ENTITY] Destroyed Drone#61 (stomped)
-[2026-12-02 13:19:04] [COLLISION] Player collected DataChip#64 (+100)
-[2026-12-02 13:19:04] [ENTITY] Destroyed DataChip#64 (collected)
-[2026-12-02 13:19:04] [STATE] Player: JUMPING -> RUNNING
-[2026-12-02 13:19:04] [AI] Hunter#54 strategy: HoverStrategy -> ChaseStrategy (player within 227px)
-[2026-12-02 13:19:04] [LEVEL] Checkpoint reached: Checkpoint#65 at (2086, 272)
-[2026-12-02 13:19:04] [STATE] Player: RUNNING -> JUMPING
-[2026-12-02 13:19:04] [COLLISION] Player hit by Hunter#54 - absorbed by Shield
-[2026-12-02 13:19:04] [DECORATOR] Shield removed from Player (absorbed a hit)
-[2026-12-02 13:19:04] [STATE] Player: JUMPING -> RUNNING
-[2026-12-02 13:19:04] [STATE] Player: RUNNING -> JUMPING
-[2026-12-02 13:19:04] [STATE] Player: JUMPING -> RUNNING
-[2026-12-02 13:19:04] [DECORATOR] DoubleJump removed from Player (expired after 10.0s)
-[2026-12-02 13:19:04] [COLLISION] Player collected DataChip#71 (+100)
-[2026-12-02 13:19:04] [ENTITY] Destroyed DataChip#71 (collected)
-[2026-12-02 13:19:04] [STATE] Player: RUNNING -> JUMPING
-[2026-12-02 13:19:04] [AI] Hunter#50 strategy: HoverStrategy -> ChaseStrategy (player within 222px)
-[2026-12-02 13:19:04] [AI] Hunter#54 strategy: ChaseStrategy -> HoverStrategy (player lost)
-[2026-12-02 13:19:04] [COLLISION] Player stomped Crawler#72 (+200)
-[2026-12-02 13:19:04] [ENTITY] Destroyed Crawler#72 (stomped)
-[2026-12-02 13:19:04] [STATE] Player: JUMPING -> RUNNING
-[2026-12-02 13:19:04] [LEVEL] Level 2 completed in 00:12 (+500)
-[2026-12-02 13:19:04] [LEVEL] Level changed: 2 -> 3
-[2026-12-02 13:19:04] [ENTITY] Created CrumblingPlatform#89 at (1440, 320)
-[2026-12-02 13:19:04] [ENTITY] Created Hunter#90 at (1603, 131) [HoverStrategy]
-[2026-12-02 13:19:04] [ENTITY] Created DataChip#91 at (904, 168)
-[2026-12-02 13:19:04] [ENTITY] Created PowerUpItem#92 at (933, 168) [BLASTER]
-[2026-12-02 13:19:04] [ENTITY] Created Hunter#93 at (2179, 163) [HoverStrategy]
-[2026-12-02 13:19:04] [ENTITY] Created Hunter#94 at (2499, 163) [HoverStrategy]
-[2026-12-02 13:19:04] [ENTITY] Created DataChip#95 at (2184, 200)
-[2026-12-02 13:19:04] [ENTITY] Created DataChip#96 at (2248, 200)
-[2026-12-02 13:19:04] [ENTITY] Created Drone#97 at (1122, 231) [HoverStrategy]
-[2026-12-02 13:19:04] [ENTITY] Created DataChip#98 at (1704, 232)
-[2026-12-02 13:19:04] [ENTITY] Created PowerUpItem#99 at (1733, 232) [SHIELD]
-[2026-12-02 13:19:04] [ENTITY] Created DataChip#100 at (1768, 232)
-[2026-12-02 13:19:04] [ENTITY] Created DataChip#101 at (744, 264)
-[2026-12-02 13:19:04] [ENTITY] Created DataChip#102 at (1064, 264)
-[2026-12-02 13:19:04] [ENTITY] Created DataChip#103 at (1352, 264)
-[2026-12-02 13:19:04] [ENTITY] Created Drone#104 at (2594, 263) [HoverStrategy]
-[2026-12-02 13:19:04] [ENTITY] Created Crawler#105 at (1282, 300) [PatrolStrategy]
-[2026-12-02 13:19:04] [ENTITY] Created Checkpoint#106 at (1574, 304)
-[2026-12-02 13:19:04] [ENTITY] Created DataChip#107 at (1608, 328)
-[2026-12-02 13:19:04] [ENTITY] Created Crawler#108 at (1826, 332) [PatrolStrategy]
-[2026-12-02 13:19:04] [ENTITY] Created DataChip#109 at (584, 360)
-[2026-12-02 13:19:04] [ENTITY] Created Crawler#110 at (642, 364) [PatrolStrategy]
-[2026-12-02 13:19:04] [ENTITY] Created PowerUpItem#111 at (2565, 360) [SPEED_BOOST]
-[2026-12-02 13:19:04] [ENTITY] Created DataChip#112 at (2696, 360)
-[2026-12-02 13:19:04] [ENTITY] Created ExitGate#113 at (2784, 320)
-[2026-12-02 13:19:04] [ENTITY] Created DataChip#114 at (200, 392)
-[2026-12-02 13:19:04] [ENTITY] Created PowerUpItem#115 at (293, 392) [DOUBLE_JUMP]
-[2026-12-02 13:19:04] [LEVEL] Level 3 "Storm Spire" built: 10 platforms, 12 chips, 8 enemies, 4 power-ups, 1 checkpoints, 1 dynamic platforms
-[2026-12-02 13:19:04] [ENTITY] Player placed at (69, 386) in Level 3 "Storm Spire"
-[2026-12-02 13:19:04] [COLLISION] Player collected DataChip#114 (+100)
-[2026-12-02 13:19:04] [ENTITY] Destroyed DataChip#114 (collected)
-[2026-12-02 13:19:04] [COLLISION] Player picked up PowerUpItem#115 [DOUBLE_JUMP]
-[2026-12-02 13:19:04] [ENTITY] Destroyed PowerUpItem#115 (picked up)
-[2026-12-02 13:19:04] [DECORATOR] DoubleJump applied to Player (duration: 10.0s) -> Courier + DoubleJump
-[2026-12-02 13:19:04] [STATE] Player: RUNNING -> JUMPING
-[2026-12-02 13:19:04] [COLLISION] Player stomped Crawler#110 (+200)
-[2026-12-02 13:19:04] [ENTITY] Destroyed Crawler#110 (stomped)
-[2026-12-02 13:19:04] [STATE] Player: JUMPING -> RUNNING
-[2026-12-02 13:19:04] [STATE] Player: RUNNING -> JUMPING
-[2026-12-02 13:19:04] [STATE] Player: JUMPING -> RUNNING
-[2026-12-02 13:19:04] [STATE] Player: RUNNING -> JUMPING
-[2026-12-02 13:19:04] [COLLISION] Player stomped Drone#97 (+200)
-[2026-12-02 13:19:04] [ENTITY] Destroyed Drone#97 (stomped)
-[2026-12-02 13:19:04] [STATE] Player: JUMPING -> RUNNING
-[2026-12-02 13:19:04] [STATE] Player: RUNNING -> JUMPING
-[2026-12-02 13:19:04] [AI] Hunter#90 strategy: HoverStrategy -> ChaseStrategy (player within 229px)
-[2026-12-02 13:19:04] [LEVEL] Checkpoint reached: Checkpoint#106 at (1574, 304)
-[2026-12-02 13:19:04] [STATE] Player: JUMPING -> RUNNING
-[2026-12-02 13:19:04] [COLLISION] Player collected DataChip#107 (+100)
-[2026-12-02 13:19:04] [ENTITY] Destroyed DataChip#107 (collected)
-[2026-12-02 13:19:04] [STATE] Player: RUNNING -> JUMPING
-[2026-12-02 13:19:04] [COLLISION] Player collected DataChip#98 (+100)
-[2026-12-02 13:19:04] [ENTITY] Destroyed DataChip#98 (collected)
-[2026-12-02 13:19:04] [STATE] Player: JUMPING -> RUNNING
-[2026-12-02 13:19:04] [COLLISION] Player picked up PowerUpItem#99 [SHIELD]
-[2026-12-02 13:19:04] [ENTITY] Destroyed PowerUpItem#99 (picked up)
-[2026-12-02 13:19:04] [DECORATOR] Shield applied to Player (duration: 10.0s) -> Courier + DoubleJump + Shield
-[2026-12-02 13:19:04] [COLLISION] Player collected DataChip#100 (+100)
-[2026-12-02 13:19:04] [ENTITY] Destroyed DataChip#100 (collected)
-[2026-12-02 13:19:04] [STATE] Player: RUNNING -> JUMPING
-[2026-12-02 13:19:04] [STATE] Player: JUMPING -> RUNNING
-[2026-12-02 13:19:04] [STATE] Player: RUNNING -> JUMPING
-[2026-12-02 13:19:04] [AI] Hunter#93 strategy: HoverStrategy -> ChaseStrategy (player within 229px)
-[2026-12-02 13:19:04] [STATE] Player: JUMPING -> RUNNING
-[2026-12-02 13:19:04] [AI] Hunter#90 strategy: ChaseStrategy -> HoverStrategy (player lost)
-[2026-12-02 13:19:04] [AI] Hunter#94 strategy: HoverStrategy -> ChaseStrategy (player within 227px)
-[2026-12-02 13:19:04] [STATE] Player: RUNNING -> JUMPING
-[2026-12-02 13:19:04] [COLLISION] Player hit by Hunter#94 - absorbed by Shield
-[2026-12-02 13:19:04] [DECORATOR] Shield removed from Player (absorbed a hit)
-[2026-12-02 13:19:04] [DECORATOR] DoubleJump removed from Player (expired after 10.0s)
-[2026-12-02 13:19:04] [COLLISION] Player picked up PowerUpItem#111 [SPEED_BOOST]
-[2026-12-02 13:19:04] [ENTITY] Destroyed PowerUpItem#111 (picked up)
-[2026-12-02 13:19:04] [DECORATOR] SpeedBoost applied to Player (duration: 6.0s) -> Courier + SpeedBoost
-[2026-12-02 13:19:04] [STATE] Player: JUMPING -> RUNNING
-[2026-12-02 13:19:04] [COLLISION] Player collected DataChip#112 (+100)
-[2026-12-02 13:19:04] [ENTITY] Destroyed DataChip#112 (collected)
-[2026-12-02 13:19:04] [AI] Hunter#93 strategy: ChaseStrategy -> HoverStrategy (player lost)
-[2026-12-02 13:19:04] [LEVEL] Level 3 completed in 00:11 (+500)
-[2026-12-02 13:19:04] [LEVEL] Level changed: 3 -> 4
-[2026-12-02 13:19:04] [ENTITY] Created MovingPlatform#121 at (800, 256) [HoverStrategy]
-[2026-12-02 13:19:04] [ENTITY] Created CrumblingPlatform#122 at (416, 384)
-[2026-12-02 13:19:04] [AI] Warden#123 strategy: StillStrategy -> TrackStrategy (aiming at the player)
-[2026-12-02 13:19:04] [ENTITY] Created Warden#123 at (2156, 160) [TrackStrategy]
-[2026-12-02 13:19:04] [ENTITY] Created DataChip#124 at (808, 200)
-[2026-12-02 13:19:04] [ENTITY] Created DataChip#125 at (840, 200)
-[2026-12-02 13:19:04] [ENTITY] Created DataChip#126 at (872, 200)
-[2026-12-02 13:19:04] [ENTITY] Created Drone#127 at (1058, 231) [HoverStrategy]
-[2026-12-02 13:19:04] [ENTITY] Created PowerUpItem#128 at (965, 328) [DOUBLE_JUMP]
-[2026-12-02 13:19:04] [ENTITY] Created DataChip#129 at (1064, 328)
-[2026-12-02 13:19:04] [ENTITY] Created DataChip#130 at (584, 360)
-[2026-12-02 13:19:04] [ENTITY] Created DataChip#131 at (648, 360)
-[2026-12-02 13:19:04] [ENTITY] Created Crawler#132 at (706, 364) [PatrolStrategy]
-[2026-12-02 13:19:04] [ENTITY] Created Checkpoint#133 at (1318, 336)
-[2026-12-02 13:19:04] [ENTITY] Created PowerUpItem#134 at (1413, 360) [BLASTER]
-[2026-12-02 13:19:04] [ENTITY] Created PowerUpItem#135 at (1477, 360) [SHIELD]
-[2026-12-02 13:19:04] [ENTITY] Created DataChip#136 at (1544, 360)
-[2026-12-02 13:19:04] [ENTITY] Created DataChip#137 at (1832, 360)
-[2026-12-02 13:19:04] [ENTITY] Created DataChip#138 at (1960, 360)
-[2026-12-02 13:19:04] [ENTITY] Created DataChip#139 at (2408, 360)
-[2026-12-02 13:19:04] [ENTITY] Created DataChip#140 at (2536, 360)
-[2026-12-02 13:19:04] [ENTITY] Created ExitGate#141 at (2592, 320)
-[2026-12-02 13:19:04] [ENTITY] Created DataChip#142 at (168, 392)
-[2026-12-02 13:19:04] [ENTITY] Created DataChip#143 at (264, 392)
-[2026-12-02 13:19:04] [ENTITY] Created DataChip#144 at (360, 392)
-[2026-12-02 13:19:04] [LEVEL] Level 4 "Core Tower" built: 5 platforms, 14 chips, 3 enemies, 3 power-ups, 1 checkpoints, 2 dynamic platforms
-[2026-12-02 13:19:04] [ENTITY] Player placed at (69, 386) in Level 4 "Core Tower"
-[2026-12-02 13:19:04] [COLLISION] Player collected DataChip#142 (+100)
-[2026-12-02 13:19:04] [ENTITY] Destroyed DataChip#142 (collected)
-[2026-12-02 13:19:04] [COLLISION] Player collected DataChip#143 (+100)
-[2026-12-02 13:19:04] [ENTITY] Destroyed DataChip#143 (collected)
-[2026-12-02 13:19:04] [COLLISION] Player collected DataChip#144 (+100)
-[2026-12-02 13:19:04] [ENTITY] Destroyed DataChip#144 (collected)
-[2026-12-02 13:19:04] [STATE] Player: RUNNING -> JUMPING
-[2026-12-02 13:19:04] [COLLISION] Player collected DataChip#130 (+100)
-[2026-12-02 13:19:04] [ENTITY] Destroyed DataChip#130 (collected)
-[2026-12-02 13:19:04] [COLLISION] Player stomped Crawler#132 (+200)
-[2026-12-02 13:19:04] [ENTITY] Destroyed Crawler#132 (stomped)
-[2026-12-02 13:19:04] [STATE] Player: JUMPING -> RUNNING
-[2026-12-02 13:19:04] [STATE] Player: RUNNING -> JUMPING
-[2026-12-02 13:19:04] [STATE] Player: JUMPING -> RUNNING
-[2026-12-02 13:19:04] [COLLISION] Player collected DataChip#129 (+100)
-[2026-12-02 13:19:04] [ENTITY] Destroyed DataChip#129 (collected)
-[2026-12-02 13:19:04] [STATE] Player: RUNNING -> JUMPING
-[2026-12-02 13:19:04] [COLLISION] Player picked up PowerUpItem#134 [BLASTER]
-[2026-12-02 13:19:04] [ENTITY] Destroyed PowerUpItem#134 (picked up)
-[2026-12-02 13:19:04] [DECORATOR] Blaster applied to Player (duration: 10.0s) -> Courier + SpeedBoost + Blaster
-[2026-12-02 13:19:04] [STATE] Player: JUMPING -> RUNNING
-[2026-12-02 13:19:04] [STATE] Player: RUNNING -> IDLE
-[2026-12-02 13:19:04] [DECORATOR] SpeedBoost removed from Player (expired after 6.0s)
-[2026-12-02 13:19:04] [STATE] Warden#123: AIMING -> SLAM
-[2026-12-02 13:19:04] [AI] Warden#123 strategy: TrackStrategy -> DiveStrategy (slam)
-[2026-12-02 13:19:04] [STATE] Warden#123: SLAM -> STUNNED
-[2026-12-02 13:19:04] [AI] Warden#123 strategy: DiveStrategy -> StillStrategy (stunned)
-[2026-12-02 13:19:04] [STATE] Player: IDLE -> RUNNING
-[2026-12-02 13:19:04] [STATE] Player: RUNNING -> ATTACKING
-[2026-12-02 13:19:04] [ENTITY] Created Projectile#145 at (1446, 369) [right]
-[2026-12-02 13:19:04] [COLLISION] Player picked up PowerUpItem#135 [SHIELD]
-[2026-12-02 13:19:04] [ENTITY] Destroyed PowerUpItem#135 (picked up)
-[2026-12-02 13:19:04] [DECORATOR] Shield applied to Player (duration: 10.0s) -> Courier + Blaster + Shield
-[2026-12-02 13:19:04] [STATE] Player: ATTACKING -> RUNNING
-[2026-12-02 13:19:04] [STATE] Player: RUNNING -> ATTACKING
-[2026-12-02 13:19:04] [ENTITY] Created Projectile#146 at (1519, 369) [right]
-[2026-12-02 13:19:04] [COLLISION] Player collected DataChip#136 (+100)
-[2026-12-02 13:19:04] [ENTITY] Destroyed DataChip#136 (collected)
-[2026-12-02 13:19:04] [COLLISION] Projectile#145 hit Warden#123 (+500)
-[2026-12-02 13:19:04] [ENTITY] Destroyed Projectile#145 (hit Warden#123)
-[2026-12-02 13:19:04] [COLLISION] Warden#123 hit (2/3 HP left)
-[2026-12-02 13:19:04] [STATE] Warden#123: STUNNED -> AIMING
-[2026-12-02 13:19:04] [AI] Warden#123 strategy: StillStrategy -> TrackStrategy (aiming at the player)
-[2026-12-02 13:19:04] [STATE] Player: ATTACKING -> IDLE
-[2026-12-02 13:19:04] [ENTITY] Destroyed Projectile#146 (out of range)
-[2026-12-02 13:19:04] [STATE] Warden#123: AIMING -> SLAM
-[2026-12-02 13:19:04] [AI] Warden#123 strategy: TrackStrategy -> DiveStrategy (slam)
-[2026-12-02 13:19:04] [STATE] Warden#123: SLAM -> STUNNED
-[2026-12-02 13:19:04] [AI] Warden#123 strategy: DiveStrategy -> StillStrategy (stunned)
-[2026-12-02 13:19:04] [STATE] Player: IDLE -> ATTACKING
-[2026-12-02 13:19:04] [ENTITY] Created Projectile#147 at (1565, 369) [right]
-[2026-12-02 13:19:04] [STATE] Player: ATTACKING -> JUMPING
-[2026-12-02 13:19:04] [COLLISION] Projectile#147 hit Warden#123 (+500)
-[2026-12-02 13:19:04] [ENTITY] Destroyed Projectile#147 (hit Warden#123)
-[2026-12-02 13:19:04] [COLLISION] Warden#123 hit (1/3 HP left)
-[2026-12-02 13:19:04] [STATE] Warden#123: STUNNED -> AIMING
-[2026-12-02 13:19:04] [AI] Warden#123 strategy: StillStrategy -> TrackStrategy (aiming at the player)
-[2026-12-02 13:19:04] [STATE] Player: JUMPING -> RUNNING
-[2026-12-02 13:19:04] [STATE] Warden#123: AIMING -> SLAM
-[2026-12-02 13:19:04] [AI] Warden#123 strategy: TrackStrategy -> DiveStrategy (slam)
-[2026-12-02 13:19:04] [STATE] Warden#123: SLAM -> STUNNED
-[2026-12-02 13:19:04] [AI] Warden#123 strategy: DiveStrategy -> StillStrategy (stunned)
-[2026-12-02 13:19:04] [STATE] Player: RUNNING -> ATTACKING
-[2026-12-02 13:19:04] [ENTITY] Created Projectile#148 at (1745, 369) [right]
-[2026-12-02 13:19:04] [COLLISION] Projectile#148 hit Warden#123 (+500)
-[2026-12-02 13:19:04] [ENTITY] Destroyed Projectile#148 (hit Warden#123)
-[2026-12-02 13:19:04] [COLLISION] Warden#123 hit (0/3 HP left)
-[2026-12-02 13:19:04] [ENTITY] Destroyed Warden#123 (shot down)
-[2026-12-02 13:19:04] [LEVEL] Level 4 exit unlocked (guardian destroyed)
-[2026-12-02 13:19:04] [STATE] Player: ATTACKING -> JUMPING
-[2026-12-02 13:19:04] [STATE] Player: JUMPING -> RUNNING
-[2026-12-02 13:19:04] [COLLISION] Player collected DataChip#138 (+100)
-[2026-12-02 13:19:04] [ENTITY] Destroyed DataChip#138 (collected)
-[2026-12-02 13:19:04] [COLLISION] Player collected DataChip#139 (+100)
-[2026-12-02 13:19:04] [ENTITY] Destroyed DataChip#139 (collected)
-[2026-12-02 13:19:04] [DECORATOR] Blaster removed from Player (expired after 10.0s)
-[2026-12-02 13:19:04] [COLLISION] Player collected DataChip#140 (+100)
-[2026-12-02 13:19:04] [ENTITY] Destroyed DataChip#140 (collected)
-[2026-12-02 13:19:04] [LEVEL] Level 4 completed in 00:14 (+500)
-[2026-12-02 13:19:04] [STATE] Game: PLAYING -> VICTORY
-[2026-12-02 13:19:04] [INFO] Game ended: VICTORY (level 4, time 00:57)
-[2026-12-02 13:19:04] [INFO] Final score: 7800
-[2026-12-02 13:19:04] [INFO] New high score: 7800
-[2026-12-02 13:19:04] [STATE] Game: VICTORY -> MENU
+[2026-12-02 22:31:06] [INFO] Application started (Java 25+37-LTS-3491)
+[2026-12-02 22:31:06] [INFO] Sound enabled (12 effects)
+[2026-12-02 22:31:07] [INFO] Rendering: GPU accelerated
+[2026-12-02 22:31:07] [INFO] Display mode: fullscreen
+[2026-12-02 22:31:08] [INFO] Game started (difficulty: NORMAL, lives: 3)
+[2026-12-02 22:31:08] [ENTITY] Created CrumblingPlatform#11 at (1120, 384)
+[2026-12-02 22:31:08] [ENTITY] Created PowerUpItem#12 at (1957, 232) [SHIELD]
+[2026-12-02 22:31:08] [ENTITY] Created PowerUpItem#13 at (869, 264) [SPEED_BOOST]
+[2026-12-02 22:31:08] [ENTITY] Created DataChip#14 at (2536, 264)
+[2026-12-02 22:31:08] [ENTITY] Created DataChip#15 at (2568, 264)
+[2026-12-02 22:31:08] [ENTITY] Created Drone#16 at (2690, 263) [HoverStrategy]
+[2026-12-02 22:31:08] [ENTITY] Created DataChip#17 at (264, 296)
+[2026-12-02 22:31:08] [ENTITY] Created DataChip#18 at (328, 296)
+[2026-12-02 22:31:08] [ENTITY] Created DataChip#19 at (1416, 296)
+[2026-12-02 22:31:08] [ENTITY] Created DataChip#20 at (1480, 296)
+[2026-12-02 22:31:08] [ENTITY] Created Drone#21 at (1698, 295) [HoverStrategy]
+[2026-12-02 22:31:08] [ENTITY] Created DataChip#22 at (1832, 328)
+[2026-12-02 22:31:08] [ENTITY] Created Crawler#23 at (2082, 332) [PatrolStrategy]
+[2026-12-02 22:31:08] [ENTITY] Created DataChip#24 at (2184, 328)
+[2026-12-02 22:31:08] [ENTITY] Created DataChip#25 at (744, 360)
+[2026-12-02 22:31:08] [ENTITY] Created Crawler#26 at (962, 364) [PatrolStrategy]
+[2026-12-02 22:31:08] [ENTITY] Created DataChip#27 at (1064, 360)
+[2026-12-02 22:31:08] [ENTITY] Created ExitGate#28 at (2784, 320)
+[2026-12-02 22:31:08] [ENTITY] Created DataChip#29 at (168, 392)
+[2026-12-02 22:31:08] [ENTITY] Created PowerUpItem#30 at (293, 392) [BLASTER]
+[2026-12-02 22:31:08] [ENTITY] Created DataChip#31 at (456, 392)
+[2026-12-02 22:31:08] [ENTITY] Created PowerUpItem#32 at (517, 392) [DOUBLE_JUMP]
+[2026-12-02 22:31:08] [ENTITY] Created Checkpoint#33 at (1254, 368)
+[2026-12-02 22:31:08] [ENTITY] Created DataChip#34 at (1320, 392)
+[2026-12-02 22:31:08] [ENTITY] Created Crawler#35 at (1570, 396) [PatrolStrategy]
+[2026-12-02 22:31:08] [LEVEL] Level 1 "Rooftop Run" built: 10 platforms, 13 chips, 5 enemies, 4 power-ups, 1 checkpoints, 1 dynamic platforms
+[2026-12-02 22:31:08] [ENTITY] Player placed at (69, 386) in Level 1 "Rooftop Run"
+[2026-12-02 22:31:08] [STATE] Game: MENU -> PLAYING
+[2026-12-02 22:31:10] [STATE] Player: IDLE -> RUNNING
+[2026-12-02 22:31:10] [COLLISION] Player collected DataChip#29 (+100)
+[2026-12-02 22:31:10] [ENTITY] Destroyed DataChip#29 (collected)
+[2026-12-02 22:31:11] [COLLISION] Player picked up PowerUpItem#30 [BLASTER]
+[2026-12-02 22:31:11] [ENTITY] Destroyed PowerUpItem#30 (picked up)
+[2026-12-02 22:31:11] [DECORATOR] Blaster applied to Player (duration: 10.0s) -> Courier + Blaster
+[2026-12-02 22:31:11] [STATE] Player: RUNNING -> IDLE
+[2026-12-02 22:31:11] [STATE] Player: IDLE -> JUMPING
+[2026-12-02 22:31:12] [COLLISION] Player collected DataChip#18 (+100)
+[2026-12-02 22:31:12] [ENTITY] Destroyed DataChip#18 (collected)
+[2026-12-02 22:31:12] [STATE] Player: JUMPING -> RUNNING
+[2026-12-02 22:31:12] [COLLISION] Player collected DataChip#17 (+100)
+[2026-12-02 22:31:12] [ENTITY] Destroyed DataChip#17 (collected)
+[2026-12-02 22:31:12] [STATE] Player: RUNNING -> IDLE
+[2026-12-02 22:31:12] [STATE] Player: IDLE -> RUNNING
+[2026-12-02 22:31:13] [STATE] Player: RUNNING -> JUMPING
+[2026-12-02 22:31:13] [COLLISION] Player collected DataChip#31 (+100)
+[2026-12-02 22:31:13] [ENTITY] Destroyed DataChip#31 (collected)
+[2026-12-02 22:31:13] [STATE] Player: JUMPING -> IDLE
+[2026-12-02 22:31:13] [STATE] Player: IDLE -> RUNNING
+[2026-12-02 22:31:13] [COLLISION] Player picked up PowerUpItem#32 [DOUBLE_JUMP]
+[2026-12-02 22:31:13] [ENTITY] Destroyed PowerUpItem#32 (picked up)
+[2026-12-02 22:31:13] [DECORATOR] DoubleJump applied to Player (duration: 10.0s) -> Courier + Blaster + DoubleJump
+[2026-12-02 22:31:13] [STATE] Player: RUNNING -> JUMPING
+[2026-12-02 22:31:14] [STATE] Player: JUMPING -> RUNNING
+[2026-12-02 22:31:14] [STATE] Player: RUNNING -> ATTACKING
+[2026-12-02 22:31:14] [ENTITY] Created Projectile#36 at (661, 369) [right]
+[2026-12-02 22:31:14] [COLLISION] Projectile#36 hit Crawler#26 (+200)
+[2026-12-02 22:31:14] [ENTITY] Destroyed Projectile#36 (hit Crawler#26)
+[2026-12-02 22:31:14] [ENTITY] Destroyed Crawler#26 (shot down)
+[2026-12-02 22:31:14] [STATE] Player: ATTACKING -> IDLE
+[2026-12-02 22:31:14] [STATE] Player: IDLE -> RUNNING
+[2026-12-02 22:31:14] [STATE] Player: RUNNING -> IDLE
+[2026-12-02 22:31:14] [STATE] Player: IDLE -> RUNNING
+[2026-12-02 22:31:15] [STATE] Player: RUNNING -> JUMPING
+[2026-12-02 22:31:15] [COLLISION] Player collected DataChip#25 (+100)
+[2026-12-02 22:31:15] [ENTITY] Destroyed DataChip#25 (collected)
+[2026-12-02 22:31:15] [STATE] Player: JUMPING -> RUNNING
+[2026-12-02 22:31:15] [COLLISION] Player picked up PowerUpItem#13 [SPEED_BOOST]
+[2026-12-02 22:31:15] [ENTITY] Destroyed PowerUpItem#13 (picked up)
+[2026-12-02 22:31:15] [DECORATOR] SpeedBoost applied to Player (duration: 6.0s) -> Courier + Blaster + DoubleJump + SpeedBoost
+[2026-12-02 22:31:15] [STATE] Player: RUNNING -> JUMPING
+[2026-12-02 22:31:16] [STATE] Player: JUMPING -> IDLE
+[2026-12-02 22:31:16] [STATE] Player: IDLE -> RUNNING
+[2026-12-02 22:31:16] [COLLISION] Player collected DataChip#27 (+100)
+[2026-12-02 22:31:16] [ENTITY] Destroyed DataChip#27 (collected)
+[2026-12-02 22:31:17] [STATE] Player: RUNNING -> JUMPING
+[2026-12-02 22:31:17] [LEVEL] Checkpoint reached: Checkpoint#33 at (1254, 368)
+[2026-12-02 22:31:17] [STATE] Player: JUMPING -> RUNNING
+[2026-12-02 22:31:17] [COLLISION] Player collected DataChip#34 (+100)
+[2026-12-02 22:31:17] [ENTITY] Destroyed DataChip#34 (collected)
+[2026-12-02 22:31:17] [ENTITY] CrumblingPlatform#11 crumbled
+[2026-12-02 22:31:17] [STATE] Player: RUNNING -> ATTACKING
+[2026-12-02 22:31:17] [ENTITY] Created Projectile#37 at (1340, 401) [right]
+[2026-12-02 22:31:17] [COLLISION] Projectile#37 hit Crawler#35 (+200)
+[2026-12-02 22:31:17] [ENTITY] Destroyed Projectile#37 (hit Crawler#35)
+[2026-12-02 22:31:17] [ENTITY] Destroyed Crawler#35 (shot down)
+[2026-12-02 22:31:17] [STATE] Player: ATTACKING -> IDLE
+[2026-12-02 22:31:17] [STATE] Player: IDLE -> RUNNING
+[2026-12-02 22:31:17] [STATE] Player: RUNNING -> JUMPING
+[2026-12-02 22:31:18] [COLLISION] Player collected DataChip#19 (+100)
+[2026-12-02 22:31:18] [ENTITY] Destroyed DataChip#19 (collected)
+[2026-12-02 22:31:18] [STATE] Player: JUMPING -> RUNNING
+[2026-12-02 22:31:18] [STATE] Player: RUNNING -> ATTACKING
+[2026-12-02 22:31:18] [ENTITY] Created Projectile#38 at (1469, 305) [right]
+[2026-12-02 22:31:18] [COLLISION] Player collected DataChip#20 (+100)
+[2026-12-02 22:31:18] [ENTITY] Destroyed DataChip#20 (collected)
+[2026-12-02 22:31:18] [STATE] Player: ATTACKING -> IDLE
+[2026-12-02 22:31:18] [STATE] Player: IDLE -> RUNNING
+[2026-12-02 22:31:18] [STATE] Player: RUNNING -> IDLE
+[2026-12-02 22:31:18] [STATE] Player: IDLE -> RUNNING
+[2026-12-02 22:31:19] [STATE] Player: RUNNING -> ATTACKING
+[2026-12-02 22:31:19] [ENTITY] Created Projectile#39 at (1557, 305) [right]
+[2026-12-02 22:31:19] [ENTITY] Destroyed Projectile#38 (out of range)
+[2026-12-02 22:31:19] [COLLISION] Projectile#39 hit Drone#21 (+200)
+[2026-12-02 22:31:19] [ENTITY] Destroyed Projectile#39 (hit Drone#21)
+[2026-12-02 22:31:19] [ENTITY] Destroyed Drone#21 (shot down)
+[2026-12-02 22:31:19] [STATE] Player: ATTACKING -> JUMPING
+[2026-12-02 22:31:19] [STATE] Player: JUMPING -> RUNNING
+[2026-12-02 22:31:19] [STATE] Player: RUNNING -> IDLE
+[2026-12-02 22:31:19] [STATE] Player: IDLE -> RUNNING
+[2026-12-02 22:31:20] [STATE] Player: RUNNING -> JUMPING
+[2026-12-02 22:31:20] [STATE] Player: JUMPING -> ATTACKING
+[2026-12-02 22:31:20] [ENTITY] Created Projectile#40 at (1692, 359) [right]
+[2026-12-02 22:31:20] [ENTITY] Destroyed Projectile#40 (hit a wall)
+[2026-12-02 22:31:20] [STATE] Player: ATTACKING -> JUMPING
+[2026-12-02 22:31:20] [ENTITY] CrumblingPlatform#11 rebuilt
+[2026-12-02 22:31:20] [COLLISION] Player collected DataChip#22 (+100)
+[2026-12-02 22:31:20] [ENTITY] Destroyed DataChip#22 (collected)
+[2026-12-02 22:31:20] [STATE] Player: JUMPING -> RUNNING
+[2026-12-02 22:31:20] [STATE] Player: RUNNING -> IDLE
+[2026-12-02 22:31:20] [STATE] Player: IDLE -> RUNNING
+[2026-12-02 22:31:20] [STATE] Player: RUNNING -> JUMPING
+[2026-12-02 22:31:21] [DECORATOR] Blaster removed from Player (expired after 10.0s)
+[2026-12-02 22:31:21] [COLLISION] Player picked up PowerUpItem#12 [SHIELD]
+[2026-12-02 22:31:21] [ENTITY] Destroyed PowerUpItem#12 (picked up)
+[2026-12-02 22:31:21] [DECORATOR] Shield applied to Player (duration: 10.0s) -> Courier + DoubleJump + SpeedBoost + Shield
+[2026-12-02 22:31:21] [STATE] Player: JUMPING -> RUNNING
+[2026-12-02 22:31:21] [STATE] Player: RUNNING -> JUMPING
+[2026-12-02 22:31:21] [DECORATOR] SpeedBoost removed from Player (expired after 6.0s)
+[2026-12-02 22:31:22] [COLLISION] Player stomped Crawler#23 (+200)
+[2026-12-02 22:31:22] [ENTITY] Destroyed Crawler#23 (stomped)
+[2026-12-02 22:31:22] [STATE] Player: JUMPING -> RUNNING
+[2026-12-02 22:31:22] [COLLISION] Player collected DataChip#24 (+100)
+[2026-12-02 22:31:22] [ENTITY] Destroyed DataChip#24 (collected)
+[2026-12-02 22:31:23] [STATE] Player: RUNNING -> JUMPING
+[2026-12-02 22:31:23] [DECORATOR] DoubleJump removed from Player (expired after 10.0s)
+[2026-12-02 22:31:24] [STATE] Player: JUMPING -> RUNNING
+[2026-12-02 22:31:24] [STATE] Player: RUNNING -> IDLE
+[2026-12-02 22:31:24] [STATE] Player: IDLE -> RUNNING
+[2026-12-02 22:31:24] [STATE] Player: RUNNING -> IDLE
+[2026-12-02 22:31:24] [STATE] Player: IDLE -> RUNNING
+[2026-12-02 22:31:24] [STATE] Player: RUNNING -> JUMPING
+[2026-12-02 22:31:24] [COLLISION] Player collected DataChip#14 (+100)
+[2026-12-02 22:31:24] [ENTITY] Destroyed DataChip#14 (collected)
+[2026-12-02 22:31:24] [STATE] Player: JUMPING -> RUNNING
+[2026-12-02 22:31:24] [COLLISION] Player collected DataChip#15 (+100)
+[2026-12-02 22:31:24] [ENTITY] Destroyed DataChip#15 (collected)
+[2026-12-02 22:31:25] [STATE] Player: RUNNING -> JUMPING
+[2026-12-02 22:31:25] [STATE] Player: JUMPING -> RUNNING
+[2026-12-02 22:31:26] [LEVEL] Level 1 completed in 00:17 (+500)
+[2026-12-02 22:31:26] [LEVEL] Level changed: 1 -> 2
+[2026-12-02 22:31:26] [ENTITY] Created MovingPlatform#51 at (608, 320) [HoverStrategy]
+[2026-12-02 22:31:26] [ENTITY] Created Hunter#52 at (2947, 163) [HoverStrategy]
+[2026-12-02 22:31:26] [ENTITY] Created DataChip#53 at (2056, 200)
+[2026-12-02 22:31:26] [ENTITY] Created PowerUpItem#54 at (2085, 200) [BLASTER]
+[2026-12-02 22:31:26] [ENTITY] Created DataChip#55 at (2120, 200)
+[2026-12-02 22:31:26] [ENTITY] Created Hunter#56 at (2243, 195) [HoverStrategy]
+[2026-12-02 22:31:26] [ENTITY] Created DataChip#57 at (616, 264)
+[2026-12-02 22:31:26] [ENTITY] Created DataChip#58 at (648, 264)
+[2026-12-02 22:31:26] [ENTITY] Created DataChip#59 at (680, 264)
+[2026-12-02 22:31:26] [ENTITY] Created Drone#60 at (1122, 263) [HoverStrategy]
+[2026-12-02 22:31:26] [ENTITY] Created PowerUpItem#61 at (1477, 264) [SPEED_BOOST]
+[2026-12-02 22:31:26] [ENTITY] Created DataChip#62 at (1512, 264)
+[2026-12-02 22:31:26] [ENTITY] Created Drone#63 at (1858, 263) [HoverStrategy]
+[2026-12-02 22:31:26] [ENTITY] Created DataChip#64 at (2664, 264)
+[2026-12-02 22:31:26] [ENTITY] Created DataChip#65 at (2696, 264)
+[2026-12-02 22:31:26] [ENTITY] Created DataChip#66 at (1992, 296)
+[2026-12-02 22:31:26] [ENTITY] Created Checkpoint#67 at (2086, 272)
+[2026-12-02 22:31:26] [ENTITY] Created DataChip#68 at (1032, 328)
+[2026-12-02 22:31:26] [ENTITY] Created DataChip#69 at (1064, 328)
+[2026-12-02 22:31:26] [ENTITY] Created DataChip#70 at (1224, 328)
+[2026-12-02 22:31:26] [ENTITY] Created DataChip#71 at (1384, 360)
+[2026-12-02 22:31:26] [ENTITY] Created Crawler#72 at (1666, 364) [PatrolStrategy]
+[2026-12-02 22:31:26] [ENTITY] Created DataChip#73 at (2568, 360)
+[2026-12-02 22:31:26] [ENTITY] Created Crawler#74 at (2818, 364) [PatrolStrategy]
+[2026-12-02 22:31:26] [ENTITY] Created ExitGate#75 at (3072, 320)
+[2026-12-02 22:31:26] [ENTITY] Created DataChip#76 at (200, 392)
+[2026-12-02 22:31:26] [ENTITY] Created PowerUpItem#77 at (261, 392) [DOUBLE_JUMP]
+[2026-12-02 22:31:26] [ENTITY] Created PowerUpItem#78 at (325, 392) [SHIELD]
+[2026-12-02 22:31:26] [ENTITY] Created DataChip#79 at (648, 392)
+[2026-12-02 22:31:26] [ENTITY] Created Crawler#80 at (802, 396) [PatrolStrategy]
+[2026-12-02 22:31:26] [LEVEL] Level 2 "Neon Docks" built: 10 platforms, 16 chips, 7 enemies, 4 power-ups, 1 checkpoints, 1 dynamic platforms
+[2026-12-02 22:31:26] [ENTITY] Player placed at (69, 386) in Level 2 "Neon Docks"
+[2026-12-02 22:31:26] [STATE] Player: RUNNING -> IDLE
+[2026-12-02 22:31:26] [STATE] Player: IDLE -> RUNNING
+[2026-12-02 22:31:26] [COLLISION] Player collected DataChip#76 (+100)
+[2026-12-02 22:31:26] [ENTITY] Destroyed DataChip#76 (collected)
+[2026-12-02 22:31:27] [COLLISION] Player picked up PowerUpItem#77 [DOUBLE_JUMP]
+[2026-12-02 22:31:27] [ENTITY] Destroyed PowerUpItem#77 (picked up)
+[2026-12-02 22:31:27] [DECORATOR] DoubleJump applied to Player (duration: 10.0s) -> Courier + Shield + DoubleJump
+[2026-12-02 22:31:27] [COLLISION] Player picked up PowerUpItem#78 [SHIELD]
+[2026-12-02 22:31:27] [ENTITY] Destroyed PowerUpItem#78 (picked up)
+[2026-12-02 22:31:27] [DECORATOR] Shield applied to Player (duration: 10.0s) -> Courier + Shield + DoubleJump + Shield
+[2026-12-02 22:31:28] [STATE] Player: RUNNING -> JUMPING
+[2026-12-02 22:31:28] [COLLISION] Player collected DataChip#57 (+100)
+[2026-12-02 22:31:28] [ENTITY] Destroyed DataChip#57 (collected)
+[2026-12-02 22:31:28] [COLLISION] Player collected DataChip#58 (+100)
+[2026-12-02 22:31:28] [ENTITY] Destroyed DataChip#58 (collected)
+[2026-12-02 22:31:28] [STATE] Player: JUMPING -> RUNNING
+[2026-12-02 22:31:29] [STATE] Player: RUNNING -> IDLE
+[2026-12-02 22:31:29] [STATE] Player: IDLE -> RUNNING
+[2026-12-02 22:31:29] [STATE] Player: RUNNING -> JUMPING
+[2026-12-02 22:31:29] [COLLISION] Player collected DataChip#59 (+100)
+[2026-12-02 22:31:29] [ENTITY] Destroyed DataChip#59 (collected)
+[2026-12-02 22:31:30] [STATE] Player: JUMPING -> RUNNING
+[2026-12-02 22:31:30] [STATE] Player: RUNNING -> IDLE
+[2026-12-02 22:31:30] [STATE] Player: IDLE -> RUNNING
+[2026-12-02 22:31:30] [STATE] Player: RUNNING -> JUMPING
+[2026-12-02 22:31:31] [DECORATOR] Shield removed from Player (expired after 10.0s)
+[2026-12-02 22:31:31] [COLLISION] Player stomped Crawler#80 (+200)
+[2026-12-02 22:31:31] [ENTITY] Destroyed Crawler#80 (stomped)
+[2026-12-02 22:31:31] [STATE] Player: JUMPING -> RUNNING
+[2026-12-02 22:31:32] [COLLISION] Player collected DataChip#79 (+100)
+[2026-12-02 22:31:32] [ENTITY] Destroyed DataChip#79 (collected)
+[2026-12-02 22:31:32] [STATE] Player: RUNNING -> IDLE
+[2026-12-02 22:31:32] [STATE] Player: IDLE -> RUNNING
+[2026-12-02 22:31:33] [STATE] Player: RUNNING -> JUMPING
+[2026-12-02 22:31:33] [COLLISION] Player collected DataChip#68 (+100)
+[2026-12-02 22:31:33] [ENTITY] Destroyed DataChip#68 (collected)
+[2026-12-02 22:31:33] [STATE] Player: JUMPING -> RUNNING
+[2026-12-02 22:31:33] [COLLISION] Player collected DataChip#69 (+100)
+[2026-12-02 22:31:33] [ENTITY] Destroyed DataChip#69 (collected)
+[2026-12-02 22:31:33] [STATE] Player: RUNNING -> IDLE
+[2026-12-02 22:31:33] [STATE] Player: IDLE -> RUNNING
+[2026-12-02 22:31:34] [STATE] Player: RUNNING -> IDLE
+[2026-12-02 22:31:34] [STATE] Player: IDLE -> RUNNING
+[2026-12-02 22:31:34] [STATE] Player: RUNNING -> JUMPING
+[2026-12-02 22:31:34] [COLLISION] Player stomped Drone#60 (+200)
+[2026-12-02 22:31:34] [ENTITY] Destroyed Drone#60 (stomped)
+[2026-12-02 22:31:35] [STATE] Player: JUMPING -> RUNNING
+[2026-12-02 22:31:35] [STATE] Player: RUNNING -> JUMPING
+[2026-12-02 22:31:35] [COLLISION] Player collected DataChip#70 (+100)
+[2026-12-02 22:31:35] [ENTITY] Destroyed DataChip#70 (collected)
+[2026-12-02 22:31:35] [STATE] Player: JUMPING -> RUNNING
+[2026-12-02 22:31:36] [STATE] Player: RUNNING -> JUMPING
+[2026-12-02 22:31:36] [COLLISION] Player collected DataChip#71 (+100)
+[2026-12-02 22:31:36] [ENTITY] Destroyed DataChip#71 (collected)
+[2026-12-02 22:31:36] [STATE] Player: JUMPING -> RUNNING
+[2026-12-02 22:31:36] [STATE] Player: RUNNING -> IDLE
+[2026-12-02 22:31:36] [STATE] Player: IDLE -> RUNNING
+[2026-12-02 22:31:36] [STATE] Player: RUNNING -> JUMPING
+[2026-12-02 22:31:37] [DECORATOR] DoubleJump removed from Player (expired after 10.0s)
+[2026-12-02 22:31:37] [COLLISION] Player picked up PowerUpItem#61 [SPEED_BOOST]
+[2026-12-02 22:31:37] [ENTITY] Destroyed PowerUpItem#61 (picked up)
+[2026-12-02 22:31:37] [DECORATOR] SpeedBoost applied to Player (duration: 6.0s) -> Courier + Shield + SpeedBoost
+[2026-12-02 22:31:37] [COLLISION] Player collected DataChip#62 (+100)
+[2026-12-02 22:31:37] [ENTITY] Destroyed DataChip#62 (collected)
+[2026-12-02 22:31:37] [STATE] Player: JUMPING -> RUNNING
+[2026-12-02 22:31:37] [DECORATOR] Shield removed from Player (expired after 10.0s)
+[2026-12-02 22:31:37] [STATE] Player: RUNNING -> JUMPING
+[2026-12-02 22:31:38] [STATE] Player: JUMPING -> RUNNING
+[2026-12-02 22:31:38] [COLLISION] Player hit by Crawler#72
+[2026-12-02 22:31:38] [DECORATOR] SpeedBoost removed from Player (player died)
+[2026-12-02 22:31:38] [INFO] Player died (Crawler#72)
+[2026-12-02 22:31:38] [STATE] Player: RUNNING -> DEAD
+[2026-12-02 22:31:38] [INFO] Player lost a life (2 left)
+[2026-12-02 22:31:39] [ENTITY] Player respawned at (69, 386)
+[2026-12-02 22:31:39] [STATE] Player: DEAD -> IDLE
+[2026-12-02 22:31:40] [STATE] Player: IDLE -> RUNNING
+[2026-12-02 22:31:42] [STATE] Player: RUNNING -> JUMPING
+[2026-12-02 22:31:42] [STATE] Player: JUMPING -> RUNNING
+[2026-12-02 22:31:43] [STATE] Player: RUNNING -> JUMPING
+[2026-12-02 22:31:44] [STATE] Player: JUMPING -> RUNNING
+[2026-12-02 22:31:44] [STATE] Player: RUNNING -> JUMPING
+[2026-12-02 22:31:45] [STATE] Player: JUMPING -> RUNNING
+[2026-12-02 22:31:45] [STATE] Player: RUNNING -> JUMPING
+[2026-12-02 22:31:46] [COLLISION] Player stomped Crawler#72 (+200)
+[2026-12-02 22:31:46] [ENTITY] Destroyed Crawler#72 (stomped)
+[2026-12-02 22:31:46] [STATE] Player: JUMPING -> RUNNING
+[2026-12-02 22:31:46] [STATE] Player: RUNNING -> JUMPING
+[2026-12-02 22:31:46] [STATE] Player: JUMPING -> IDLE
+[2026-12-02 22:31:46] [STATE] Player: IDLE -> RUNNING
+[2026-12-02 22:31:47] [STATE] Player: RUNNING -> IDLE
+[2026-12-02 22:31:47] [STATE] Player: IDLE -> RUNNING
+[2026-12-02 22:31:47] [STATE] Player: RUNNING -> JUMPING
+[2026-12-02 22:31:47] [STATE] Player: JUMPING -> RUNNING
+[2026-12-02 22:31:47] [STATE] Player: RUNNING -> JUMPING
+[2026-12-02 22:31:48] [STATE] Player: JUMPING -> RUNNING
+[2026-12-02 22:31:48] [STATE] Player: RUNNING -> IDLE
+[2026-12-02 22:31:49] [STATE] Player: IDLE -> RUNNING
+[2026-12-02 22:31:49] [STATE] Player: RUNNING -> IDLE
+[2026-12-02 22:31:51] [STATE] Player: IDLE -> RUNNING
+[2026-12-02 22:31:51] [STATE] Player: RUNNING -> JUMPING
+[2026-12-02 22:31:51] [STATE] Player: JUMPING -> RUNNING
+[2026-12-02 22:31:51] [COLLISION] Player collected DataChip#66 (+100)
+[2026-12-02 22:31:51] [ENTITY] Destroyed DataChip#66 (collected)
+[2026-12-02 22:31:51] [STATE] Player: RUNNING -> IDLE
+[2026-12-02 22:31:51] [STATE] Player: IDLE -> RUNNING
+[2026-12-02 22:31:52] [STATE] Player: RUNNING -> JUMPING
+[2026-12-02 22:31:52] [AI] Hunter#56 strategy: HoverStrategy -> ChaseStrategy (player within 230px)
+[2026-12-02 22:31:52] [COLLISION] Player collected DataChip#53 (+100)
+[2026-12-02 22:31:52] [ENTITY] Destroyed DataChip#53 (collected)
+[2026-12-02 22:31:52] [STATE] Player: JUMPING -> RUNNING
+[2026-12-02 22:31:52] [COLLISION] Player picked up PowerUpItem#54 [BLASTER]
+[2026-12-02 22:31:52] [ENTITY] Destroyed PowerUpItem#54 (picked up)
+[2026-12-02 22:31:52] [DECORATOR] Blaster applied to Player (duration: 10.0s) -> Courier + Blaster
+[2026-12-02 22:31:52] [COLLISION] Player collected DataChip#55 (+100)
+[2026-12-02 22:31:52] [ENTITY] Destroyed DataChip#55 (collected)
+[2026-12-02 22:31:52] [STATE] Player: RUNNING -> JUMPING
+[2026-12-02 22:31:53] [STATE] Player: JUMPING -> RUNNING
+[2026-12-02 22:31:53] [STATE] Player: RUNNING -> JUMPING
+[2026-12-02 22:31:53] [STATE] Player: JUMPING -> RUNNING
+[2026-12-02 22:31:53] [LEVEL] Checkpoint reached: Checkpoint#67 at (2086, 272)
+[2026-12-02 22:31:54] [STATE] Player: RUNNING -> JUMPING
+[2026-12-02 22:31:55] [STATE] Player: JUMPING -> RUNNING
+[2026-12-02 22:31:55] [STATE] Player: RUNNING -> ATTACKING
+[2026-12-02 22:31:55] [ENTITY] Created Projectile#81 at (2476, 369) [right]
+[2026-12-02 22:31:55] [COLLISION] Projectile#81 hit Crawler#74 (+200)
+[2026-12-02 22:31:55] [ENTITY] Destroyed Projectile#81 (hit Crawler#74)
+[2026-12-02 22:31:55] [ENTITY] Destroyed Crawler#74 (shot down)
+[2026-12-02 22:31:55] [STATE] Player: ATTACKING -> RUNNING
+[2026-12-02 22:31:56] [COLLISION] Player collected DataChip#73 (+100)
+[2026-12-02 22:31:56] [ENTITY] Destroyed DataChip#73 (collected)
+[2026-12-02 22:31:56] [STATE] Player: RUNNING -> IDLE
+[2026-12-02 22:31:56] [STATE] Player: IDLE -> RUNNING
+[2026-12-02 22:31:56] [STATE] Player: RUNNING -> JUMPING
+[2026-12-02 22:31:56] [STATE] Player: JUMPING -> RUNNING
+[2026-12-02 22:31:56] [COLLISION] Player collected DataChip#64 (+100)
+[2026-12-02 22:31:56] [ENTITY] Destroyed DataChip#64 (collected)
+[2026-12-02 22:31:56] [COLLISION] Player collected DataChip#65 (+100)
+[2026-12-02 22:31:56] [ENTITY] Destroyed DataChip#65 (collected)
+[2026-12-02 22:31:57] [AI] Hunter#52 strategy: HoverStrategy -> ChaseStrategy (player within 229px)
+[2026-12-02 22:31:57] [STATE] Player: RUNNING -> JUMPING
+[2026-12-02 22:31:57] [AI] Hunter#56 strategy: ChaseStrategy -> HoverStrategy (player lost)
+[2026-12-02 22:31:57] [STATE] Player: JUMPING -> RUNNING
+[2026-12-02 22:31:58] [LEVEL] Level 2 completed in 00:32 (+500)
+[2026-12-02 22:31:58] [LEVEL] Level changed: 2 -> 3
+[2026-12-02 22:31:58] [ENTITY] Created CrumblingPlatform#92 at (1440, 320)
+[2026-12-02 22:31:58] [ENTITY] Created Hunter#93 at (1603, 131) [HoverStrategy]
+[2026-12-02 22:31:58] [ENTITY] Created DataChip#94 at (904, 168)
+[2026-12-02 22:31:58] [ENTITY] Created PowerUpItem#95 at (933, 168) [BLASTER]
+[2026-12-02 22:31:58] [ENTITY] Created Hunter#96 at (2179, 163) [HoverStrategy]
+[2026-12-02 22:31:58] [ENTITY] Created Hunter#97 at (2499, 163) [HoverStrategy]
+[2026-12-02 22:31:58] [ENTITY] Created DataChip#98 at (2184, 200)
+[2026-12-02 22:31:58] [ENTITY] Created DataChip#99 at (2248, 200)
+[2026-12-02 22:31:58] [ENTITY] Created Drone#100 at (1122, 231) [HoverStrategy]
+[2026-12-02 22:31:58] [ENTITY] Created DataChip#101 at (1704, 232)
+[2026-12-02 22:31:58] [ENTITY] Created PowerUpItem#102 at (1733, 232) [SHIELD]
+[2026-12-02 22:31:58] [ENTITY] Created DataChip#103 at (1768, 232)
+[2026-12-02 22:31:58] [ENTITY] Created DataChip#104 at (744, 264)
+[2026-12-02 22:31:58] [ENTITY] Created DataChip#105 at (1064, 264)
+[2026-12-02 22:31:58] [ENTITY] Created DataChip#106 at (1352, 264)
+[2026-12-02 22:31:58] [ENTITY] Created Drone#107 at (2594, 263) [HoverStrategy]
+[2026-12-02 22:31:58] [ENTITY] Created Crawler#108 at (1282, 300) [PatrolStrategy]
+[2026-12-02 22:31:58] [ENTITY] Created Checkpoint#109 at (1574, 304)
+[2026-12-02 22:31:58] [ENTITY] Created DataChip#110 at (1608, 328)
+[2026-12-02 22:31:58] [ENTITY] Created Crawler#111 at (1826, 332) [PatrolStrategy]
+[2026-12-02 22:31:58] [ENTITY] Created DataChip#112 at (584, 360)
+[2026-12-02 22:31:58] [ENTITY] Created Crawler#113 at (642, 364) [PatrolStrategy]
+[2026-12-02 22:31:58] [ENTITY] Created PowerUpItem#114 at (2565, 360) [SPEED_BOOST]
+[2026-12-02 22:31:58] [ENTITY] Created DataChip#115 at (2696, 360)
+[2026-12-02 22:31:58] [ENTITY] Created ExitGate#116 at (2784, 320)
+[2026-12-02 22:31:58] [ENTITY] Created DataChip#117 at (200, 392)
+[2026-12-02 22:31:58] [ENTITY] Created PowerUpItem#118 at (293, 392) [DOUBLE_JUMP]
+[2026-12-02 22:31:58] [LEVEL] Level 3 "Storm Spire" built: 10 platforms, 12 chips, 8 enemies, 4 power-ups, 1 checkpoints, 1 dynamic platforms
+[2026-12-02 22:31:58] [ENTITY] Player placed at (69, 386) in Level 3 "Storm Spire"
+[2026-12-02 22:31:59] [COLLISION] Player collected DataChip#117 (+100)
+[2026-12-02 22:31:59] [ENTITY] Destroyed DataChip#117 (collected)
+[2026-12-02 22:31:59] [COLLISION] Player picked up PowerUpItem#118 [DOUBLE_JUMP]
+[2026-12-02 22:31:59] [ENTITY] Destroyed PowerUpItem#118 (picked up)
+[2026-12-02 22:31:59] [DECORATOR] DoubleJump applied to Player (duration: 10.0s) -> Courier + Blaster + DoubleJump
+[2026-12-02 22:31:59] [STATE] Player: RUNNING -> JUMPING
+[2026-12-02 22:32:00] [COLLISION] Player stomped Crawler#113 (+200)
+[2026-12-02 22:32:00] [ENTITY] Destroyed Crawler#113 (stomped)
+[2026-12-02 22:32:01] [STATE] Player: JUMPING -> RUNNING
+[2026-12-02 22:32:01] [STATE] Player: RUNNING -> JUMPING
+[2026-12-02 22:32:01] [COLLISION] Player collected DataChip#112 (+100)
+[2026-12-02 22:32:01] [ENTITY] Destroyed DataChip#112 (collected)
+[2026-12-02 22:32:02] [STATE] Player: JUMPING -> IDLE
+[2026-12-02 22:32:02] [STATE] Player: IDLE -> RUNNING
+[2026-12-02 22:32:02] [COLLISION] Player collected DataChip#104 (+100)
+[2026-12-02 22:32:02] [ENTITY] Destroyed DataChip#104 (collected)
+[2026-12-02 22:32:02] [STATE] Player: RUNNING -> JUMPING
+[2026-12-02 22:32:02] [DECORATOR] Blaster removed from Player (expired after 10.0s)
+[2026-12-02 22:32:03] [COLLISION] Player collected DataChip#94 (+100)
+[2026-12-02 22:32:03] [ENTITY] Destroyed DataChip#94 (collected)
+[2026-12-02 22:32:03] [STATE] Player: JUMPING -> IDLE
+[2026-12-02 22:32:03] [STATE] Player: IDLE -> RUNNING
+[2026-12-02 22:32:03] [COLLISION] Player picked up PowerUpItem#95 [BLASTER]
+[2026-12-02 22:32:03] [ENTITY] Destroyed PowerUpItem#95 (picked up)
+[2026-12-02 22:32:03] [DECORATOR] Blaster applied to Player (duration: 10.0s) -> Courier + DoubleJump + Blaster
+[2026-12-02 22:32:03] [STATE] Player: RUNNING -> JUMPING
+[2026-12-02 22:32:04] [COLLISION] Player stomped Drone#100 (+200)
+[2026-12-02 22:32:04] [ENTITY] Destroyed Drone#100 (stomped)
+[2026-12-02 22:32:05] [STATE] Player: JUMPING -> IDLE
+[2026-12-02 22:32:05] [STATE] Player: IDLE -> ATTACKING
+[2026-12-02 22:32:05] [ENTITY] Created Projectile#119 at (1122, 305) [left]
+[2026-12-02 22:32:05] [COLLISION] Projectile#119 hit Crawler#108 (+200)
+[2026-12-02 22:32:05] [ENTITY] Destroyed Projectile#119 (hit Crawler#108)
+[2026-12-02 22:32:05] [ENTITY] Destroyed Crawler#108 (shot down)
+[2026-12-02 22:32:05] [STATE] Player: ATTACKING -> RUNNING
+[2026-12-02 22:32:05] [STATE] Player: RUNNING -> IDLE
+[2026-12-02 22:32:05] [STATE] Player: IDLE -> RUNNING
+[2026-12-02 22:32:06] [STATE] Player: RUNNING -> JUMPING
+[2026-12-02 22:32:06] [COLLISION] Player collected DataChip#105 (+100)
+[2026-12-02 22:32:06] [ENTITY] Destroyed DataChip#105 (collected)
+[2026-12-02 22:32:06] [STATE] Player: JUMPING -> RUNNING
+[2026-12-02 22:32:07] [STATE] Player: RUNNING -> JUMPING
+[2026-12-02 22:32:07] [COLLISION] Player collected DataChip#106 (+100)
+[2026-12-02 22:32:07] [ENTITY] Destroyed DataChip#106 (collected)
+[2026-12-02 22:32:08] [STATE] Player: JUMPING -> RUNNING
+[2026-12-02 22:32:08] [AI] Hunter#93 strategy: HoverStrategy -> ChaseStrategy (player within 230px)
+[2026-12-02 22:32:08] [STATE] Player: RUNNING -> JUMPING
+[2026-12-02 22:32:08] [LEVEL] Checkpoint reached: Checkpoint#109 at (1574, 304)
+[2026-12-02 22:32:08] [ENTITY] CrumblingPlatform#92 crumbled
+[2026-12-02 22:32:08] [STATE] Player: JUMPING -> RUNNING
+[2026-12-02 22:32:08] [COLLISION] Player collected DataChip#110 (+100)
+[2026-12-02 22:32:08] [ENTITY] Destroyed DataChip#110 (collected)
+[2026-12-02 22:32:08] [STATE] Player: RUNNING -> IDLE
+[2026-12-02 22:32:08] [STATE] Player: IDLE -> RUNNING
+[2026-12-02 22:32:08] [STATE] Player: RUNNING -> JUMPING
+[2026-12-02 22:32:09] [COLLISION] Player hit by Hunter#93
+[2026-12-02 22:32:09] [DECORATOR] DoubleJump removed from Player (player died)
+[2026-12-02 22:32:09] [DECORATOR] Blaster removed from Player (player died)
+[2026-12-02 22:32:09] [INFO] Player died (Hunter#93)
+[2026-12-02 22:32:09] [STATE] Player: JUMPING -> DEAD
+[2026-12-02 22:32:09] [INFO] Player lost a life (1 left)
+[2026-12-02 22:32:09] [AI] Hunter#93 strategy: ChaseStrategy -> HoverStrategy (player lost)
+[2026-12-02 22:32:10] [ENTITY] Player respawned at (1573, 322)
+[2026-12-02 22:32:10] [STATE] Player: DEAD -> IDLE
+[2026-12-02 22:32:10] [AI] Hunter#93 strategy: HoverStrategy -> ChaseStrategy (player within 128px)
+[2026-12-02 22:32:11] [ENTITY] CrumblingPlatform#92 rebuilt
+[2026-12-02 22:32:11] [STATE] Player: IDLE -> RUNNING
+[2026-12-02 22:32:12] [STATE] Player: RUNNING -> JUMPING
+[2026-12-02 22:32:13] [COLLISION] Player collected DataChip#103 (+100)
+[2026-12-02 22:32:13] [ENTITY] Destroyed DataChip#103 (collected)
+[2026-12-02 22:32:13] [STATE] Player: JUMPING -> RUNNING
+[2026-12-02 22:32:13] [COLLISION] Player picked up PowerUpItem#102 [SHIELD]
+[2026-12-02 22:32:13] [ENTITY] Destroyed PowerUpItem#102 (picked up)
+[2026-12-02 22:32:13] [DECORATOR] Shield applied to Player (duration: 10.0s) -> Courier + Shield
+[2026-12-02 22:32:13] [COLLISION] Player collected DataChip#101 (+100)
+[2026-12-02 22:32:13] [ENTITY] Destroyed DataChip#101 (collected)
+[2026-12-02 22:32:13] [STATE] Player: RUNNING -> IDLE
+[2026-12-02 22:32:13] [STATE] Player: IDLE -> RUNNING
+[2026-12-02 22:32:14] [STATE] Player: RUNNING -> JUMPING
+[2026-12-02 22:32:14] [STATE] Player: JUMPING -> RUNNING
+[2026-12-02 22:32:14] [STATE] Player: RUNNING -> JUMPING
+[2026-12-02 22:32:14] [AI] Hunter#96 strategy: HoverStrategy -> ChaseStrategy (player within 230px)
+[2026-12-02 22:32:15] [STATE] Player: JUMPING -> RUNNING
+[2026-12-02 22:32:16] [AI] Hunter#97 strategy: HoverStrategy -> ChaseStrategy (player within 230px)
+[2026-12-02 22:32:16] [AI] Hunter#93 strategy: ChaseStrategy -> HoverStrategy (player lost)
+[2026-12-02 22:32:16] [STATE] Player: RUNNING -> JUMPING
+[2026-12-02 22:32:16] [STATE] Player: JUMPING -> RUNNING
+[2026-12-02 22:32:17] [COLLISION] Player picked up PowerUpItem#114 [SPEED_BOOST]
+[2026-12-02 22:32:17] [ENTITY] Destroyed PowerUpItem#114 (picked up)
+[2026-12-02 22:32:17] [DECORATOR] SpeedBoost applied to Player (duration: 6.0s) -> Courier + Shield + SpeedBoost
+[2026-12-02 22:32:17] [COLLISION] Player collected DataChip#115 (+100)
+[2026-12-02 22:32:17] [ENTITY] Destroyed DataChip#115 (collected)
+[2026-12-02 22:32:17] [AI] Hunter#96 strategy: ChaseStrategy -> HoverStrategy (player lost)
+[2026-12-02 22:32:17] [LEVEL] Level 3 completed in 00:19 (+500)
+[2026-12-02 22:32:17] [LEVEL] Level changed: 3 -> 4
+[2026-12-02 22:32:17] [ENTITY] Created MovingPlatform#125 at (800, 256) [HoverStrategy]
+[2026-12-02 22:32:17] [ENTITY] Created CrumblingPlatform#126 at (416, 384)
+[2026-12-02 22:32:17] [AI] Warden#127 strategy: StillStrategy -> TrackStrategy (aiming at the player)
+[2026-12-02 22:32:17] [ENTITY] Created Warden#127 at (2156, 160) [TrackStrategy]
+[2026-12-02 22:32:17] [ENTITY] Created DataChip#128 at (808, 200)
+[2026-12-02 22:32:17] [ENTITY] Created DataChip#129 at (840, 200)
+[2026-12-02 22:32:17] [ENTITY] Created DataChip#130 at (872, 200)
+[2026-12-02 22:32:17] [ENTITY] Created Drone#131 at (1058, 231) [HoverStrategy]
+[2026-12-02 22:32:17] [ENTITY] Created PowerUpItem#132 at (965, 328) [DOUBLE_JUMP]
+[2026-12-02 22:32:17] [ENTITY] Created DataChip#133 at (1064, 328)
+[2026-12-02 22:32:17] [ENTITY] Created DataChip#134 at (584, 360)
+[2026-12-02 22:32:17] [ENTITY] Created DataChip#135 at (648, 360)
+[2026-12-02 22:32:17] [ENTITY] Created Crawler#136 at (706, 364) [PatrolStrategy]
+[2026-12-02 22:32:17] [ENTITY] Created Checkpoint#137 at (1318, 336)
+[2026-12-02 22:32:17] [ENTITY] Created PowerUpItem#138 at (1413, 360) [BLASTER]
+[2026-12-02 22:32:17] [ENTITY] Created PowerUpItem#139 at (1477, 360) [SHIELD]
+[2026-12-02 22:32:17] [ENTITY] Created DataChip#140 at (1544, 360)
+[2026-12-02 22:32:17] [ENTITY] Created DataChip#141 at (1832, 360)
+[2026-12-02 22:32:17] [ENTITY] Created DataChip#142 at (1960, 360)
+[2026-12-02 22:32:17] [ENTITY] Created DataChip#143 at (2408, 360)
+[2026-12-02 22:32:17] [ENTITY] Created DataChip#144 at (2536, 360)
+[2026-12-02 22:32:17] [ENTITY] Created ExitGate#145 at (2592, 320)
+[2026-12-02 22:32:17] [ENTITY] Created DataChip#146 at (168, 392)
+[2026-12-02 22:32:17] [ENTITY] Created DataChip#147 at (264, 392)
+[2026-12-02 22:32:17] [ENTITY] Created DataChip#148 at (360, 392)
+[2026-12-02 22:32:17] [LEVEL] Level 4 "Core Tower" built: 5 platforms, 14 chips, 3 enemies, 3 power-ups, 1 checkpoints, 2 dynamic platforms
+[2026-12-02 22:32:17] [ENTITY] Player placed at (69, 386) in Level 4 "Core Tower"
+[2026-12-02 22:32:18] [COLLISION] Player collected DataChip#146 (+100)
+[2026-12-02 22:32:18] [ENTITY] Destroyed DataChip#146 (collected)
+[2026-12-02 22:32:18] [COLLISION] Player collected DataChip#147 (+100)
+[2026-12-02 22:32:18] [ENTITY] Destroyed DataChip#147 (collected)
+[2026-12-02 22:32:18] [STATE] Player: RUNNING -> IDLE
+[2026-12-02 22:32:18] [STATE] Player: IDLE -> RUNNING
+[2026-12-02 22:32:18] [COLLISION] Player collected DataChip#148 (+100)
+[2026-12-02 22:32:18] [ENTITY] Destroyed DataChip#148 (collected)
+[2026-12-02 22:32:18] [STATE] Player: RUNNING -> JUMPING
+[2026-12-02 22:32:19] [COLLISION] Player collected DataChip#134 (+100)
+[2026-12-02 22:32:19] [ENTITY] Destroyed DataChip#134 (collected)
+[2026-12-02 22:32:19] [STATE] Player: JUMPING -> RUNNING
+[2026-12-02 22:32:19] [COLLISION] Player hit by Crawler#136 - absorbed by Shield
+[2026-12-02 22:32:19] [DECORATOR] Shield removed from Player (absorbed a hit)
+[2026-12-02 22:32:19] [STATE] Player: RUNNING -> JUMPING
+[2026-12-02 22:32:19] [COLLISION] Player stomped Crawler#136 (+200)
+[2026-12-02 22:32:19] [ENTITY] Destroyed Crawler#136 (stomped)
+[2026-12-02 22:32:19] [STATE] Player: JUMPING -> RUNNING
+[2026-12-02 22:32:20] [COLLISION] Player collected DataChip#135 (+100)
+[2026-12-02 22:32:20] [ENTITY] Destroyed DataChip#135 (collected)
+[2026-12-02 22:32:20] [STATE] Player: RUNNING -> JUMPING
+[2026-12-02 22:32:21] [STATE] Player: JUMPING -> RUNNING
+[2026-12-02 22:32:21] [COLLISION] Player picked up PowerUpItem#132 [DOUBLE_JUMP]
+[2026-12-02 22:32:21] [ENTITY] Destroyed PowerUpItem#132 (picked up)
+[2026-12-02 22:32:21] [DECORATOR] DoubleJump applied to Player (duration: 10.0s) -> Courier + SpeedBoost + DoubleJump
+[2026-12-02 22:32:21] [COLLISION] Player collected DataChip#133 (+100)
+[2026-12-02 22:32:21] [ENTITY] Destroyed DataChip#133 (collected)
+[2026-12-02 22:32:21] [STATE] Player: RUNNING -> JUMPING
+[2026-12-02 22:32:22] [STATE] Player: JUMPING -> RUNNING
+[2026-12-02 22:32:22] [COLLISION] Player picked up PowerUpItem#138 [BLASTER]
+[2026-12-02 22:32:22] [ENTITY] Destroyed PowerUpItem#138 (picked up)
+[2026-12-02 22:32:22] [DECORATOR] Blaster applied to Player (duration: 10.0s) -> Courier + SpeedBoost + DoubleJump + Blaster
+[2026-12-02 22:32:22] [COLLISION] Player picked up PowerUpItem#139 [SHIELD]
+[2026-12-02 22:32:22] [ENTITY] Destroyed PowerUpItem#139 (picked up)
+[2026-12-02 22:32:22] [DECORATOR] Shield applied to Player (duration: 10.0s) -> Courier + SpeedBoost + DoubleJump + Blaster + Shield
+[2026-12-02 22:32:22] [COLLISION] Player collected DataChip#140 (+100)
+[2026-12-02 22:32:22] [ENTITY] Destroyed DataChip#140 (collected)
+[2026-12-02 22:32:22] [STATE] Player: RUNNING -> JUMPING
+[2026-12-02 22:32:23] [DECORATOR] SpeedBoost removed from Player (expired after 6.0s)
+[2026-12-02 22:32:23] [STATE] Player: JUMPING -> RUNNING
+[2026-12-02 22:32:23] [STATE] Player: RUNNING -> IDLE
+[2026-12-02 22:32:23] [STATE] Player: IDLE -> RUNNING
+[2026-12-02 22:32:23] [STATE] Player: RUNNING -> IDLE
+[2026-12-02 22:32:24] [STATE] Warden#127: AIMING -> SLAM
+[2026-12-02 22:32:24] [AI] Warden#127 strategy: TrackStrategy -> DiveStrategy (slam)
+[2026-12-02 22:32:24] [STATE] Warden#127: SLAM -> STUNNED
+[2026-12-02 22:32:24] [AI] Warden#127 strategy: DiveStrategy -> StillStrategy (stunned)
+[2026-12-02 22:32:24] [STATE] Player: IDLE -> RUNNING
+[2026-12-02 22:32:24] [STATE] Player: RUNNING -> IDLE
+[2026-12-02 22:32:24] [STATE] Player: IDLE -> ATTACKING
+[2026-12-02 22:32:24] [ENTITY] Created Projectile#149 at (1778, 369) [right]
+[2026-12-02 22:32:24] [COLLISION] Projectile#149 hit Warden#127 (+500)
+[2026-12-02 22:32:24] [ENTITY] Destroyed Projectile#149 (hit Warden#127)
+[2026-12-02 22:32:24] [COLLISION] Warden#127 hit (2/3 HP left)
+[2026-12-02 22:32:24] [STATE] Warden#127: STUNNED -> AIMING
+[2026-12-02 22:32:24] [AI] Warden#127 strategy: StillStrategy -> TrackStrategy (aiming at the player)
+[2026-12-02 22:32:25] [STATE] Player: ATTACKING -> IDLE
+[2026-12-02 22:32:25] [STATE] Player: IDLE -> RUNNING
+[2026-12-02 22:32:25] [COLLISION] Player collected DataChip#141 (+100)
+[2026-12-02 22:32:25] [ENTITY] Destroyed DataChip#141 (collected)
+[2026-12-02 22:32:26] [COLLISION] Player collected DataChip#142 (+100)
+[2026-12-02 22:32:26] [ENTITY] Destroyed DataChip#142 (collected)
+[2026-12-02 22:32:26] [STATE] Warden#127: AIMING -> SLAM
+[2026-12-02 22:32:26] [AI] Warden#127 strategy: TrackStrategy -> DiveStrategy (slam)
+[2026-12-02 22:32:26] [STATE] Player: RUNNING -> IDLE
+[2026-12-02 22:32:26] [STATE] Player: IDLE -> RUNNING
+[2026-12-02 22:32:27] [STATE] Warden#127: SLAM -> STUNNED
+[2026-12-02 22:32:27] [AI] Warden#127 strategy: DiveStrategy -> StillStrategy (stunned)
+[2026-12-02 22:32:27] [STATE] Player: RUNNING -> ATTACKING
+[2026-12-02 22:32:27] [ENTITY] Created Projectile#150 at (2103, 369) [left]
+[2026-12-02 22:32:27] [COLLISION] Projectile#150 hit Warden#127 (+500)
+[2026-12-02 22:32:27] [ENTITY] Destroyed Projectile#150 (hit Warden#127)
+[2026-12-02 22:32:27] [COLLISION] Warden#127 hit (1/3 HP left)
+[2026-12-02 22:32:27] [STATE] Warden#127: STUNNED -> AIMING
+[2026-12-02 22:32:27] [AI] Warden#127 strategy: StillStrategy -> TrackStrategy (aiming at the player)
+[2026-12-02 22:32:27] [STATE] Player: ATTACKING -> IDLE
+[2026-12-02 22:32:27] [STATE] Player: IDLE -> ATTACKING
+[2026-12-02 22:32:27] [ENTITY] Created Projectile#151 at (2099, 369) [left]
+[2026-12-02 22:32:27] [STATE] Player: ATTACKING -> RUNNING
+[2026-12-02 22:32:28] [ENTITY] Destroyed Projectile#151 (out of range)
+[2026-12-02 22:32:28] [COLLISION] Player collected DataChip#143 (+100)
+[2026-12-02 22:32:28] [ENTITY] Destroyed DataChip#143 (collected)
+[2026-12-02 22:32:28] [STATE] Warden#127: AIMING -> SLAM
+[2026-12-02 22:32:28] [AI] Warden#127 strategy: TrackStrategy -> DiveStrategy (slam)
+[2026-12-02 22:32:28] [STATE] Player: RUNNING -> IDLE
+[2026-12-02 22:32:28] [STATE] Player: IDLE -> RUNNING
+[2026-12-02 22:32:28] [STATE] Player: RUNNING -> IDLE
+[2026-12-02 22:32:28] [STATE] Player: IDLE -> RUNNING
+[2026-12-02 22:32:28] [STATE] Warden#127: SLAM -> STUNNED
+[2026-12-02 22:32:28] [AI] Warden#127 strategy: DiveStrategy -> StillStrategy (stunned)
+[2026-12-02 22:32:29] [STATE] Player: RUNNING -> IDLE
+[2026-12-02 22:32:29] [STATE] Player: IDLE -> RUNNING
+[2026-12-02 22:32:29] [STATE] Player: RUNNING -> ATTACKING
+[2026-12-02 22:32:29] [ENTITY] Created Projectile#152 at (2357, 369) [left]
+[2026-12-02 22:32:29] [COLLISION] Projectile#152 hit Warden#127 (+500)
+[2026-12-02 22:32:29] [ENTITY] Destroyed Projectile#152 (hit Warden#127)
+[2026-12-02 22:32:29] [COLLISION] Warden#127 hit (0/3 HP left)
+[2026-12-02 22:32:29] [ENTITY] Destroyed Warden#127 (shot down)
+[2026-12-02 22:32:29] [LEVEL] Level 4 exit unlocked (guardian destroyed)
+[2026-12-02 22:32:29] [STATE] Player: ATTACKING -> RUNNING
+[2026-12-02 22:32:29] [STATE] Player: RUNNING -> IDLE
+[2026-12-02 22:32:29] [STATE] Player: IDLE -> RUNNING
+[2026-12-02 22:32:29] [STATE] Player: RUNNING -> IDLE
+[2026-12-02 22:32:29] [STATE] Player: IDLE -> RUNNING
+[2026-12-02 22:32:29] [STATE] Player: RUNNING -> IDLE
+[2026-12-02 22:32:29] [STATE] Player: IDLE -> RUNNING
+[2026-12-02 22:32:31] [DECORATOR] DoubleJump removed from Player (expired after 10.0s)
+[2026-12-02 22:32:31] [COLLISION] Player collected DataChip#144 (+100)
+[2026-12-02 22:32:31] [ENTITY] Destroyed DataChip#144 (collected)
+[2026-12-02 22:32:31] [LEVEL] Level 4 completed in 00:13 (+500)
+[2026-12-02 22:32:31] [STATE] Game: PLAYING -> VICTORY
+[2026-12-02 22:32:31] [INFO] Game ended: VICTORY (level 4, time 01:22)
+[2026-12-02 22:32:31] [INFO] Final score: 10900
+[2026-12-02 22:32:31] [INFO] New high score: 10900
+[2026-12-02 22:32:32] [STATE] Game: VICTORY -> MENU
+[2026-12-02 22:32:38] [STATE] Game: MENU -> OPTIONS
+[2026-12-02 22:32:39] [STATE] Game: OPTIONS -> MENU
+[2026-12-02 22:32:41] [INFO] Application closed
