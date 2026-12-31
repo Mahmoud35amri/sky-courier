@@ -54,15 +54,15 @@ tous présents, complétés par Strategy, Singleton et Observer.
 ## Membres du Groupe
 
 - Mahmoud Amri
-
-<!-- Ajoutez ici les autres membres du groupe le cas échéant. -->
+- Abderrahmen Grissa
+- Mouhib Fahem
+- Moenes Belgacem
 
 ## Organisation du Travail
 
-**Composition** : projet réalisé en **travail individuel**, explicitement autorisé par le sujet
-(§ 5.1 « Travail individuel : possible mais plus exigeant »). Le membre unique couvre donc les
-quatre rôles de la répartition suggérée (§ 5.2) ; si le projet est repris en groupe, chaque rôle
-correspond à des paquets distincts, ce qui limite les conflits Git (une branche par rôle) :
+**Composition** : projet réalisé en **groupe de quatre**. Le découpage du code suit les quatre rôles
+de la répartition suggérée par le sujet (§ 5.2) : chaque rôle correspond à des paquets distincts,
+ce qui limite les conflits Git :
 
 | Rôle suggéré par le sujet | Paquets / fichiers | Branches Git correspondantes |
 |---------------------------|--------------------|------------------------------|
